@@ -16,7 +16,8 @@ header a{white-space:nowrap;flex-shrink:0}.video-frame{position:relative}
 <p class="intro">The official 33-corner complete-loop recording includes noisy sensors, state estimation, ABS, TC and ESC. Compare the actual blue car with its orange dotted estimated footprint. Separate perfect-state moose and fourteen-corner ABS benchmarks retain their own configurations.</p>
 <div class="stats"><div class="stat"><strong>191.074 s</strong><span>33-corner estimated-loop lap</span></div><div class="stat"><strong>0.154 m</strong><span>Position estimation RMSE</span></div><div class="stat"><strong>+0.56%</strong><span>Lap time versus perfect state</span></div></div>
 <p class="mobile-note">Recorded simulation results, not experimental validation. Videos load on demand; no autoplay.</p>
-<nav><a href="#current">Current results</a><a href="#diagnostic">Diagnostic evidence</a><a href="#history">Development milestones</a><a href="#archive">Full video archive</a></nav>
+<nav><a href="#temporary">Temporary preview</a><a href="#current">Current results</a><a href="#diagnostic">Diagnostic evidence</a><a href="#history">Development milestones</a><a href="#archive">Full video archive</a></nav>
+<section id="temporary"><div class="section-top"><div><h2>Temporary preview</h2><p>Original-Q trial: completion at low speed, not the selected operating configuration.</p></div><span class="count">1 temporary video</span></div><div class="grid" id="temporary-grid"></div></section>
 <section id="current"><div class="section-top"><div><h2>Current ESC and ABS results</h2><p>Official 33-corner sensing/EKF loop with ABS, TC and ESC; retained benchmarks below use their stated configurations.</p></div><span class="count">5 featured videos</span></div><div class="grid" id="current-grid"></div></section>
 <section id="diagnostic"><div class="section-top"><div><h2>Diagnostic evidence</h2><p>A failed run remains visible alongside the improvement it motivated.</p></div><span class="count">1 diagnostic video</span></div><div class="diagnostic-layout"><div id="diagnostic-card"></div><div class="notes"><div class="eyebrow">Before the residual-Q adjustment</div><h3>Why keep a failed attempt?</h3><p>The first complete-loop run with ABS/TC crossed 10 m of path error at 6.046 s. This recording shows real and estimated motion during that failure.</p><ul><li>It is historical evidence, distinct from the current modulated-ABS runs.</li><li>The later Q adjustment improved a same-measurement estimator replay.</li><li>Working Q is reduced again; a successful lap does not establish robustness.</li></ul><p class="caution">The featured ESC 3D view uses perfect state. It is separate from the sensing/EKF full-loop recordings.</p><a href="https://github.com/Horacio135/Vehicle-Control-Systems/blob/main/PROJECT/Documentation/Estimator_Q_and_Failure_Analysis.md" target="_blank" rel="noreferrer">Read the Q and failure analysis ↗</a></div></div></section>
 <section id="history"><div class="section-top"><div><h2>Development milestones</h2><p>Historical evidence explaining model and controller decisions.</p></div><span class="count">8 historical videos</span></div><details><summary>Explore the development archive</summary><p class="history-note">These recordings use different configurations. They must not be interpreted as additional runs of the current estimated loop. The 3D scenes still display planar vehicle physics.</p><div class="grid" id="history-grid"></div></details></section>
@@ -26,6 +27,17 @@ header a{white-space:nowrap;flex-shrink:0}.video-frame{position:relative}
 <script>
 const mediaBase = './';
 const catalogue = [
+  {
+    "id": "video-30",
+    "path": "PROJECT/Results/Temporary_Q_Original_ESC_14/Q_original_14_curves_ABS_TC_ESC_2D_x4.mp4",
+    "include": true,
+    "group": "temporary",
+    "title": "Temporary — original Q, 14 corners with ABS/TC/ESC",
+    "rationale": "Complete sensing/EKF loop with original P5 Q (extended to vy). Lap completes in 348.652 s, but actual speed peaks at only 4.11 m/s against a 35 m/s reference cap; ESC intervenes 76.2% of the time. This is not normal high-speed performance or the selected configuration.",
+    "poster": "PROJECT/Results/Temporary_Q_Original_ESC_14/Preview.png",
+    "detail": "Temporary test · playback ×4 · actual blue car and orange dotted estimated pose · 20 fps",
+    "size_mib": 33.33
+  },
   {
     "id": "video-25",
     "path": "PROJECT/Results/Extreme_33_Corners/Complete_Loop/Full_loop_33_corners_2D_actual_estimated.mp4",
@@ -347,7 +359,7 @@ function card(item){
  video.addEventListener('play',()=>document.querySelectorAll('video').forEach(other=>{if(other!==video)other.pause();}));
  frame.append(video,play);article.append(frame);
  const content=document.createElement('div');content.className='card-content';
- const badge=document.createElement('div');badge.className='tag '+item.group;badge.textContent=item.group==='current'?'Current model':item.group==='diagnostic'?'Diagnostic · previous configuration':'Historical model';
+ const badge=document.createElement('div');badge.className='tag '+item.group;badge.textContent=item.group==='temporary'?'Temporary preview':item.group==='current'?'Current model':item.group==='diagnostic'?'Diagnostic · previous configuration':'Historical model';
  const title=document.createElement('h3');title.textContent=item.title;
  const desc=document.createElement('p');desc.textContent=item.rationale;
  const detail=document.createElement('div');detail.className='detail';detail.textContent=item.detail+' · '+item.size_mib.toFixed(2)+' MiB';
@@ -355,7 +367,7 @@ function card(item){
  content.append(badge,title,desc,detail,link);article.append(content);return article;
 }
 for(const item of catalogue){
- if(item.include){const parent=item.group==='current'?'current-grid':item.group==='diagnostic'?'diagnostic-card':'history-grid';document.getElementById(parent).append(card(item));}
+ if(item.include){const parent=item.group==='temporary'?'temporary-grid':item.group==='current'?'current-grid':item.group==='diagnostic'?'diagnostic-card':'history-grid';document.getElementById(parent).append(card(item));}
  else{const entry=document.createElement('article'),link=document.createElement('a'),reason=document.createElement('p');link.href=sourceUrl(item.path);link.textContent=item.title+' ↗';link.target='_blank';link.rel='noreferrer';reason.textContent=item.rationale;entry.append(link,reason);document.getElementById('archive-list').append(entry);}
 }
 </script></body></html>
