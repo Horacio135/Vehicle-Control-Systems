@@ -1,4 +1,6 @@
-# ESC rear-traction comparison
+# Temporary ESC rear-traction comparison
+
+**Publication status: temporary, pending review.**
 
 [Watch the synchronized 2D comparison](https://horacio135.github.io/Vehicle-Control-Systems/#esc-traction) · [MP4](ESC_rear_traction_100_50_25_2D_x4.mp4) · [Metrics](Metrics.csv)
 

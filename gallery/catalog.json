@@ -3,11 +3,11 @@
     "id": "video-31",
     "path": "PROJECT/Results/ESC_Rear_Traction_Comparison/ESC_rear_traction_100_50_25_2D_x4.mp4",
     "include": true,
-    "group": "comparison",
-    "title": "ESC rear traction — 100%, 50% and 25%",
+    "group": "temporary",
+    "title": "Temporary — ESC rear traction: 100%, 50% and 25%",
     "rationale": "Original-Q complete loop, 14 corners, identical seed. Opposite-rear traction is reduced only during rear-wheel ESC braking. Laps: 61.278 / 92.910 / 99.100 s. The 100% case leaves the corridor; reduced cases retain their CG inside, without body-clearance validation.",
     "poster": "PROJECT/Results/ESC_Rear_Traction_Comparison/Preview.png",
-    "detail": "Synchronized comparison · playback ×4 · actual cars and dotted estimated poses · 20 fps",
+    "detail": "Temporary diagnostic · synchronized playback ×4 · actual and estimated poses · 20 fps",
     "size_mib": 19.67
   },
   {
