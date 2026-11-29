@@ -1,5 +1,16 @@
 [
   {
+    "id": "video-32",
+    "path": "PROJECT/Results/Temporary_ESC_Steering_V1_14/ESC_steering_V1_3deg_original_Q_14corners_2D_x1.mp4",
+    "include": true,
+    "group": "temporary",
+    "title": "Temporary — steering-priority ESC, ±3°",
+    "rationale": "Original-Q full loop with noisy sensors, existing estimator, ABS and TC. Steering is prioritized; selective braking provides support. Seed 1: 59.848 s lap and 1.037 m maximum path error. Three ±3° seeds complete with their CG inside the corridor; body clearance is not verified.",
+    "poster": "PROJECT/Results/Temporary_ESC_Steering_V1_14/Preview.png",
+    "detail": "Temporary review · normal speed · actual and estimated poses · steering telemetry · 20 fps",
+    "size_mib": 41.57
+  },
+  {
     "id": "video-31",
     "path": "PROJECT/Results/ESC_Rear_Traction_Comparison/ESC_rear_traction_100_50_25_2D_x4.mp4",
     "include": true,
