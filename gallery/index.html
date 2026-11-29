@@ -16,8 +16,9 @@ header a{white-space:nowrap;flex-shrink:0}.video-frame{position:relative}
 <p class="intro">The official 33-corner complete-loop recording includes noisy sensors, state estimation, ABS, TC and ESC. Compare the actual blue car with its orange dotted estimated footprint. Separate perfect-state moose and fourteen-corner ABS benchmarks retain their own configurations.</p>
 <div class="stats"><div class="stat"><strong>191.074 s</strong><span>33-corner estimated-loop lap</span></div><div class="stat"><strong>0.154 m</strong><span>Position estimation RMSE</span></div><div class="stat"><strong>+0.56%</strong><span>Lap time versus perfect state</span></div></div>
 <p class="mobile-note">Recorded simulation results, not experimental validation. Videos load on demand; no autoplay.</p>
-<nav><a href="#esc-steering">Temporary steering ESC</a><a href="#esc-traction">Temporary ESC comparison</a><a href="#current">Current results</a><a href="#diagnostic">Diagnostic evidence</a><a href="#history">Development milestones</a><a href="#archive">Full video archive</a></nav>
+<nav><a href="#esc-direct-state">Temporary direct-state ESC</a><a href="#esc-steering">Temporary steering ESC</a><a href="#esc-traction">Temporary ESC comparison</a><a href="#current">Current results</a><a href="#diagnostic">Diagnostic evidence</a><a href="#history">Development milestones</a><a href="#archive">Full video archive</a></nav>
 
+<section id="esc-direct-state"><div class="section-top"><div><h2>Temporary ESC trial without sensors or estimator</h2><p>Same ±3° experimental controller with true-state feedback. Normal-speed recording; no estimated outline.</p></div><span class="count">1 temporary video</span></div><div class="grid" id="direct-state-grid"></div><p><a href="https://github.com/Horacio135/Vehicle-Control-Systems/blob/main/PROJECT/Results/Temporary_ESC_Steering_Direct_State_14/README.md">Read the direct-state comparison and limitations ↗</a></p></section>
 <section id="esc-steering"><div class="section-top"><div><h2>Temporary steering-priority ESC trial</h2><p>New ±3° prototype, original Q and the existing sensing/estimation loop. Steering correction is prioritized, with selective braking as support.</p></div><span class="count">1 temporary video</span></div><div class="grid" id="steering-grid"></div><p><a href="https://github.com/Horacio135/Vehicle-Control-Systems/blob/main/PROJECT/Results/Temporary_ESC_Steering_V1_14/README.md">Read the trial results and limitations ↗</a></p></section>
 <section id="esc-traction"><div class="section-top"><div><h2>Temporary ESC rear-traction comparison</h2><p>Original-Q diagnostic: retained traction of 100%, 50% and 25% on the opposite rear wheel during rear-wheel ESC braking. Same seed, full sensing and estimation loop.</p></div><span class="count">1 temporary video</span></div><div class="grid" id="comparison-grid"></div><p><a href="https://github.com/Horacio135/Vehicle-Control-Systems/blob/main/PROJECT/Results/ESC_Rear_Traction_Comparison/README.md">Read the results and limitations ↗</a></p></section>
 <section id="current"><div class="section-top"><div><h2>Current ESC and ABS results</h2><p>Official 33-corner sensing/EKF loop with ABS, TC and ESC; retained benchmarks below use their stated configurations.</p></div><span class="count">5 featured videos</span></div><div class="grid" id="current-grid"></div></section>
@@ -29,6 +30,17 @@ header a{white-space:nowrap;flex-shrink:0}.video-frame{position:relative}
 <script>
 const mediaBase = './';
 const catalogue = [
+  {
+    "id": "video-33",
+    "path": "PROJECT/Results/Temporary_ESC_Steering_Direct_State_14/ESC_steering_direct_state_14corners_2D_x1.mp4",
+    "include": true,
+    "group": "temporary",
+    "title": "Temporary — steering ESC without sensors or estimator",
+    "rationale": "Same ±3° experimental ESC, ABS and TC on the 14-corner circuit; true motion state directly feeds the control loop. Lap: 47.112 s; maximum lateral error: 0.313 m. ESC still corrects steering for 2.844 s and selectively brakes for 0.410 s. Q is not used.",
+    "poster": "PROJECT/Results/Temporary_ESC_Steering_Direct_State_14/Preview.png",
+    "detail": "Temporary direct-state test · normal speed · steering telemetry · 20 fps",
+    "size_mib": 19.04
+  },
   {
     "id": "video-32",
     "path": "PROJECT/Results/Temporary_ESC_Steering_V1_14/ESC_steering_V1_3deg_original_Q_14corners_2D_x1.mp4",
@@ -380,7 +392,7 @@ function card(item){
  content.append(badge,title,desc,detail,link);article.append(content);return article;
 }
 for(const item of catalogue){
- if(item.include){const parent=item.group==='temporary'?(item.id==='video-32'?'steering-grid':'comparison-grid'):item.group==='current'?'current-grid':item.group==='diagnostic'?'diagnostic-card':'history-grid';document.getElementById(parent).append(card(item));}
+ if(item.include){const parent=item.group==='temporary'?(item.id==='video-33'?'direct-state-grid':item.id==='video-32'?'steering-grid':'comparison-grid'):item.group==='current'?'current-grid':item.group==='diagnostic'?'diagnostic-card':'history-grid';document.getElementById(parent).append(card(item));}
  else{const entry=document.createElement('article'),link=document.createElement('a'),reason=document.createElement('p');link.href=sourceUrl(item.path);link.textContent=item.title+' ↗';link.target='_blank';link.rel='noreferrer';reason.textContent=item.rationale;entry.append(link,reason);document.getElementById('archive-list').append(entry);}
 }
 </script></body></html>
