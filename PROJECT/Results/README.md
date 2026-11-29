@@ -1,5 +1,7 @@
 # Simulation results
 
+**29 November — [ESC opposite-rear traction comparison](ESC_Rear_Traction_Comparison/README.md):** synchronized 100% / 50% / 25% original-Q runs, with sensing, estimation, ABS, TC and ESC. Laps: 61.278 / 92.910 / 99.100 s. This diagnostic comparison does not replace the selected operating configuration.
+
 **Latest official result — 28 November:** [33-corner complete loop](Extreme_33_Corners/README.md) with sensors, EKF, ABS, TC and ESC: 191.074 s lap, 0.505 m maximum actual path error and 0.154 m position-estimation RMSE. The perfect-state reference takes 190.006 s. The campaign also retains the four-case aid test, whole-track recovery comparison and explicitly perfect-state telemetry videos.
 
 **Separate manoeuvre benchmark — 28 November:** [ESC V1 with 13 m transitions](ESC_V1_13m/README.md), including the approved normal-speed 3D comparison, full histories and cone-contact verification. Maximum sideslip is 87.88° without ESC and 1.88° with ESC; the controlled run completes but contacts three cones.

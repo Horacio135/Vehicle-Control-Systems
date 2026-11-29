@@ -1,14 +1,14 @@
 [
   {
-    "id": "video-30",
-    "path": "PROJECT/Results/Temporary_Q_Original_ESC_14/Q_original_14_curves_ABS_TC_ESC_2D_x4.mp4",
+    "id": "video-31",
+    "path": "PROJECT/Results/ESC_Rear_Traction_Comparison/ESC_rear_traction_100_50_25_2D_x4.mp4",
     "include": true,
-    "group": "temporary",
-    "title": "Temporary — original Q, 14 corners with ABS/TC/ESC",
-    "rationale": "Complete sensing/EKF loop with original P5 Q (extended to vy). Lap completes in 348.652 s, but actual speed peaks at only 4.11 m/s against a 35 m/s reference cap; ESC intervenes 76.2% of the time. This is not normal high-speed performance or the selected configuration.",
-    "poster": "PROJECT/Results/Temporary_Q_Original_ESC_14/Preview.png",
-    "detail": "Temporary test · playback ×4 · actual blue car and orange dotted estimated pose · 20 fps",
-    "size_mib": 33.33
+    "group": "comparison",
+    "title": "ESC rear traction — 100%, 50% and 25%",
+    "rationale": "Original-Q complete loop, 14 corners, identical seed. Opposite-rear traction is reduced only during rear-wheel ESC braking. Laps: 61.278 / 92.910 / 99.100 s. The 100% case leaves the corridor; reduced cases retain their CG inside, without body-clearance validation.",
+    "poster": "PROJECT/Results/ESC_Rear_Traction_Comparison/Preview.png",
+    "detail": "Synchronized comparison · playback ×4 · actual cars and dotted estimated poses · 20 fps",
+    "size_mib": 19.67
   },
   {
     "id": "video-25",
