@@ -24,4 +24,4 @@ Completion does not establish universal stability. Utilization and locking belon
 
 Each stage's evidence retains its own configuration. The entire history has not been rerun, and measurements are not transferred between versions.
 
-**Code-only publication:** shared P2 statements are stored once in [minor improvements](../../../minor%20improvements). Historical source is reconstructed and hash-checked before execution; the `.additions.m` excerpts are not standalone programs.
+**Code-only publication:** shared P2 statements are stored once in [base code](../../../base%20code). Historical source is reconstructed and hash-checked before execution; the `.additions.m` excerpts are not standalone programs.

@@ -39,7 +39,7 @@ Autoplay is disabled in a temporary copy only; equations and scenario parameters
 
 ## Source-only publication
 
-Original teaching `.mlx` documents must not be committed. The longitudinal, bicycle, ACC and tracking code references are consolidated in [minor improvements](../minor%20improvements), with a separate academic-foundations section.
+Original teaching `.mlx` documents must not be committed. The completed longitudinal, bicycle, ACC and tracking sources are consolidated in [base code](../base%20code), without exercise prose or a README. Project-specific auxiliary work is explained separately in [minor improvements](../minor%20improvements/README.md).
 
 ```bash
 python PROJECT/Tools/verify_source_publication.py

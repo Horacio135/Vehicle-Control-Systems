@@ -37,4 +37,4 @@ The manifests record source and published hashes. Identical media are stored onc
 
 **Source Exports** provides readable MLX code without creating same-name script shadowing. **Run_Sources** preserves older configurations. V7/V9 compatibility limits remain documented rather than silently fixed. The [current package](../Current%20State/README.md) supplies the active hybrid plant, sensors, EKF and external integration adapters.
 
-The original pre-localization V1–V12 source remains available in [the archived Git revision](https://github.com/Horacio135/Vehicle-Control-Systems/tree/b52aeef7d87d04282984e22a5ac1cce60275f92e).
+Original teaching documents and obsolete native-document links are excluded from publication. The completed reference code is in [base code](../base%20code); [minor improvements](../minor%20improvements/README.md) documents project-specific auxiliary changes.

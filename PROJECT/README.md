@@ -9,7 +9,8 @@ The project develops a four-wheel vehicle plant, trajectory and speed planning, 
 | Directory | Purpose |
 |---|---|
 | [Current State](Current%20State/README.md) | Current callable blocks and complete-loop MATLAB entry points |
-| [minor improvements](minor%20improvements) | Consolidated coursework code and explanation of the academic foundations |
+| [base code](base%20code) | Completed coursework code only |
+| [minor improvements](minor%20improvements/README.md) | Auxiliary project improvements outside the main plant and ABS/TC/ESC development |
 | [Dynamic Model](Dynamic%20Model/README.md) | V1–V8 additions, reconstruction launchers and later archived physical alternatives |
 | [Hybrid Tests](Hybrid%20Tests/README.md) | Tracking, planning and V8–V12 stress-test additions |
 | [Results](Results/README.md) | Recorded videos, plots, numerical histories and comparisons |

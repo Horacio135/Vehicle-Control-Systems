@@ -32,12 +32,13 @@ MATLAB R2026a was used for verification. Do not recursively add every historical
 |---|---|
 | [PROJECT](PROJECT/README.md) | Current implementation, historical code, results and documentation |
 | [Current State](PROJECT/Current%20State/README.md) | Callable plant, sensors, estimator, controllers and simulation entry points |
-| [Minor improvements](PROJECT/minor%20improvements) | Consolidated longitudinal, bicycle, ACC and tracking code; academic foundations and attribution |
+| [Base code](PROJECT/base%20code) | Completed coursework code, without exercise prose or native documents |
+| [Minor improvements](PROJECT/minor%20improvements/README.md) | Auxiliary planning, tracking calibration, sensing, estimation and simulation improvements |
 | [Development history](PROJECT/Documentation/Versions/README.md) | V1–V12 contributions and later milestones |
 | [Results](PROJECT/Results/README.md) | Videos, figures, telemetry and measured comparisons |
 | [Gallery](https://horacio135.github.io/Vehicle-Control-Systems/) | Direct playback of selected official and explicitly temporary recordings |
 
-The former `Base_Model`, `Bicicle_Dynamic_Model`, `ACC controller design` and `Trajectory Tracking` directories are consolidated under `PROJECT/minor improvements`.
+The former `Base_Model`, `Bicicle_Dynamic_Model`, `ACC controller design` and `Trajectory Tracking` directories are consolidated under `PROJECT/base code`.
 
 ## Retained evidence
 
@@ -51,7 +52,7 @@ The 33-corner estimated case has 0.154 m position-estimation RMSE. These retaine
 
 ## Source publication and scope
 
-Only code is published from the teaching exercises. Original `.mlx` documents, instructional prose, embedded outputs and layouts are excluded. [Academic foundations and publication policy](PROJECT/Tools/README.md#source-only-publication).
+Only code is published from the teaching exercises. Original `.mlx` documents, instructional prose, embedded outputs and layouts are excluded. [Source publication policy](PROJECT/Tools/README.md#source-only-publication).
 
 Historical V1–V12 sources no longer repeat the P2 baseline. Shared statements are stored once; each historical source contains its additions and a recipe that reconstructs and hash-checks the complete code locally. [How reconstruction works](PROJECT/Tools/README.md#source-only-publication).
 

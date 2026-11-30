@@ -35,5 +35,5 @@
 "PROJECT/Current State/Ensayos_circuito_extremo/*.m" -text whitespace=-trailing-space,-blank-at-eof
 
 # Preserve byte offsets used by historical code reconstruction.
-"PROJECT/minor improvements/*.m" -text whitespace=-trailing-space,-blank-at-eof
+"PROJECT/base code/*.m" -text whitespace=-trailing-space,-blank-at-eof
 **/*.additions.m -text whitespace=-trailing-space,-blank-at-eof
