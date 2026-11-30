@@ -1,6 +1,6 @@
 proyecto=fileparts(fileparts(fileparts(mfilename('fullpath'))));
 addpath(fullfile(proyecto,'PROJECT','Current State','Estimacion'),'-begin');
-d=load(fullfile(proyecto,'PROJECT/Results/Closed_Loop/histories.mat'));
+d=load(fullfile(proyecto,'PROJECT/Results/Complete Loop/Closed_Loop/histories.mat'));
 h=d.conControl;N=numel(h.t);valores=zeros(2,5);
 for j=1:2
  p=d.p;if j==1,p.Q=diag([.02 .02 .005 .10 .10].^2);end

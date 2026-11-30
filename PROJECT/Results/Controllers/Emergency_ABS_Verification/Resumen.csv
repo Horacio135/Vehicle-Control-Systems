@@ -1,0 +1,3 @@
+caso,ABS_en_emergencia,activacion_s,posicion_activacion_X_m,detencion_total_s,distancia_frenada_total_m,detencion_longitudinal_s,recorrido_hasta_detencion_longitudinal_m,X_detencion_longitudinal_m,velocidad_lateral_final_ms,desvio_lateral_max_m,recorrido_total_12s_m,tiempo_alguna_rueda_bloqueada_s,bloqueo_hasta_detencion_longitudinal_s,volante_solicitado_max_rad,velocidad_lateral_max_ms,guinada_max_rad_s
+1,0,2.056,40.5345405485728,3.598,15.5974758219958,3.598,15.5974758219958,56.1320163705686,0,0,56.1322891886564,9.944,1.544,0,0,0
+2,1,2.056,40.5345405485728,3.558,14.7059286723227,3.558,14.7059286723227,55.2404692208956,0,0,55.2407359263841,0,0,0,0,0

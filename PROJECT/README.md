@@ -1,51 +1,26 @@
-# Project
+# Vehicle Control Systems — project map
 
-[Repository](../README.md) · [Current package](Current%20State/README.md) · [Gallery](https://horacio135.github.io/Vehicle-Control-Systems/)
+[Repository](../README.md) · [Run the selected system](Current%20State/README.md) · [Video gallery](https://horacio135.github.io/Vehicle-Control-Systems/)
 
-The project develops a four-wheel vehicle plant, trajectory and speed planning, noisy measurements, state estimation and coordinated force-based ABS/TC/ESC. The published 33-corner complete loop finishes in 191.074 s with 0.505 m maximum actual path error and 0.154 m position-estimation RMSE. Each result retains its own model and covariance settings.
+The project is organized by responsibility. The selected reference is the 14-corner complete loop with steering-priority ESC, ABS and TC, reduced Q and R = diag([1 1].²). It completes in **47.168 s**, with **0.360 m** maximum actual path error and **0.118 m** position-estimation RMSE. It is a validated simulation configuration, not a frozen final release or experimental vehicle validation.
 
-## Find the implementation and evidence
-
-| Directory | Purpose |
+| Area | What belongs here |
 |---|---|
-| [Current State](Current%20State/README.md) | Current callable blocks and complete-loop MATLAB entry points |
-| [base code](base%20code) | Completed coursework code only |
-| [minor improvements](minor%20improvements/README.md) | Auxiliary project improvements outside the main plant and ABS/TC/ESC development |
-| [Dynamic Model](Dynamic%20Model/README.md) | V1–V8 additions, reconstruction launchers and later archived physical alternatives |
-| [Hybrid Tests](Hybrid%20Tests/README.md) | Tracking, planning and V8–V12 stress-test additions |
-| [Results](Results/README.md) | Recorded videos, plots, numerical histories and comparisons |
-| [Documentation](Documentation/README.md) | Theory, design decisions, version chronology and limitations |
-| [Tools](Tools/README.md) | Historical reconstruction, reproduction and publication checks |
+| [base code](base%20code/README.md) | The completed-code starting point; no teaching prose or native documents |
+| [Dynamic Model](Dynamic%20Model/README.md) | Physical-model development, theory, historical stages and physical alternatives |
+| [Controller Development](Controller%20Development/README.md) | ABS, TC, ESC and emergency development, tests and experimental candidates |
+| [minor improvements](minor%20improvements/README.md) | Speed planning, tracking calibration, sensing, estimation, scenario construction and visualization |
+| [Results](Results/README.md) | Recorded evidence for every stage, with each run's own configuration |
+| [Current State](Current%20State/README.md) | One canonical executable reference; the eventual final system will be frozen here |
+| [Documentation](Documentation/README.md) | Cross-project methodology, chronology, provenance and academic-delivery status |
+| [Tools](Tools/README.md) | Reproduction, historical reconstruction, rendering and publication checks |
 
-[Blocks](Blocks/README.md) and [Modular Architecture](Modular%20Architecture/README.md) are earlier extraction snapshots; they are not alternative current entry points.
-
-## Run a scenario
-
-From the repository root in MATLAB R2026a:
+Earlier `Archive`, `Blocks`, `Modular Architecture` and `Hybrid Tests` directories have been absorbed into these areas. Exact copies are stored once. Obsolete complete source packages are retrieved from a clean Git revision when needed, preserving history without presenting several competing current packages.
 
 ```matlab
-% Complete estimated loop with ABS, TC and ESC, 33 corners.
-run(fullfile('PROJECT','Current State','Ensayos_circuito_extremo', ...
-    'Lazo_completo_sensores_estimador','Ejecutar_lazo_completo_33.m'));
-
-% Separate perfect-state moose manoeuvre with selective-braking ESC.
-run(fullfile('PROJECT','Current State','Ensayos_ESC','Ejecutar_alce_ESC.m'));
+run(fullfile('PROJECT','Current State','Integracion_estado_actual.m'));
 ```
 
-The [14-corner comparison](Current%20State/README.md) remains available as `Current State/Integracion_estado_actual.m`. Use `.m` entry points; the repository no longer distributes native MATLAB scripts. Historical versions use reconstruction launchers and require their recorded configuration, not the current controller settings.
+MATLAB R2026a was used. Runtime outputs go to the ignored `Current State/Resultados` directory; published Results remain recorded evidence. Do not recursively add all historical or experimental folders to the MATLAB path.
 
-## Architecture and scope
-
-```mermaid
-flowchart LR
-    F[Four-wheel plant] --> S[Noisy sensors]
-    S --> E[State estimator]
-    E --> C[Planning and control]
-    C --> A[TC ESC and final ABS]
-    A --> F
-    F --> V[Truth-based evaluation]
-```
-
-The plant interface is `[z_next,tele]=pasoDinamicoSoloTraccion(z,u,p,dt)`, with `u=[FxDI;FxDD;FxTI;FxTD;delta]`. Mixed traction/braking handling depends on the recorded version. Internal tyre memories are not sensor measurements. The physics is planar even in 3D recordings.
-
-The [V1–V12 history](Documentation/Versions/README.md) separates project additions from the shared P2 source. The [academic-foundations section](Tools/README.md#source-only-publication) describes the teaching exercises without redistributing their documents. [Results](Results/README.md) distinguish successful laps, departures and unvalidated assumptions; a completed lap is not proof of full-body cone clearance or experimental fidelity.
+Documentation is English; MATLAB source retains its existing identifiers and comments. Confidential teaching `.mlx` files and prose disguised as MATLAB comments are excluded. Original code-cell comments are allowed. [Publication checks](Tools/README.md).

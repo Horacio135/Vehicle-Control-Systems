@@ -1,6 +1,6 @@
 # Plant manoeuvres
 
-[← Dynamic model](../README.md) · [Braking results](../../Results/V8_Braking/README.md)
+[← Dynamic model](../README.md) · [Braking results](../../Results/Dynamics/V8_Braking/README.md)
 
 These functions receive parameters and function handles from the main MATLAB script. They are not standalone programs to run before initializing the plant. The historical directory name `Ensayos` is retained because existing scripts use it.
 

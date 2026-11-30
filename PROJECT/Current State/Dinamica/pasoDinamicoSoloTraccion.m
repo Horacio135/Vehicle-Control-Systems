@@ -19,10 +19,13 @@ elseif numel(u)==5
 else
     error('SoloTraccion:EntradaInvalida','u debe contener 2 o 5 elementos.');
 end
-if any(fuerzas>0)&&any(fuerzas<0)
-    error('SoloTraccion:SignosMezclados','Esta variante no combina tracción y freno simultáneos.');
-end
-if total>=0
+mixto=any(fuerzas>0)&&any(fuerzas<0);
+if mixto
+    assert(all(fuerzas(1:2)<=0),'La tracción solo se aplica detrás.');
+    [z_next,tele]=pasoTraccion(z,[fuerzas(:);delta],p,dt);
+    tele.modelo='Tracción Pacejka y frenado histórico por rueda';
+    tele.omega_dinamica=[false false fuerzas(3:4)>0];
+elseif total>=0
     assert(all(fuerzas(1:2)==0),'La tracción debe aplicarse a las ruedas traseras.');
     [z_next,tele]=pasoTraccion(z,[fuerzas(:);delta],p,dt);
     tele.modelo='Pacejka en tracción trasera';
@@ -98,6 +101,20 @@ for sub=1:n
     capacidadLateral=sqrt(max(capacidad.^2-Fx.^2,0));
     Fy=capacidadLateral.*tanh(FyPura./max(capacidadLateral,eps));
     bloqueo=(omega<.05)&(solicitadas<0)&(vxLocal>.5);
+    % Rama mixta: conserva la ley histórica en cada rueda frenada.
+    mixto=any(solicitadas>0)&&any(solicitadas<0);
+    frenadas=solicitadas<0;
+    deltaFuerza=dw;
+    if mixto
+        demandaFreno=min(solicitadas,0);totalFreno=sum(demandaFreno);
+        pFreno=p;pFreno.brake_w=demandaFreno/totalFreno;
+        [estadoFreno,teleFreno]=pasoFrenadoAnterior(z(1:20),[totalFreno;delta],pFreno,h);
+        Fx(frenadas)=teleFreno.Fxw(frenadas);
+        Fy(frenadas)=teleFreno.Fyw(frenadas);
+        bloqueo=teleFreno.bloqueo_w;
+        deltaFuerza(frenadas)=teleFreno.delta_fuerza_w(frenadas);
+        z(9:20)=estadoFreno(9:20);
+    end
     parMotor=R*max(solicitadas,0);
     potenciaSolicitada=sum(parMotor.*omega);
     escalaPotencia=1;
@@ -109,8 +126,13 @@ for sub=1:n
     omegaNext=max(0,omega+h*(parMotor-parFreno-R*Fx)/I);
     % Delanteras libres: rodadura cinemática, sin Pacejka longitudinal.
     omegaNext(1:2)=max(0,vxLocal(1:2))/R;
-    FxChasis=Fx.*cos(dw)-Fy.*sin(dw);
-    FyChasis=Fx.*sin(dw)+Fy.*cos(dw);
+    if mixto
+        % Omega de frenada mantiene el diagnóstico cinemático histórico.
+        omegaNext(frenadas)=max(0,vxLocal(frenadas))/R;
+        omegaNext(bloqueo)=0;
+    end
+    FxChasis=Fx.*cos(deltaFuerza)-Fy.*sin(deltaFuerza);
+    FyChasis=Fx.*sin(deltaFuerza)+Fy.*cos(deltaFuerza);
     ax=(sum(FxChasis)-.5*p.rho*p.Cd*p.Af*vx*abs(vx)-sign(vx)*p.fr*p.m*p.g*cos(p.theta)-p.m*p.g*sin(p.theta))/p.m;
     ay=sum(FyChasis)/p.m;
     dr=sum(p.xw.*FyChasis-p.yw.*FxChasis)/p.Iz;
@@ -122,11 +144,16 @@ for sub=1:n
     calorAcum=calorAcum+sum(Fx.*(R*omega-vxLocal)-Fy.*vyLocal);
     axAcum=axAcum+ax;ayAcum=ayAcum+ay;
 end
-z(9:16)=1;z(17:20)=double(bloqueo(:));z_next=z;
+if ~mixto,z(9:16)=1;end
+z(17:20)=double(bloqueo(:));z_next=z;
 tele=struct('Fxw',FxAcum/n,'Fyw',FyAcum/n,'Fzw',FzAcum/n, ...
     'Fmax_w',p.muw.*FzAcum/n,'Fmax_peak_w',p.muw.*FzAcum/n, ...
     'kappa',kappa,'omega',z(21:24).','alpha_w',alpha, ...
     'bloqueo_w',bloqueo,'ax',axAcum/n,'ay',ayAcum/n, ...
     'potenciaMotor',potenciaAcum/n,'potenciaDisipada',calorAcum/n, ...
     'escalaPotencia',escalaPotencia,'Fxw_sol',solicitadas);
+if mixto
+ tele.Fmax_w(frenadas)=teleFreno.Fmax_w(frenadas);
+ tele.eta_brake=z(13:16).';tele.eta_slip=z(9:12).';
+end
 end

@@ -1,6 +1,6 @@
 # Numerical evidence
 
-[← Results](../README.md) · [All-run summary](summary_all_runs.csv) · [Video inventory](video_inventory.csv) · [Run sources](../Run_Sources/README.md)
+[← Results](../README.md) · [All-run summary](summary_all_runs.csv) · [Video inventory](video_inventory.csv) · [Run sources](../../minor%20improvements/Trajectory/Recorded_Runs/README.md)
 
 **50 recorded histories**, exported from previously saved MAT files without rerunning simulations or modifying the plant. A history is a recorded execution: repeated baseline cases, kinematic/dynamic manoeuvres and braking tests are included. These are not 50 independent experiments.
 
@@ -41,3 +41,7 @@ Original integration uses approximately 0.002 s steps. Temporal CSVs are reduced
 | V12_aggressive_3D | One 35 m/s extreme-demand car and its baseline |
 
 The first saved hybrid test, at 6/14, differs from the current V8 file, at 6/10. That difference is preserved: the failure at 14 m/s is not attributed to the 10 m/s case. Figures and videos have their own campaign configurations in their README files.
+
+## Exact-content aliases
+
+Byte-identical sampled CSV files are stored once. [aliases.json](aliases.json) maps previous filenames to canonical telemetry. The 50 experiment records remain separate; matching exported bytes do not imply independent repeated trials or identical configurations.

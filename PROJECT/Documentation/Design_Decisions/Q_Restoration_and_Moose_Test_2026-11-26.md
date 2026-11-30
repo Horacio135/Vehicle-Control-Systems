@@ -1,7 +1,7 @@
 # Q restoration and retained Moose Test 02
 
-**Historical record:** superseded for the active configuration by the [27 November ABS/Q decision](Modulated_ABS_2026-11-27.md). Working Q is reduced again; these older recordings retain their original ABS and configuration.
-[← Estimator analysis](../Estimator_Q_and_Failure_Analysis.md) · [Moose Test 02 evidence](../../Results/Moose_Test_02/README.md) · [Runnable scenario](../../Current%20State/Ensayos_alce_seguimiento/)
+**Historical record:** superseded for the active configuration by the [27 November ABS/Q decision](../../Controller%20Development/ABS/Design.md). Working Q is reduced again; these older recordings retain their original ABS and configuration.
+[← Estimator analysis](../../minor%20improvements/Estimation/Analysis.md) · [Moose Test 02 evidence](../../Results/Controllers/Moose_Test_02/README.md) · [Runnable scenario](https://github.com/Horacio135/Vehicle-Control-Systems/tree/f6297ceb581373dfe2cbe942dca34fd9cf5a44ac/PROJECT/Current%20State/Ensayos_alce_seguimiento)
 
 ## Restore uncertainty assumptions before further estimator work
 

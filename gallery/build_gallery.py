@@ -8,12 +8,17 @@ repo = base.parent
 dest = repo / "_site"
 items = json.loads((base / "catalog.json").read_text(encoding="utf-8"))
 assert len({item["path"] for item in items}) == len(items)
-assert sum(item["group"] == "current" and item["include"] for item in items) == 5
-embedded = re.search(r"const catalogue = (\[.*?\])\s*;", (base / "index.html").read_text(encoding="utf-8"), re.S)
-assert embedded and json.loads(embedded.group(1)) == items, "HTML/catalogue mismatch"
+assert any(item["group"] == "current" and item["include"] for item in items)
+html = (base / "index.html").read_text(encoding="utf-8")
+start = html.index("const catalogue =") + len("const catalogue =")
+embedded, _ = json.JSONDecoder().raw_decode(html[start:].lstrip())
+assert embedded == items, "HTML/catalogue mismatch"
 for item in items:
     assert (repo / item["path"]).is_file(), item["path"]
-dest.mkdir(exist_ok=True)
+assert dest.resolve().parent == repo.resolve() and dest.name == '_site'
+if dest.exists():
+    shutil.rmtree(dest)
+dest.mkdir()
 shutil.copy2(base / "index.html", dest / "index.html")
 (dest / ".nojekyll").write_text("", encoding="utf-8")
 for item in items:

@@ -1,0 +1,14 @@
+{
+  "sensores_en_lazo": false,
+  "estimador_en_lazo": false,
+  "control_recibe_estado_real": true,
+  "misma_capacidad_interna_del_control": true,
+  "dinamica_y_controladores_modificados": false,
+  "parametros_Q_y_ruido_modificados": false,
+  "giro_de_direccion_max_rad": 0,
+  "velocidad_lateral_max_ms": 0,
+  "velocidad_guinada_max_rad_s": 0,
+  "desviacion_lateral_max_m": 0,
+  "umbral_detencion_ms": 0.1,
+  "tiempo_ensayo_s": 12
+}

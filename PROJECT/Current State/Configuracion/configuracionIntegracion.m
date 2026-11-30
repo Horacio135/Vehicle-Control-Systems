@@ -15,7 +15,7 @@ p.direccion_bias=0;               % Sesgo angular [rad].
 % 27/11/2026: se recupera la configuración de la vuelta de 47.370 s.
 % Sensores, R, P inicial y algoritmo permanecen sin cambios.
 p.Q=diag([.001 .001 .00001 .003 .003].^2);
-p.R=diag([p.gps_sigma p.gps_sigma].^2);
+p.R=diag([1 1].^2); % Incertidumbre GPS asumida por el EKF; ruido real 0.5 m.
 % Intensidad por segundo de cambios en ay y dirección (hipótesis iniciales).
 p.estimador=struct('q_ay',25,'q_direccion',.002);
 cfg.usarSensoresEstimador=true;
@@ -24,7 +24,7 @@ cfg.usarSensoresEstimador=true;
 cfg.compararEstadoPerfecto=false;
 % Destino común de futuras simulaciones y renderizaciones del lazo completo.
 carpetaEstadoActual=fileparts(fileparts(mfilename('fullpath')));
-cfg.carpetaResultados=fullfile(carpetaEstadoActual,'Resultados','Lazo_completo_ABS_modulado_2026-11-27');
+cfg.carpetaResultados=fullfile(carpetaEstadoActual,'Resultados');
 cfg.guardarResultados=true;
 end
 

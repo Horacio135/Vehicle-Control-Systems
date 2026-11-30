@@ -1,0 +1,10 @@
+{
+  "verificacion": "Superada",
+  "pasos_con_apoyo": 376,
+  "pasos_con_frenada_neta": 40,
+  "apoyo_maximo_observado_N": 58.850139585671755,
+  "prueba_planta_duracion_s": 0.1,
+  "r_planta_resta_izquierda_rad_s": 0.023943881215292871,
+  "r_planta_resta_derecha_rad_s": -0.023943881215292871,
+  "nota": "Estados sintéticos: no constituyen validación de una vuelta ni calibración."
+}

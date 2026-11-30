@@ -3,8 +3,8 @@
 This page records the **historical V1–V12 decisions**. For subsequent tyre-model
 experiments, Ackermann, sensing, estimation and complete-loop integration, read
 the [post-V12 decision ledger](Post_V12_Decisions.md),
-[technical report](../Dynamics_Development.md) and
-[Q/failure analysis](../Estimator_Q_and_Failure_Analysis.md).
+[technical report](../../Dynamic%20Model/Theory.md) and
+[Q/failure analysis](../../minor%20improvements/Estimation/Analysis.md).
 
 [← Documentation](../README.md) · [Version history](../Versions/README.md) · [Results](../../Results/README.md)
 
@@ -67,7 +67,7 @@ Maximum driving-force demand rises from 2500 to 5000 N and tauAcel drops from 0.
 The next phase keeps the plant frozen and assembles the block architecture. Yaw reference, estimation signals, wheel-force allocation, actuator limits and coordination must be defined. Slip-based ABS/TCS still require wheel angular speed, radius/inertia and a force–slip law. Slip-angle convention, lock-mode assumptions and adhesion parameters need review/calibration before conclusions are extended to a real vehicle.
 
 
-[27 November: modulated ABS, working Q, research and validation](Modulated_ABS_2026-11-27.md).
+[27 November: modulated ABS, working Q, research and validation](../../Controller%20Development/ABS/Design.md).
 
 
-**33-corner complete loop, 28 November:** sensors/EKF and ABS/TC/ESC complete in 191.074 s; +0.56% versus perfect state. [Integration, results and academic scope](Extreme_33_Corners_2026-11-28.md).
+**33-corner complete loop, 28 November:** sensors/EKF and ABS/TC/ESC complete in 191.074 s; +0.56% versus perfect state. [Integration, results and academic scope](../../Controller%20Development/Validation/Recorded_33_Corner_Integration.md).

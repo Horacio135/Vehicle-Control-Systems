@@ -34,7 +34,7 @@ for folder in ['Base_Model','Bicicle_Dynamic_Model','ACC controller design','Tra
     if (ROOT/folder).exists():errors.append('Unconsolidated directory: '+folder)
 base_code=ROOT/'PROJECT/base code'
 if not base_code.is_dir():errors.append('Missing completed base-code directory')
-if (base_code/'README.md').exists():errors.append('Preserve the user removal of the base-code README')
+if not (base_code/'README.md').is_file():errors.append('Missing project-authored base-code navigation README')
 if not (ROOT/'PROJECT/minor improvements/README.md').is_file():errors.append('Missing auxiliary-improvements documentation')
 index=json.loads((ROOT/'PROJECT/Documentation/historical_source_index.json').read_text())
 for item in index['snapshots']:

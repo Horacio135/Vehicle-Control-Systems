@@ -1,0 +1,15 @@
+{
+  "source_ref": "f6297ceb581373dfe2cbe942dca34fd9cf5a44ac",
+  "scenarios": {
+    "abs14_before_steering": "PROJECT/Current State/Integracion_estado_actual.m",
+    "selective_esc_moose": "PROJECT/Current State/Ensayos_ESC/Ejecutar_alce_ESC.m",
+    "tracking_moose": "PROJECT/Current State/Ensayos_alce_seguimiento/Ejecutar_alce_seguimiento.m",
+    "complete_loop_33": "PROJECT/Current State/Ensayos_circuito_extremo/Lazo_completo_sensores_estimador/Ejecutar_lazo_completo_33.m",
+    "initial_plant_template": "PROJECT/Modular Architecture/runSimulation.m"
+  },
+  "restore_paths": [
+    "PROJECT/Current State",
+    "PROJECT/Blocks",
+    "PROJECT/Modular Architecture"
+  ]
+}

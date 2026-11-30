@@ -1,0 +1,143 @@
+{
+  "selected": {
+    "finalizacion": "Vuelta completada",
+    "tiempo_s": 47.168,
+    "avance_pct": 100.00009820538796,
+    "error_lateral_max_m": 0.36019506182226591,
+    "rmse_posicion_estimador_m": 0.11755097195975173,
+    "ABS_s": 8.916,
+    "TC_s": 19.114,
+    "ESC_s": 3.282,
+    "proyecciones_carga": 0,
+    "porcentaje_CG_fuera_corredor": 0,
+    "Q": [
+      [
+        1E-6,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1E-6,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1.0000000000000002E-10,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        9E-6,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        9E-6
+      ]
+    ],
+    "velocidad_max_ms": 35.090276873046527,
+    "referencia_max_ms": 35,
+    "porcentaje_tiempo_ESC": 6.9578121687513246,
+    "horizonte_max_s": 600,
+    "R": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "gps_sigma": 0.5,
+    "semilla": 1,
+    "sensores_estimador": true,
+    "ESC_direccion_s": 3.11,
+    "ESC_freno_s": 0.704,
+    "correccion_direccion_max_grados": 2.9981631463409171,
+    "limite_correccion_grados": 3
+  },
+  "direct": {
+    "finalizacion": "Vuelta completada",
+    "tiempo_s": 47.112,
+    "avance_pct": 100.00034528428966,
+    "error_lateral_max_m": 0.31269768052352886,
+    "rmse_posicion_estimador_m": 0,
+    "ABS_s": 8.872,
+    "TC_s": 18.692,
+    "ESC_s": 2.906,
+    "proyecciones_carga": 0,
+    "porcentaje_CG_fuera_corredor": 0,
+    "Q": [
+      [
+        1E-6,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1E-6,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1.0000000000000002E-10,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        9E-6,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        9E-6
+      ]
+    ],
+    "velocidad_max_ms": 35.093615988344688,
+    "referencia_max_ms": 35,
+    "porcentaje_tiempo_ESC": 6.1680179988962944,
+    "horizonte_max_s": 600,
+    "R": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "gps_sigma": 0.5,
+    "semilla": 1,
+    "sensores_estimador": false,
+    "ESC_direccion_s": 2.844,
+    "ESC_freno_s": 0.41000000000000003,
+    "correccion_direccion_max_grados": 2.9965855821306469,
+    "limite_correccion_grados": 3
+  },
+  "status": "passed"
+}

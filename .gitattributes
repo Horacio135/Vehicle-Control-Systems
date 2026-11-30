@@ -37,3 +37,8 @@
 # Preserve byte offsets used by historical code reconstruction.
 "PROJECT/base code/*.m" -text whitespace=-trailing-space,-blank-at-eof
 **/*.additions.m -text whitespace=-trailing-space,-blank-at-eof
+
+# Preserve canonical MATLAB sources and recorded evidence across platforms.
+"PROJECT/**/*.m" -text whitespace=-trailing-space,-blank-at-eof
+"PROJECT/Results/**/*.csv" -text whitespace=cr-at-eol
+"PROJECT/Results/**/*.json" -text whitespace=cr-at-eol

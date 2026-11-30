@@ -1,0 +1,19 @@
+{
+  "id": "reducedQ_R1",
+  "Q_sigma": [
+    0.001,
+    0.001,
+    1e-05,
+    0.003,
+    0.003
+  ],
+  "R_sigma": [
+    1.0,
+    1.0
+  ],
+  "semilla": 1,
+  "usarSensoresEstimador": true,
+  "result_directory": "PROJECT/Results/Complete Loop/Selected_14_2026_11_30",
+  "selected_current": true,
+  "GPS_noise_sigma_m": 0.5
+}

@@ -12,9 +12,9 @@ function [FxFinales, deltaFinal, mem, info] = controlTotal(est, ref, trayectoria
 %   FxFinales: fuerzas por rueda [DI DD TI TD], positivas en tracción [N].
 %   deltaFinal: ángulo de dirección de las ruedas delanteras [rad].
 %   mem: memorias actualizadas; info: modo y diagnósticos.
-% Prioridad: emergencia > ABS o TC. ABS y TC nunca se llaman a la vez.
-% Emergencia evita ambos limitadores y mantiene el enclavamiento del bloque
-% existente. Para reiniciarlo se debe reiniciar mem.emergencia.
+% Prioridad de demanda: emergencia > conductor normal. TC solo en tracción.
+% La frenada de emergencia pasa por el mismo ABS final con memoria explícita.
+% Se conserva el enclavamiento; para reiniciarlo, reiniciar mem.emergencia.
 % Tracción igual en ambas traseras: se usa el menor límite de las dos.
 % Frenada nominal [.3 .3 .2 .2], corregida individualmente por el ABS.
 % La plantilla conecta u=[FxFinales(:);deltaFinal] con la dinámica vigente.
@@ -45,10 +45,24 @@ info=struct('modo','libre','emergenciaActiva',emergenciaActiva, ...
     'FxSolicitada',FxSolicitada,'deltaSolicitado',deltaSolicitado);
 deltaFinal=deltaSolicitado;
 if emergenciaActiva
-    % La orden de emergencia es la única que llega a la salida.
+    % La emergencia sustituye al conductor, pero no anula la protección ABS.
     FxFinales=repartirFuerza(FxEmergencia);
     deltaFinal=deltaEmergencia;
-    mem.abs=[]; % La emergencia tiene prioridad; no reanudar un ciclo antiguo.
+    habilitarABS=true;
+    if isfield(p,'abs') && isfield(p.abs,'habilitado')
+        validateattributes(p.abs.habilitado,{'logical','numeric'},{'real','finite','scalar'});
+        assert(p.abs.habilitado==0 || p.abs.habilitado==1,'controlTotal:InterruptorABS','p.abs.habilitado debe ser lógico.');
+        habilitarABS=logical(p.abs.habilitado);
+    end
+    if habilitarABS
+        if ~isfield(est,'zControl')
+            error('controlTotal:EstadoEstimadoIncompleto','ABS en emergencia necesita est.zControl predicho.');
+        end
+        [FxFinales,info.ABS,mem.abs]=controlABS(FxFinales,est.zControl,p,mem.abs,dt);
+        info.ABSActivo=true;
+    else
+        mem.abs=[];
+    end
     info.modo='emergencia';
     return
 end

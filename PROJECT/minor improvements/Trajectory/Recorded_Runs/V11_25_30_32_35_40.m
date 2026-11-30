@@ -1,0 +1,5 @@
+% Fuente histórica reconstruida desde la base compartida y sus aportaciones.
+carpetaHistorica=fileparts(mfilename('fullpath'));
+addpath(fullfile(carpetaHistorica,'../../../Tools'));
+archivoHistorico=reconstruirFuenteHistorica(fullfile(carpetaHistorica,'V11_25_30_32_35_40.recipe.json'));
+run(archivoHistorico);

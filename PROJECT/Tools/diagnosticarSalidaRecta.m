@@ -1,7 +1,7 @@
 base=fileparts(mfilename('fullpath'));
 proyecto=fileparts(fileparts(fileparts(mfilename('fullpath'))));
-d=load(fullfile(proyecto,'PROJECT/Results/Closed_Loop/histories.mat'));
-a=load(fullfile(proyecto,'PROJECT/Results/Ackermann/histories.mat'),'sinControl');
+d=load(fullfile(proyecto,'PROJECT/Results/Complete Loop/Closed_Loop/histories.mat'));
+a=load(fullfile(proyecto,'PROJECT/Results/Dynamics/Ackermann/histories.mat'),'sinControl');
 casos={d.sinControl,d.conControl,a.sinControl};
 nombres={'Estimado sin ABS/TC','Estimado con ABS/TC','Perfecto sin ABS/TC previo'};
 eventos=[];muestras=[];

@@ -6,13 +6,19 @@ This section records auxiliary project work supporting the main development of t
 
 | Auxiliary work | Project change | Implementation or evidence |
 |---|---|---|
-| Reference-speed mapping | Replace a constant target with a curvature-limited, periodic acceleration/braking profile | [Current integration source](../Current%20State/Integracion_estado_actual.m), `planificarVelocidad`; [V9 additions](../Hybrid%20Tests/Source%20Exports/Prueba_hibrida_V9_PurePursuit.additions.m) |
+| Reference-speed mapping | Replace a constant target with a curvature-limited, periodic acceleration/braking profile | [Current integration source](https://github.com/Horacio135/Vehicle-Control-Systems/blob/f6297ceb581373dfe2cbe942dca34fd9cf5a44ac/PROJECT/Current%20State/Integracion_estado_actual.m), `planificarVelocidad`; [V9 additions](Trajectory/History/Source%20Exports/Prueba_hibrida_V9_PurePursuit.additions.m) |
 | Pure Pursuit calibration and connection | Tune speed-dependent lookahead and supply the estimated pose and longitudinal speed | [Lateral tracking block](../Current%20State/Control/controlLateral.m); [configuration](../Current%20State/Configuracion/configuracionSoloTraccion.m) |
-| Demanding test circuits | Build linked corners, straights, chicanes and repeated manoeuvres with known geometry | [14-corner integration](../Current%20State/Integracion_estado_actual.m); [33-corner generator](../Current%20State/Ensayos_circuito_extremo/generarCircuitoExtremo.m) |
+| Demanding test circuits | Build linked corners, straights, chicanes and repeated manoeuvres with known geometry | [14-corner integration](https://github.com/Horacio135/Vehicle-Control-Systems/blob/f6297ceb581373dfe2cbe942dca34fd9cf5a44ac/PROJECT/Current%20State/Integracion_estado_actual.m); [33-corner generator](https://github.com/Horacio135/Vehicle-Control-Systems/blob/f6297ceb581373dfe2cbe942dca34fd9cf5a44ac/PROJECT/Current%20State/Ensayos_circuito_extremo/generarCircuitoExtremo.m) |
 | Measurement channels | Add lateral acceleration and measured steering, with explicit sampling and unavailable-data handling | [Sensors](../Current%20State/Sensores/sensores.m) |
-| State-estimation adaptation | Expand the inherited estimator to the states needed by the manoeuvres and make covariance choices traceable | [Estimator](../Current%20State/Estimacion/estimadorEstado.m); [Q studies](../Documentation/Estimator_Q_and_Failure_Analysis.md) |
+| State-estimation adaptation | Expand the inherited estimator to the states needed by the manoeuvres and make covariance choices traceable | [Estimator](../Current%20State/Estimacion/estimadorEstado.m); [Q studies](Estimation/Analysis.md) |
 | Integration and interfaces | Connect measured/estimated signals to the existing blocks and maintain controller-owned memories separately from simulated sensors | [Adapter](../Current%20State/adaptarEntradaControl.m); [capacity interface](../Current%20State/estimarCapacidadControl.m) |
 | Visualization and reproducibility | Add 2D/3D views, measured-versus-estimated overlays, video export and configuration-specific result records | [Recorded results](../Results/README.md); [reproduction tools](../Tools/README.md) |
+
+## Source areas
+
+- [Trajectory history](Trajectory/History/README.md): former hybrid tests and historical speed-map scenarios.
+- [Estimation analysis](Estimation/Analysis.md) and sensing history: channel and estimator adaptations.
+- Simulation/Scenarios: six recent Q/R specifications sharing one implementation.
 
 ## Reference-speed mapping
 
@@ -55,7 +61,7 @@ Here, “dynamic” refers to scheduling the preview with speed. The target poin
 
 The shorter current preview produces a more local steering request. Its suitability depends on curvature, speed and estimation quality; it does not guarantee cone clearance. Target re-anchoring to the nearest path point also exists in the [base P4 code](../base%20code/P4_tracking_reference.m) and is retained. Neither feature is presented as a newly invented control law. The project contribution here is the calibration, interface adaptation and evaluation in its circuits.
 
-The steering correction produced by ESC remains documented in the main [control development](../Documentation/ESC_V1.md). This section does not redefine ABS, TC or ESC.
+The steering correction produced by ESC remains documented in the main [control development](../Controller%20Development/ESC/Selective_Braking_Theory.md). This section does not redefine ABS, TC or ESC.
 
 ## Other supporting changes
 

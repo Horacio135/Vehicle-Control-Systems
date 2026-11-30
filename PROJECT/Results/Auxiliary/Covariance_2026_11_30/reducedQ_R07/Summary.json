@@ -1,0 +1,69 @@
+{
+  "finalizacion": "Vuelta completada",
+  "tiempo_s": 47.202,
+  "avance_pct": 100.00023938305584,
+  "error_lateral_max_m": 0.37428548902005015,
+  "rmse_posicion_estimador_m": 0.12735591097373644,
+  "ABS_s": 8.886000000000001,
+  "TC_s": 19.304000000000002,
+  "ESC_s": 2.932,
+  "proyecciones_carga": 0,
+  "porcentaje_CG_fuera_corredor": 0,
+  "Q": [
+    [
+      1E-6,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1E-6,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1.0000000000000002E-10,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      9E-6,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      9E-6
+    ]
+  ],
+  "velocidad_max_ms": 35.083454152884016,
+  "referencia_max_ms": 35,
+  "porcentaje_tiempo_ESC": 6.2113380222015087,
+  "horizonte_max_s": 600,
+  "R": [
+    [
+      0.48999999999999994,
+      0
+    ],
+    [
+      0,
+      0.48999999999999994
+    ]
+  ],
+  "gps_sigma": 0.5,
+  "semilla": 1,
+  "ESC_direccion_s": 2.84,
+  "ESC_freno_s": 0.442,
+  "correccion_direccion_max_grados": 2.6575356608114342,
+  "limite_correccion_grados": 3
+}

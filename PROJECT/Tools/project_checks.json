@@ -1,0 +1,20 @@
+{
+  "success": true,
+  "areas": [
+    "Controller Development",
+    "Current State",
+    "Documentation",
+    "Dynamic Model",
+    "Results",
+    "Tools",
+    "base code",
+    "minor improvements"
+  ],
+  "local_links_checked": 692,
+  "historical_sources_verified": 25,
+  "historical_records": 50,
+  "gallery_players": 18,
+  "selected_lap_s": 47.168,
+  "errors": [],
+  "scope": "Packaging, source publication and recorded evidence; runtime verification is a separate recorded MATLAB check."
+}

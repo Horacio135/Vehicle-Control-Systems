@@ -1,6 +1,8 @@
+> 30 November update: Q/R adjustment is permitted. The selected reference is steering ESC V1, reduced Q and R=[1 1] before squaring; tractor-support V2 remains block-verified only. Earlier entries retain their original dates and assumptions.
+
 # Decisions after V12
 
-[← Design history](README.md) · [Technical development](../Dynamics_Development.md) · [Current package](../../Current%20State/README.md) · [Results](../../Results/Closed_Loop/README.md)
+[← Design history](README.md) · [Technical development](../../Dynamic%20Model/Theory.md) · [Current package](../../Current%20State/README.md) · [Results](../../Results/Complete%20Loop/Closed_Loop/README.md)
 
 This ledger records the decisions that led from the V12 stress scenario to the current complete loop. Rejected experiments remain evidence; they are not active default models.
 
@@ -22,8 +24,8 @@ This ledger records the decisions that led from the V12 stress scenario to the c
 
 ## Evidence does not support stronger claims
 
-The current ABS/TC are force limiters, not physical-slip feedback control. ESC V1 has since been implemented and connected to the [33-corner estimated loop](../../Results/Extreme_33_Corners/README.md); there is still no evasive steering planner or experimentally calibrated combined tyre. The first uncontrolled departure precedes large estimator divergence, while later vx-clamping exposes a plant/estimator mismatch. Neither “the estimator alone caused the first departure” nor “the estimator is validated because ABS/TC keep the car on track” follows from the records.
+The current ABS/TC are force limiters, not physical-slip feedback control. ESC V1 has since been implemented and connected to the [33-corner estimated loop](../../Results/Complete%20Loop/Extreme_33_Corners/README.md); there is still no evasive steering planner or experimentally calibrated combined tyre. The first uncontrolled departure precedes large estimator divergence, while later vx-clamping exposes a plant/estimator mismatch. Neither “the estimator alone caused the first departure” nor “the estimator is validated because ABS/TC keep the car on track” follows from the records.
 
 ## Review before the next internal changes
 
-Review the no-reverse constraint mismatch, covariance consistency during extreme motion and the available measurements before changing physics or estimator equations. Separate TC-only and ABS-only experiments, further random seeds, outages and same-measurement replay are appropriate next checks. Steering-actuator limits and simultaneous driving/selective-braking actuation remain limitations. The current ESC removes motor drive during selective braking to satisfy the existing plant contract. See the [33-corner decisions](Extreme_33_Corners_2026-11-28.md) for the completed integration and academic scope.
+Review the no-reverse constraint mismatch, covariance consistency during extreme motion and the available measurements before changing physics or estimator equations. Separate TC-only and ABS-only experiments, further random seeds, outages and same-measurement replay are appropriate next checks. Steering-actuator limits and simultaneous driving/selective-braking actuation remain limitations. The current ESC removes motor drive during selective braking to satisfy the existing plant contract. See the [33-corner decisions](../../Controller%20Development/Validation/Recorded_33_Corner_Integration.md) for the completed integration and academic scope.

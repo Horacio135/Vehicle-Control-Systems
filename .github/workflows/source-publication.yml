@@ -12,4 +12,4 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - run: python PROJECT/Tools/verify_source_publication.py
+      - run: python PROJECT/Tools/verify_project.py

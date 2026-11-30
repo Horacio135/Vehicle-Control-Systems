@@ -10,7 +10,7 @@ Expose plant limits with more demanding corners and rapid throttle/brake applica
 
 The 631.56 m circuit has fourteen corners, a chicane, a 90° R4 m corner after a 172 m straight, and a 70° R3.5 m corner. Maximum targets use exponential application: 95% in 90 ms for acceleration and 60 ms for braking.
 
-**Source:** [Prueba_hibrida_V10_Estres_14_curvas.m](../../../Hybrid%20Tests/Source%20Exports/Prueba_hibrida_V10_Estres_14_curvas.additions.m). The linked additions omit statements shared with P2. The source launcher reconstructs them locally from the single shared reference.
+**Source:** [Prueba_hibrida_V10_Estres_14_curvas.m](../../../minor%20improvements/Trajectory/History/Source%20Exports/Prueba_hibrida_V10_Estres_14_curvas.additions.m). The linked additions omit statements shared with P2. The source launcher reconstructs them locally from the single shared reference.
 
 ## Simulations and results
 

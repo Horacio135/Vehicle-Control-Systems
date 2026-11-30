@@ -10,7 +10,7 @@ Accelerate on straights and slow before corners instead of following the first h
 
 Curvature limits, v² sweeps, periodic profile queries and a longitudinal PI are combined. Campaigns use 14/18/22/26, then 6/10/14/18/22 m/s.
 
-**Source:** [Prueba_hibrida_V9_PurePursuit_animada.m](../../../Hybrid%20Tests/Source%20Exports/Prueba_hibrida_V9_PurePursuit_animada.additions.m). The linked additions omit statements shared with P2. The source launcher reconstructs them locally from the single shared reference.
+**Source:** [Prueba_hibrida_V9_PurePursuit_animada.m](../../../minor%20improvements/Trajectory/History/Source%20Exports/Prueba_hibrida_V9_PurePursuit_animada.additions.m). The linked additions omit statements shared with P2. The source launcher reconstructs them locally from the single shared reference.
 
 ## Simulations and results
 
