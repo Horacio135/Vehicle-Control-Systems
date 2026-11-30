@@ -2,7 +2,7 @@
 
 [← Project](../README.md) · [Results](../Results/README.md) · [Videos](../Results/Hybrid_Tests/README.md) · [History](../Documentation/Versions/README.md)
 
-**V8 dynamics combined with Pure Pursuit and longitudinal control.** The tracking basis comes from coursework practice 4; these scenarios do not yet implement ESC. Each Live Script includes local functions to avoid depending on the original university directory.
+**V8 dynamics combined with Pure Pursuit and longitudinal control.** The tracking basis comes from coursework practice 4; these scenarios do not yet implement ESC. Each MATLAB script includes local functions to avoid depending on the original university directory.
 
 ## Choose a scenario
 

@@ -2,7 +2,7 @@
 
 [← Project](../README.md) · [Frozen plant specification](../Dynamic%20Model/README.md#plant-interface)
 
-**This template currently runs the frozen dynamic plant only.** The original Live Scripts are retained. Sensing, estimation, lateral, longitudinal and emergency functions are available in [Blocks](../Blocks/README.md), alongside the relocated plant, initializer and a new force-based rear traction limiter. These are not yet connected in this simulation loop; ABS and ESC are not implemented.
+**This template currently runs the frozen dynamic plant only.** The original MATLAB scripts are retained. Sensing, estimation, lateral, longitudinal and emergency functions are available in [Blocks](../Blocks/README.md), alongside the relocated plant, initializer and a new force-based rear traction limiter. These are not yet connected in this simulation loop; ABS and ESC are not implemented.
 
 ## Files
 

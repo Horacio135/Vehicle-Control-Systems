@@ -10,7 +10,7 @@ Accelerate on straights and slow before corners instead of following the first h
 
 Curvature limits, v² sweeps, periodic profile queries and a longitudinal PI are combined. Campaigns use 14/18/22/26, then 6/10/14/18/22 m/s.
 
-**Source:** [Prueba_hibrida_V9_PurePursuit_animada.mlx](../../../Hybrid%20Tests/Prueba_hibrida_V9_PurePursuit_animada.mlx). Readable `.m` code is available in that family's Source Exports directory.
+**Source:** [Prueba_hibrida_V9_PurePursuit_animada.m](../../../Hybrid%20Tests/Source%20Exports/Prueba_hibrida_V9_PurePursuit_animada.additions.m). The linked additions omit statements shared with P2. The source launcher reconstructs them locally from the single shared reference.
 
 ## Simulations and results
 
@@ -23,3 +23,5 @@ Artifacts are indexed in [Results](../../../Results/README.md). Recent metrics c
 Current non-animated V9 has six cases but 2×2 plot layouts; the limitation is documented. Animated five-case V9 is the recommended entry point.
 
 Each stage's evidence retains its own configuration. The entire history has not been rerun, and measurements are not transferred between versions.
+
+**Code-only publication:** shared P2 statements are stored once in [minor improvements](../../../minor%20improvements/README.md). Historical source is reconstructed and hash-checked before execution; the `.additions.m` excerpts are not standalone programs.

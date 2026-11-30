@@ -10,7 +10,7 @@ Reduce corner-entry speed less and start braking later without changing the plan
 
 ayMax=11, axFreno=12 m/s² and anticipacionPI=0; axAcel remains 6. A V10 baseline comparison and a single-car 35 m/s 3D variant are retained.
 
-**Source:** [Prueba_hibrida_V11_Mapeo_limite.mlx](../../../Hybrid%20Tests/Prueba_hibrida_V11_Mapeo_limite.mlx). Readable `.m` code is available in that family's Source Exports directory.
+**Source:** [Prueba_hibrida_V11_Mapeo_limite.m](../../../Hybrid%20Tests/Source%20Exports/Prueba_hibrida_V11_Mapeo_limite.additions.m). The linked additions omit statements shared with P2. The source launcher reconstructs them locally from the single shared reference.
 
 ## Simulations and results
 
@@ -23,3 +23,5 @@ Artifacts are indexed in [Results](../../../Results/README.md). Recent metrics c
 The improvement is scenario-specific and increases approximate locking. The 3D display retains planar physics and does not add wheel rotation.
 
 Each stage's evidence retains its own configuration. The entire history has not been rerun, and measurements are not transferred between versions.
+
+**Code-only publication:** shared P2 statements are stored once in [minor improvements](../../../minor%20improvements/README.md). Historical source is reconstructed and hash-checked before execution; the `.additions.m` excerpts are not standalone programs.

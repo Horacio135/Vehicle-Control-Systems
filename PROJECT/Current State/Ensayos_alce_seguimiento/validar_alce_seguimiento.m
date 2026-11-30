@@ -58,7 +58,6 @@ sgtitle('Alce PP 02 con Pure Pursuit y referencia de rapidez constante | Punto r
 exportgraphics(f,fullfile(salida,'Resumen_trayectorias.png'),'Resolution',150);close(f);
 % Live Script de entrada, sin ejecutar otra vez los ensayos.
 carpeta=fullfile(base,'Ensayos_alce_seguimiento');
-matlab.internal.liveeditor.openAndSave(fullfile(carpeta,'Ejecutar_alce_seguimiento.m'),fullfile(carpeta,'Ejecutar_alce_seguimiento.mlx'));
 ver=struct('casos',1,'mp4',numel(archivos),'fotogramas_inicio_medio_final_leidos',true, ...
  'sin_frenada_solicitada',true,'ABS_sin_intervencion',true,'bloques_del_ensayo_verificados_SHA256',true,'configuracion_Q_excluida_por_restauracion_posterior',true, ...
  'sin_sensores_estimador',true,'sin_ESC',true,'PurePursuit_actual',true,'referencia_rapidez_constante',true);

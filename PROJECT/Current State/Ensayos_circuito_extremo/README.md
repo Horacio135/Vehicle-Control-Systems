@@ -17,7 +17,7 @@ addpath(fullfile('PROJECT','Current State','Ensayos_circuito_extremo','Lazo_comp
 Renderizar_lazo_completo_33_2D;
 ```
 
-The renderer can also use the published MAT when no new local simulation exists. Results of new runs go to `Current State/Resultados/Lazo_completo_33_curvas`, preserving published evidence. The default fourteen-corner Live Script is still a separate ABS comparison; it has not silently gained ESC.
+The renderer can also use the published MAT when no new local simulation exists. Results of new runs go to `Current State/Resultados/Lazo_completo_33_curvas`, preserving published evidence. The default fourteen-corner MATLAB script is still a separate ABS comparison; it has not silently gained ESC.
 
 ## Other retained scenarios
 

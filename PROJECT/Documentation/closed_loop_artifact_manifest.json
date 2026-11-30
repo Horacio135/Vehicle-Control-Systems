@@ -149,24 +149,18 @@
       "kind": "active_source"
     },
     {
-      "path": "PROJECT/Current State/Integracion_estado_actual.mlx",
-      "source": "local-project/estado actual/Integracion_estado_actual.mlx",
-      "sha256": "20a353eeae65b99c228ece69f1687667a57c4d3d946efcd4082b15b8087b0bc8",
-      "source_sha256": "20a353eeae65b99c228ece69f1687667a57c4d3d946efcd4082b15b8087b0bc8",
-      "bytes": 8145,
-      "kind": "active_source"
-    },
-    {
       "path": "PROJECT/Current State/Source Exports/Integracion_estado_actual.m",
-      "source": "local-project/estado actual/Integracion_estado_actual.m",
+      "source": "local-project/estado actual/Integracion_estado_actual.mlx",
       "sha256": "1e36b7b5868fd50a2601cee6465e28432f213b315649bde0110fcd361511cbbb",
+      "source_sha256": "1e36b7b5868fd50a2601cee6465e28432f213b315649bde0110fcd361511cbbb",
       "bytes": 15268,
       "kind": "active_source",
-      "source_sha256": "1e36b7b5868fd50a2601cee6465e28432f213b315649bde0110fcd361511cbbb"
+      "original_native_sha256": "20a353eeae65b99c228ece69f1687667a57c4d3d946efcd4082b15b8087b0bc8",
+      "source_format": "Code-only export from excluded native document"
     },
     {
       "path": "PROJECT/Dynamic Model/Archived Models/Pacejka_V1/fuerzaPacejka.m",
-      "source": "histórico/04_Arquitectura_modular_2026-11-22_23/Bloques/03_Pacejka_V1/fuerzaPacejka.m",
+      "source": "histÃ³rico/04_Arquitectura_modular_2026-11-22_23/Bloques/03_Pacejka_V1/fuerzaPacejka.m",
       "sha256": "f2471b8eb4ed41f53660c4aad6806fc2ad9cd35ab228532d5da610810a8930b6",
       "source_sha256": "f2471b8eb4ed41f53660c4aad6806fc2ad9cd35ab228532d5da610810a8930b6",
       "bytes": 380,
@@ -174,7 +168,7 @@
     },
     {
       "path": "PROJECT/Dynamic Model/Archived Models/Pacejka_V1/inicializarEstadoPacejka.m",
-      "source": "histórico/04_Arquitectura_modular_2026-11-22_23/Bloques/03_Pacejka_V1/inicializarEstadoPacejka.m",
+      "source": "histÃ³rico/04_Arquitectura_modular_2026-11-22_23/Bloques/03_Pacejka_V1/inicializarEstadoPacejka.m",
       "sha256": "3ea532972256183c905fd12ff90e9ae394f6160ab4386712f9e8368cf13b513b",
       "source_sha256": "3ea532972256183c905fd12ff90e9ae394f6160ab4386712f9e8368cf13b513b",
       "bytes": 475,
@@ -182,7 +176,7 @@
     },
     {
       "path": "PROJECT/Dynamic Model/Archived Models/Pacejka_V1/parametrosPacejka.m",
-      "source": "histórico/04_Arquitectura_modular_2026-11-22_23/Bloques/03_Pacejka_V1/parametrosPacejka.m",
+      "source": "histÃ³rico/04_Arquitectura_modular_2026-11-22_23/Bloques/03_Pacejka_V1/parametrosPacejka.m",
       "sha256": "9da4d5d0d07dcc22e423e3d3a0de4adb11bf708ba0069e1fa53076036ec2bdf7",
       "source_sha256": "9da4d5d0d07dcc22e423e3d3a0de4adb11bf708ba0069e1fa53076036ec2bdf7",
       "bytes": 841,
@@ -190,7 +184,7 @@
     },
     {
       "path": "PROJECT/Dynamic Model/Archived Models/Pacejka_V1/pasoDinamicoPacejka.m",
-      "source": "histórico/04_Arquitectura_modular_2026-11-22_23/Bloques/03_Pacejka_V1/pasoDinamicoPacejka.m",
+      "source": "histÃ³rico/04_Arquitectura_modular_2026-11-22_23/Bloques/03_Pacejka_V1/pasoDinamicoPacejka.m",
       "sha256": "8b89e4eef3c97f6cc92c7c51ef30d584c0192776839521d3d62ea19ac0439fd8",
       "source_sha256": "8b89e4eef3c97f6cc92c7c51ef30d584c0192776839521d3d62ea19ac0439fd8",
       "bytes": 4279,
@@ -198,7 +192,7 @@
     },
     {
       "path": "PROJECT/Dynamic Model/Archived Models/Discarded_Pacejka_V2/fuerzaBloqueoPacejkaV2.m",
-      "source": "histórico/04_Arquitectura_modular_2026-11-22_23/Bloques/04_Pacejka_V2_descartada/fuerzaBloqueoPacejkaV2.m",
+      "source": "histÃ³rico/04_Arquitectura_modular_2026-11-22_23/Bloques/04_Pacejka_V2_descartada/fuerzaBloqueoPacejkaV2.m",
       "sha256": "491d9cc32606ac3e3fd1779c9e5c8b820c6c98210dba0eb2daf4fbb2b73e2923",
       "source_sha256": "491d9cc32606ac3e3fd1779c9e5c8b820c6c98210dba0eb2daf4fbb2b73e2923",
       "bytes": 629,
@@ -206,7 +200,7 @@
     },
     {
       "path": "PROJECT/Dynamic Model/Archived Models/Discarded_Pacejka_V2/fuerzaLateralPacejkaV2.m",
-      "source": "histórico/04_Arquitectura_modular_2026-11-22_23/Bloques/04_Pacejka_V2_descartada/fuerzaLateralPacejkaV2.m",
+      "source": "histÃ³rico/04_Arquitectura_modular_2026-11-22_23/Bloques/04_Pacejka_V2_descartada/fuerzaLateralPacejkaV2.m",
       "sha256": "8a60159002dd09ddcfbe170d2ad8e2a556a026880b11000326abea4eda2d96d5",
       "source_sha256": "8a60159002dd09ddcfbe170d2ad8e2a556a026880b11000326abea4eda2d96d5",
       "bytes": 455,
@@ -214,7 +208,7 @@
     },
     {
       "path": "PROJECT/Dynamic Model/Archived Models/Discarded_Pacejka_V2/fuerzaLongitudinalPacejkaV2.m",
-      "source": "histórico/04_Arquitectura_modular_2026-11-22_23/Bloques/04_Pacejka_V2_descartada/fuerzaLongitudinalPacejkaV2.m",
+      "source": "histÃ³rico/04_Arquitectura_modular_2026-11-22_23/Bloques/04_Pacejka_V2_descartada/fuerzaLongitudinalPacejkaV2.m",
       "sha256": "b53cf240d82712c4db03d2300509cc63e959b8df1c577c864fd7c302c36a6504",
       "source_sha256": "b53cf240d82712c4db03d2300509cc63e959b8df1c577c864fd7c302c36a6504",
       "bytes": 581,
@@ -222,7 +216,7 @@
     },
     {
       "path": "PROJECT/Dynamic Model/Archived Models/Discarded_Pacejka_V2/fuerzasCombinadasPacejkaV2.m",
-      "source": "histórico/04_Arquitectura_modular_2026-11-22_23/Bloques/04_Pacejka_V2_descartada/fuerzasCombinadasPacejkaV2.m",
+      "source": "histÃ³rico/04_Arquitectura_modular_2026-11-22_23/Bloques/04_Pacejka_V2_descartada/fuerzasCombinadasPacejkaV2.m",
       "sha256": "5fd1993a290f9b38faf5ce5887607d807db9cfced4ea2b238d2acd18f88ec2f3",
       "source_sha256": "5fd1993a290f9b38faf5ce5887607d807db9cfced4ea2b238d2acd18f88ec2f3",
       "bytes": 1180,
@@ -230,7 +224,7 @@
     },
     {
       "path": "PROJECT/Dynamic Model/Archived Models/Discarded_Pacejka_V2/inicializarEstadoPacejkaV2.m",
-      "source": "histórico/04_Arquitectura_modular_2026-11-22_23/Bloques/04_Pacejka_V2_descartada/inicializarEstadoPacejkaV2.m",
+      "source": "histÃ³rico/04_Arquitectura_modular_2026-11-22_23/Bloques/04_Pacejka_V2_descartada/inicializarEstadoPacejkaV2.m",
       "sha256": "9444d6df4a8899d565a1ad61d45cfe12df87bac82793accfdc994bbe564da3f3",
       "source_sha256": "9444d6df4a8899d565a1ad61d45cfe12df87bac82793accfdc994bbe564da3f3",
       "bytes": 486,
@@ -238,7 +232,7 @@
     },
     {
       "path": "PROJECT/Dynamic Model/Archived Models/Discarded_Pacejka_V2/parametrosPacejkaV2.m",
-      "source": "histórico/04_Arquitectura_modular_2026-11-22_23/Bloques/04_Pacejka_V2_descartada/parametrosPacejkaV2.m",
+      "source": "histÃ³rico/04_Arquitectura_modular_2026-11-22_23/Bloques/04_Pacejka_V2_descartada/parametrosPacejkaV2.m",
       "sha256": "867f67667c2566c8c20472ca9b929071a39b24c04dfd56315e9e39012d8b1fa4",
       "source_sha256": "867f67667c2566c8c20472ca9b929071a39b24c04dfd56315e9e39012d8b1fa4",
       "bytes": 1225,
@@ -246,7 +240,7 @@
     },
     {
       "path": "PROJECT/Dynamic Model/Archived Models/Discarded_Pacejka_V2/pasoDinamicoPacejkaV2.m",
-      "source": "histórico/04_Arquitectura_modular_2026-11-22_23/Bloques/04_Pacejka_V2_descartada/pasoDinamicoPacejkaV2.m",
+      "source": "histÃ³rico/04_Arquitectura_modular_2026-11-22_23/Bloques/04_Pacejka_V2_descartada/pasoDinamicoPacejkaV2.m",
       "sha256": "a9765437d6df747ad48364e85343f12a48a77d86354f030fa47cb0cc098220a2",
       "source_sha256": "a9765437d6df747ad48364e85343f12a48a77d86354f030fa47cb0cc098220a2",
       "bytes": 4175,
@@ -254,7 +248,7 @@
     },
     {
       "path": "PROJECT/Dynamic Model/Archived Models/Traction_Only_Before_Ackermann/fuerzaTractoraPacejka.m",
-      "source": "histórico/04_Arquitectura_modular_2026-11-22_23/Bloques/05_Pacejka_solo_traccion/fuerzaTractoraPacejka.m",
+      "source": "histÃ³rico/04_Arquitectura_modular_2026-11-22_23/Bloques/05_Pacejka_solo_traccion/fuerzaTractoraPacejka.m",
       "sha256": "eb9f3dd8b14b2c52ea4155803bd9ad0a6f9d77dbbf850a2887368b048f0e184c",
       "source_sha256": "eb9f3dd8b14b2c52ea4155803bd9ad0a6f9d77dbbf850a2887368b048f0e184c",
       "bytes": 395,
@@ -262,7 +256,7 @@
     },
     {
       "path": "PROJECT/Dynamic Model/Archived Models/Traction_Only_Before_Ackermann/inicializarEstadoSoloTraccion.m",
-      "source": "histórico/04_Arquitectura_modular_2026-11-22_23/Bloques/05_Pacejka_solo_traccion/inicializarEstadoSoloTraccion.m",
+      "source": "histÃ³rico/04_Arquitectura_modular_2026-11-22_23/Bloques/05_Pacejka_solo_traccion/inicializarEstadoSoloTraccion.m",
       "sha256": "c0dea0f3613a6725905a1177256aa2066d5c397f0beca825679db5b8225d4a60",
       "source_sha256": "c0dea0f3613a6725905a1177256aa2066d5c397f0beca825679db5b8225d4a60",
       "bytes": 489,
@@ -270,7 +264,7 @@
     },
     {
       "path": "PROJECT/Dynamic Model/Archived Models/Traction_Only_Before_Ackermann/parametrosSoloTraccion.m",
-      "source": "histórico/04_Arquitectura_modular_2026-11-22_23/Bloques/05_Pacejka_solo_traccion/parametrosSoloTraccion.m",
+      "source": "histÃ³rico/04_Arquitectura_modular_2026-11-22_23/Bloques/05_Pacejka_solo_traccion/parametrosSoloTraccion.m",
       "sha256": "e8ce5a0a1f86c19e974ce0fbfae8eef2a3af1e743b5a613e2679a0f2d9f36713",
       "source_sha256": "e8ce5a0a1f86c19e974ce0fbfae8eef2a3af1e743b5a613e2679a0f2d9f36713",
       "bytes": 859,
@@ -278,7 +272,7 @@
     },
     {
       "path": "PROJECT/Dynamic Model/Archived Models/Traction_Only_Before_Ackermann/pasoDinamicoSoloTraccion.m",
-      "source": "histórico/04_Arquitectura_modular_2026-11-22_23/Bloques/05_Pacejka_solo_traccion/pasoDinamicoSoloTraccion.m",
+      "source": "histÃ³rico/04_Arquitectura_modular_2026-11-22_23/Bloques/05_Pacejka_solo_traccion/pasoDinamicoSoloTraccion.m",
       "sha256": "14a2dbe679b35a22b06868471b4b24f432cfa02f6761307d74a382d94be3f773",
       "source_sha256": "14a2dbe679b35a22b06868471b4b24f432cfa02f6761307d74a382d94be3f773",
       "bytes": 6371,
@@ -286,7 +280,7 @@
     },
     {
       "path": "PROJECT/Dynamic Model/Archived Models/Traction_Only_Before_Ackermann/pasoFrenadoAnterior.m",
-      "source": "histórico/04_Arquitectura_modular_2026-11-22_23/Bloques/05_Pacejka_solo_traccion/pasoFrenadoAnterior.m",
+      "source": "histÃ³rico/04_Arquitectura_modular_2026-11-22_23/Bloques/05_Pacejka_solo_traccion/pasoFrenadoAnterior.m",
       "sha256": "05f0229862e35f8008875c2301e82ddaf25d266b80f6563af7656be2cea034a3",
       "source_sha256": "05f0229862e35f8008875c2301e82ddaf25d266b80f6563af7656be2cea034a3",
       "bytes": 7526,
@@ -294,7 +288,7 @@
     },
     {
       "path": "PROJECT/Dynamic Model/Archived Models/Before_Ackermann/fuerzaTractoraPacejka.m",
-      "source": "histórico/05_2026-11-23_Ackermann/00_Antes_Ackermann/Dinamica/fuerzaTractoraPacejka.m",
+      "source": "histÃ³rico/05_2026-11-23_Ackermann/00_Antes_Ackermann/Dinamica/fuerzaTractoraPacejka.m",
       "sha256": "eb9f3dd8b14b2c52ea4155803bd9ad0a6f9d77dbbf850a2887368b048f0e184c",
       "source_sha256": "eb9f3dd8b14b2c52ea4155803bd9ad0a6f9d77dbbf850a2887368b048f0e184c",
       "bytes": 395,
@@ -302,7 +296,7 @@
     },
     {
       "path": "PROJECT/Dynamic Model/Archived Models/Before_Ackermann/inicializarEstadoSoloTraccion.m",
-      "source": "histórico/05_2026-11-23_Ackermann/00_Antes_Ackermann/Dinamica/inicializarEstadoSoloTraccion.m",
+      "source": "histÃ³rico/05_2026-11-23_Ackermann/00_Antes_Ackermann/Dinamica/inicializarEstadoSoloTraccion.m",
       "sha256": "c0dea0f3613a6725905a1177256aa2066d5c397f0beca825679db5b8225d4a60",
       "source_sha256": "c0dea0f3613a6725905a1177256aa2066d5c397f0beca825679db5b8225d4a60",
       "bytes": 489,
@@ -310,7 +304,7 @@
     },
     {
       "path": "PROJECT/Dynamic Model/Archived Models/Before_Ackermann/pasoDinamicoSoloTraccion.m",
-      "source": "histórico/05_2026-11-23_Ackermann/00_Antes_Ackermann/Dinamica/pasoDinamicoSoloTraccion.m",
+      "source": "histÃ³rico/05_2026-11-23_Ackermann/00_Antes_Ackermann/Dinamica/pasoDinamicoSoloTraccion.m",
       "sha256": "14a2dbe679b35a22b06868471b4b24f432cfa02f6761307d74a382d94be3f773",
       "source_sha256": "14a2dbe679b35a22b06868471b4b24f432cfa02f6761307d74a382d94be3f773",
       "bytes": 6371,
@@ -318,7 +312,7 @@
     },
     {
       "path": "PROJECT/Dynamic Model/Archived Models/Before_Ackermann/pasoFrenadoAnterior.m",
-      "source": "histórico/05_2026-11-23_Ackermann/00_Antes_Ackermann/Dinamica/pasoFrenadoAnterior.m",
+      "source": "histÃ³rico/05_2026-11-23_Ackermann/00_Antes_Ackermann/Dinamica/pasoFrenadoAnterior.m",
       "sha256": "05f0229862e35f8008875c2301e82ddaf25d266b80f6563af7656be2cea034a3",
       "source_sha256": "05f0229862e35f8008875c2301e82ddaf25d266b80f6563af7656be2cea034a3",
       "bytes": 7526,
@@ -326,7 +320,7 @@
     },
     {
       "path": "PROJECT/Dynamic Model/Archived Models/Before_Sensor_Extension/sensores.m",
-      "source": "histórico/06_2026-11-26_Sensores/00_Antes_ampliacion_sensores/Sensores/sensores.m",
+      "source": "histÃ³rico/06_2026-11-26_Sensores/00_Antes_ampliacion_sensores/Sensores/sensores.m",
       "sha256": "330ea7da8a6f1ee703ce5be5f99f7a29904cec88c3443d7b711a5588ac688f4b",
       "source_sha256": "330ea7da8a6f1ee703ce5be5f99f7a29904cec88c3443d7b711a5588ac688f4b",
       "bytes": 831,
@@ -334,7 +328,7 @@
     },
     {
       "path": "PROJECT/Dynamic Model/Archived Models/Before_EKF_Extension/estimadorEstado.m",
-      "source": "histórico/07_2026-11-26_Estimador/00_Antes_ampliacion_estimador/Estimacion/estimadorEstado.m",
+      "source": "histÃ³rico/07_2026-11-26_Estimador/00_Antes_ampliacion_estimador/Estimacion/estimadorEstado.m",
       "sha256": "f2ea7044171b82c89b83cff5c29cad0d3eae39f986a4e64aa33de1d43637e72c",
       "source_sha256": "f2ea7044171b82c89b83cff5c29cad0d3eae39f986a4e64aa33de1d43637e72c",
       "bytes": 1166,
@@ -978,15 +972,9 @@
       "kind": "portable_scenario"
     },
     {
-      "path": "PROJECT/Current State/Ensayos_alce_seguimiento/Ejecutar_alce_seguimiento.mlx",
-      "sha256": "6bd84a8321abf2e094c35201cc2a83a0c19a396fe74b9039e96a09f3acdc5067",
-      "bytes": 3139,
-      "kind": "portable_scenario"
-    },
-    {
       "path": "PROJECT/Current State/Ensayos_alce_seguimiento/README.md",
-      "sha256": "f12bde2f946736e847b0a194b16d5007b8dad812a95da348f557ff5bfa8cf059",
-      "bytes": 1281,
+      "sha256": "f3ff669374c8bb983b00d90eaf918bbf1ff3f76c5cb34907af560de5aee2ceb7",
+      "bytes": 1280,
       "kind": "portable_scenario"
     },
     {
@@ -1003,8 +991,8 @@
     },
     {
       "path": "PROJECT/Current State/Ensayos_alce_seguimiento/validar_alce_seguimiento.m",
-      "sha256": "9d5eb06f07496d30b0e18ee9f5516f31cfc78e1fdea1c31166e4529b724adb40",
-      "bytes": 4022,
+      "sha256": "66ff1b260b1efa0ea351b7997f3984334a0fcd4aec5ae272d43039232d9d64d9",
+      "bytes": 3817,
       "kind": "portable_scenario"
     },
     {
@@ -1093,7 +1081,7 @@
     },
     {
       "path": "PROJECT/Archive/2026-11-27_Before_Modulated_ABS/Dinamica/angulosAckermann.m",
-      "source": "local-project/histórico/2026-11-27_Antes_ABS_modulado/Dinamica/angulosAckermann.m",
+      "source": "local-project/histÃ³rico/2026-11-27_Antes_ABS_modulado/Dinamica/angulosAckermann.m",
       "bytes": 1487,
       "sha256": "ff8a4ea8eea29e3e2139a16211683a2a5f752f5e4f3d96dddca63887e7ec407c",
       "kind": "archived_source",
@@ -1101,7 +1089,7 @@
     },
     {
       "path": "PROJECT/Archive/2026-11-27_Before_Modulated_ABS/Dinamica/fuerzaTractoraPacejka.m",
-      "source": "local-project/histórico/2026-11-27_Antes_ABS_modulado/Dinamica/fuerzaTractoraPacejka.m",
+      "source": "local-project/histÃ³rico/2026-11-27_Antes_ABS_modulado/Dinamica/fuerzaTractoraPacejka.m",
       "bytes": 395,
       "sha256": "eb9f3dd8b14b2c52ea4155803bd9ad0a6f9d77dbbf850a2887368b048f0e184c",
       "kind": "archived_source",
@@ -1109,7 +1097,7 @@
     },
     {
       "path": "PROJECT/Archive/2026-11-27_Before_Modulated_ABS/Dinamica/inicializarEstadoSoloTraccion.m",
-      "source": "local-project/histórico/2026-11-27_Antes_ABS_modulado/Dinamica/inicializarEstadoSoloTraccion.m",
+      "source": "local-project/histÃ³rico/2026-11-27_Antes_ABS_modulado/Dinamica/inicializarEstadoSoloTraccion.m",
       "bytes": 489,
       "sha256": "c0dea0f3613a6725905a1177256aa2066d5c397f0beca825679db5b8225d4a60",
       "kind": "archived_source",
@@ -1117,7 +1105,7 @@
     },
     {
       "path": "PROJECT/Archive/2026-11-27_Before_Modulated_ABS/Dinamica/pasoDinamicoSoloTraccion.m",
-      "source": "local-project/histórico/2026-11-27_Antes_ABS_modulado/Dinamica/pasoDinamicoSoloTraccion.m",
+      "source": "local-project/histÃ³rico/2026-11-27_Antes_ABS_modulado/Dinamica/pasoDinamicoSoloTraccion.m",
       "bytes": 6462,
       "sha256": "90a1aafd9994d84403624a5c6c3de3e9d07bdea584d29bc04e94338aa8db542f",
       "kind": "archived_source",
@@ -1125,7 +1113,7 @@
     },
     {
       "path": "PROJECT/Archive/2026-11-27_Before_Modulated_ABS/Dinamica/pasoFrenadoAnterior.m",
-      "source": "local-project/histórico/2026-11-27_Antes_ABS_modulado/Dinamica/pasoFrenadoAnterior.m",
+      "source": "local-project/histÃ³rico/2026-11-27_Antes_ABS_modulado/Dinamica/pasoFrenadoAnterior.m",
       "bytes": 7674,
       "sha256": "cbc60e441ba2ab5135d22ebdde37f2eb63eb763e63e54bb591f1d814526b6e05",
       "kind": "archived_source",
@@ -1133,7 +1121,7 @@
     },
     {
       "path": "PROJECT/Archive/2026-11-27_Before_Modulated_ABS/Control/controlABS.m",
-      "source": "local-project/histórico/2026-11-27_Antes_ABS_modulado/Control/controlABS.m",
+      "source": "local-project/histÃ³rico/2026-11-27_Antes_ABS_modulado/Control/controlABS.m",
       "bytes": 2434,
       "sha256": "96d75e82206bf3f8b19ec2e6313087047a3fb7f08b005d4ea2894e3adc386b1f",
       "kind": "archived_source",
@@ -1141,7 +1129,7 @@
     },
     {
       "path": "PROJECT/Archive/2026-11-27_Before_Modulated_ABS/Control/controlEmergencia.m",
-      "source": "local-project/histórico/2026-11-27_Antes_ABS_modulado/Control/controlEmergencia.m",
+      "source": "local-project/histÃ³rico/2026-11-27_Antes_ABS_modulado/Control/controlEmergencia.m",
       "bytes": 960,
       "sha256": "b9a863cb41f0f116f049888abcc24357d6b9bb9ea2d04a00e18edcc30dbdecea",
       "kind": "archived_source",
@@ -1149,7 +1137,7 @@
     },
     {
       "path": "PROJECT/Archive/2026-11-27_Before_Modulated_ABS/Control/controlLateral.m",
-      "source": "local-project/histórico/2026-11-27_Antes_ABS_modulado/Control/controlLateral.m",
+      "source": "local-project/histÃ³rico/2026-11-27_Antes_ABS_modulado/Control/controlLateral.m",
       "bytes": 1451,
       "sha256": "f2edbdb95ef2bfb54b83a09f6eff097ecaea09f93ade68ccaf6ab49154222a1c",
       "kind": "archived_source",
@@ -1157,7 +1145,7 @@
     },
     {
       "path": "PROJECT/Archive/2026-11-27_Before_Modulated_ABS/Control/controlLongitudinal.m",
-      "source": "local-project/histórico/2026-11-27_Antes_ABS_modulado/Control/controlLongitudinal.m",
+      "source": "local-project/histÃ³rico/2026-11-27_Antes_ABS_modulado/Control/controlLongitudinal.m",
       "bytes": 1793,
       "sha256": "d9f8dc75ba519c5e870b7297f8f9d6a3061bc5691c1b246db6dd013410a4664a",
       "kind": "archived_source",
@@ -1165,7 +1153,7 @@
     },
     {
       "path": "PROJECT/Archive/2026-11-27_Before_Modulated_ABS/Control/controlTotal.m",
-      "source": "local-project/histórico/2026-11-27_Antes_ABS_modulado/Control/controlTotal.m",
+      "source": "local-project/histÃ³rico/2026-11-27_Antes_ABS_modulado/Control/controlTotal.m",
       "bytes": 3685,
       "sha256": "3ae88f660d12ba34698476aa46116c3b09823df6795273c3ded2806cf41882d8",
       "kind": "archived_source",
@@ -1173,7 +1161,7 @@
     },
     {
       "path": "PROJECT/Archive/2026-11-27_Before_Modulated_ABS/Control/controlTraccion.m",
-      "source": "local-project/histórico/2026-11-27_Antes_ABS_modulado/Control/controlTraccion.m",
+      "source": "local-project/histÃ³rico/2026-11-27_Antes_ABS_modulado/Control/controlTraccion.m",
       "bytes": 3132,
       "sha256": "056e7b9ddbe8600704ba6b624ab8700b82b015ac8ad41e79cececc72fb222d2a",
       "kind": "archived_source",
@@ -1181,7 +1169,7 @@
     },
     {
       "path": "PROJECT/Archive/2026-11-27_Before_Modulated_ABS/Configuracion/configuracionIntegracion.m",
-      "source": "local-project/histórico/2026-11-27_Antes_ABS_modulado/Configuracion/configuracionIntegracion.m",
+      "source": "local-project/histÃ³rico/2026-11-27_Antes_ABS_modulado/Configuracion/configuracionIntegracion.m",
       "bytes": 1721,
       "sha256": "ba59940c0cc41140ee2b73f3e4f18e985e68bd7cf6df83eb5685a455271748ec",
       "kind": "archived_source",
@@ -1189,7 +1177,7 @@
     },
     {
       "path": "PROJECT/Archive/2026-11-27_Before_Modulated_ABS/Configuracion/configuracionSoloTraccion.m",
-      "source": "local-project/histórico/2026-11-27_Antes_ABS_modulado/Configuracion/configuracionSoloTraccion.m",
+      "source": "local-project/histÃ³rico/2026-11-27_Antes_ABS_modulado/Configuracion/configuracionSoloTraccion.m",
       "bytes": 1697,
       "sha256": "27e3940ffb95d9bbc541aed95d14bc544e94623fa898296bfb5c3d5da982d492",
       "kind": "archived_source",
@@ -1197,7 +1185,7 @@
     },
     {
       "path": "PROJECT/Archive/2026-11-27_Before_Modulated_ABS/Configuracion/parametrosSoloTraccion.m",
-      "source": "local-project/histórico/2026-11-27_Antes_ABS_modulado/Configuracion/parametrosSoloTraccion.m",
+      "source": "local-project/histÃ³rico/2026-11-27_Antes_ABS_modulado/Configuracion/parametrosSoloTraccion.m",
       "bytes": 938,
       "sha256": "00f01e9db0387a3ba03f8ae59790e61de4d32037a847c8b1e05c60b366dc1cab",
       "kind": "archived_source",
@@ -1205,7 +1193,7 @@
     },
     {
       "path": "PROJECT/Archive/2026-11-27_Before_Modulated_ABS/Sensores/sensores.m",
-      "source": "local-project/histórico/2026-11-27_Antes_ABS_modulado/Sensores/sensores.m",
+      "source": "local-project/histÃ³rico/2026-11-27_Antes_ABS_modulado/Sensores/sensores.m",
       "bytes": 4277,
       "sha256": "1bb885c55b1fffb11703da36f9cde8ba92e63812366a3ca9f885f802b08ff692",
       "kind": "archived_source",
@@ -1213,7 +1201,7 @@
     },
     {
       "path": "PROJECT/Archive/2026-11-27_Before_Modulated_ABS/Estimacion/estimadorEstado.m",
-      "source": "local-project/histórico/2026-11-27_Antes_ABS_modulado/Estimacion/estimadorEstado.m",
+      "source": "local-project/histÃ³rico/2026-11-27_Antes_ABS_modulado/Estimacion/estimadorEstado.m",
       "bytes": 5179,
       "sha256": "255ad046a2054a34e9e021bb9fa419a0c1c4bbe6a001802dfdc05ec37a6f5a5d",
       "kind": "archived_source",
@@ -1221,7 +1209,7 @@
     },
     {
       "path": "PROJECT/Archive/2026-11-27_Before_Modulated_ABS/adaptarEntradaControl.m",
-      "source": "local-project/histórico/2026-11-27_Antes_ABS_modulado/adaptarEntradaControl.m",
+      "source": "local-project/histÃ³rico/2026-11-27_Antes_ABS_modulado/adaptarEntradaControl.m",
       "bytes": 835,
       "sha256": "40b158eb9096ecf786f651ae11ca64879758eab52316cd4a3111b198a44467c1",
       "kind": "archived_source",
@@ -1229,17 +1217,17 @@
     },
     {
       "path": "PROJECT/Archive/2026-11-27_Before_Modulated_ABS/estimarCapacidadControl.m",
-      "source": "local-project/histórico/2026-11-27_Antes_ABS_modulado/estimarCapacidadControl.m",
+      "source": "local-project/histÃ³rico/2026-11-27_Antes_ABS_modulado/estimarCapacidadControl.m",
       "bytes": 2638,
       "sha256": "579b49130897498816cf89ed4319c6e97fcfbffc74ce1a697b856ca80bd78949",
       "kind": "archived_source",
       "source_sha256": "579b49130897498816cf89ed4319c6e97fcfbffc74ce1a697b856ca80bd78949"
     },
     {
-      "path": "PROJECT/Archive/2026-11-27_Before_Modulated_ABS/Integracion_estado_actual.mlx",
-      "source": "local-project/histórico/2026-11-27_Antes_ABS_modulado/Integracion_estado_actual.mlx",
-      "bytes": 8077,
-      "sha256": "4a39bda689ffccb647ae735afc4f7ee789fefc2d1111b819c030e2a97a19d1ff",
+      "path": "PROJECT/Archive/2026-11-27_Before_Modulated_ABS/Integracion_estado_actual.m",
+      "source": "local-project/histÃ³rico/2026-11-27_Antes_ABS_modulado/Integracion_estado_actual.mlx",
+      "bytes": 14585,
+      "sha256": "ab524dbdfc5cc06c1e62a298209241c219edc58ba327745865038d1c9e701375",
       "kind": "archived_source",
       "source_sha256": "4a39bda689ffccb647ae735afc4f7ee789fefc2d1111b819c030e2a97a19d1ff"
     },
@@ -1707,14 +1695,6 @@
       "kind": "active_source"
     },
     {
-      "path": "PROJECT/Current State/Ensayos_ESC/Ejecutar_alce_ESC.mlx",
-      "source": "local-state/Ensayos_ESC/Ejecutar_alce_ESC.mlx",
-      "sha256": "893252be4e99f54cb6279fa175f6ca7d9b4e1ffdaa9ed534a05002ef35e65146",
-      "source_sha256": "893252be4e99f54cb6279fa175f6ca7d9b4e1ffdaa9ed534a05002ef35e65146",
-      "bytes": 2925,
-      "kind": "active_source"
-    },
-    {
       "path": "PROJECT/Results/ESC_V1_13m/Alce_ESC_V1_13m_3D_naranja_giro15_opuesto.mp4",
       "source": "selected ESC V1 13m evidence",
       "sha256": "5eb440ca2aa8fa816b7e6871335f1fb1627ed364f8e1daf6dde9ffde5b44cd3e",
@@ -1752,7 +1732,7 @@
     {
       "path": "PROJECT/Results/ESC_V1_13m/README.md",
       "source": "selected ESC V1 13m evidence",
-      "sha256": "a5d6d8ccb8547246901ba0e8326032c4a2c967b5e6c7ea59a083408fbba19304",
+      "sha256": "6e1d2592fb2f5871717fd7502b8d9389bbe67bbe4b257c2da8718dd980ac1bcb",
       "bytes": 3891,
       "kind": "recorded_evidence"
     },
@@ -1804,13 +1784,6 @@
       "sha256": "4e33cee91263d4443817543073a28de636e42a7b23c456b58bc7fdba7b283d5f",
       "bytes": 275,
       "kind": "recorded_evidence"
-    },
-    {
-      "path": "PROJECT/Results/ESC_V1_13m/Visualizacion_3D_ESC_V1_13m.mlx",
-      "source": "selected ESC V1 13m evidence",
-      "sha256": "c4e71a3b24e68409d6cc9f65a065669a23f85634b30b9e8c8795bcccf7bb7d10",
-      "bytes": 3032,
-      "kind": "recorded_evidence"
     }
   ],
   "deduplicated_files": [
@@ -1848,5 +1821,6 @@
     "publication_adaptations": "New scenario paths made portable; historical integration-Q hash excluded from manoeuvre verification because Q restoration occurred later.",
     "current_update": "ESC V1 dedicated perfect-state manoeuvre and approved 3D recording; full estimated loop unchanged.",
     "ESC_integrated_into_estimated_loop": false
-  }
+  },
+  "publication_format_updated": "2026-11-30"
 }

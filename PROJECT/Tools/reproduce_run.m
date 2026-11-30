@@ -1,7 +1,7 @@
 function outputFile = reproduce_run(snapshotName, outputDirectory)
 % Re-run a published historical source snapshot without auto-starting animation.
 % Example: reproduce_run('V12_35_3D.m', fullfile(tempdir,'vehicle_v12'))
-% The original snapshot and current Live Scripts are never rewritten.
+% Shared P2 statements are restored locally; published additions stay unchanged.
 arguments
     snapshotName (1,:) char
     outputDirectory (1,:) char = fullfile(tempdir,'vehicle_project_results')
@@ -17,6 +17,10 @@ temporaryDir=tempname;mkdir(temporaryDir);
 previousDir=pwd;previousVisibility=get(0,'DefaultFigureVisible');
 restore=onCleanup(@()restoreEnvironment(previousDir,previousVisibility)); %#ok<NASGU>
 set(0,'DefaultFigureVisible','off');
+recipePath=fullfile(sourceDir,[name '.recipe.json']);
+if isfile(recipePath)
+ sourcePath=reconstruirFuenteHistorica(recipePath,temporaryDir);
+end
 code=fileread(sourcePath);
 code=regexprep(code,'ensayo\.animar\s*=\s*true\s*;','ensayo.animar=false;');
 code=strrep(code,'op3D.reproducir=true;','op3D.reproducir=false;');

@@ -4,7 +4,7 @@
 
 **This page describes the earlier extraction stage, not the active complete loop.** Use [Current State](../Current%20State/README.md) for the seven-state EKF, Ackermann hybrid plant, connected force-based ABS/TC and external adapters. [Current evidence](../Results/Closed_Loop/README.md) includes the successful estimated loop and the retained failed attempt.
 
-The historical stage exposed callable blocks alongside its unchanged plant and initializer. Longitudinal/lateral control came from V12; sensing, the four-state EKF and TTC emergency logic came from practice 5. Its original contracts and limitations are retained below. Statements that integration or ABS were pending refer to this extraction stage. No ESC yaw law has been added in the current package either.
+The historical stage exposed callable blocks alongside its unchanged plant and initializer. Longitudinal/lateral control came from V12; sensing, the four-state EKF and TTC emergency logic came from practice 5. Its original contracts and limitations are retained below. Statements that integration or ABS were pending refer to this extraction stage. This historical extraction has no ESC yaw law; the current package has a separately documented ESC implementation.
 
 ## Inputs and outputs
 

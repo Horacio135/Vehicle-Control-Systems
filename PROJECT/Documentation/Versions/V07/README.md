@@ -10,7 +10,7 @@ Separate manoeuvres and presentation from the core in preparation for modular ar
 
 External helpers are placed in Ensayos; previous-step memories still enter the dynamic step as additional arguments.
 
-**Source:** [CuatroruedasV7_estructurado.mlx](../../../Dynamic%20Model/CuatroruedasV7_estructurado.mlx). Readable `.m` code is available in that family's Source Exports directory.
+**Source:** [CuatroruedasV7_estructurado.m](../../../Dynamic%20Model/Source%20Exports/CuatroruedasV7_estructurado.additions.m). The linked additions omit statements shared with P2. The source launcher reconstructs them locally from the single shared reference.
 
 ## Simulations and results
 
@@ -23,3 +23,5 @@ Artifacts are indexed in [Results](../../../Results/README.md). Recent metrics c
 Its dynamic step requires ax_prev, ay_prev and eta_prev; the current straight-line test expects only z,u,p,dt. Full execution against current dependencies is not promised.
 
 Each stage's evidence retains its own configuration. The entire history has not been rerun, and measurements are not transferred between versions.
+
+**Code-only publication:** shared P2 statements are stored once in [minor improvements](../../../minor%20improvements/README.md). Historical source is reconstructed and hash-checked before execution; the `.additions.m` excerpts are not standalone programs.

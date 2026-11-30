@@ -10,7 +10,7 @@ Request more driving force more rapidly even if corner-exit tracking deteriorate
 
 Maximum driving-force request rises from 2500 to 5000 N and tauAcel drops from 0.030 to 0.010 s, reaching 95% in about 30 ms. Braking, mapping, circuit, tracking and plant equations are unchanged.
 
-**Source:** [Prueba_hibrida_V12_35ms_3D_Aceleracion_agresiva.mlx](../../../Hybrid%20Tests/Prueba_hibrida_V12_35ms_3D_Aceleracion_agresiva.mlx). Readable `.m` code is available in that family's Source Exports directory.
+**Source:** [Prueba_hibrida_V12_35ms_3D_Aceleracion_agresiva.m](../../../Hybrid%20Tests/Source%20Exports/Prueba_hibrida_V12_35ms_3D_Aceleracion_agresiva.additions.m). The linked additions omit statements shared with P2. The source launcher reconstructs them locally from the single shared reference.
 
 ## Simulations and results
 
@@ -23,3 +23,5 @@ Artifacts are indexed in [Results](../../../Results/README.md). Recent metrics c
 This is not a performance improvement. It is an extreme adhesion-loss scenario for future stability-control evaluation. Track exits are neither hidden nor corrected through physical-model changes.
 
 Each stage's evidence retains its own configuration. The entire history has not been rerun, and measurements are not transferred between versions.
+
+**Code-only publication:** shared P2 statements are stored once in [minor improvements](../../../minor%20improvements/README.md). Historical source is reconstructed and hash-checked before execution; the `.additions.m` excerpts are not standalone programs.

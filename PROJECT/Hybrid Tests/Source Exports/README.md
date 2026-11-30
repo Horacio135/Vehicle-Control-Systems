@@ -1,5 +1,7 @@
-# Source exports
+# Historical source additions
 
-Readable code blocks extracted from each `.mlx`, without changing its equations. They support search and code review on GitHub; the `.mlx` in the parent directory retains its original layout and embedded outputs.
+These `.m` entry points are launchers. Each `.additions.m` file contains the corresponding project-specific fragments after removing statements shared with the single P2 code reference. A `.recipe.json` restores the original source locally and verifies its SHA-256 before execution. The fragments are not standalone scripts.
 
-Before running an export, check its Current Folder and dependencies. In particular, V8 looks for `Ensayos` relative to `pwd`. Do not recursively add this directory and every historical version to the path. Prefer the parent directory's `.mlx` for execution.
+Run an entry point from its own folder. Keep the `*_local.m` reconstruction outside Git; it is ignored automatically. The original teaching Live Scripts, their prose and embedded outputs are not distributed.
+
+See [shared baseline and reconstruction](../../minor%20improvements/README.md) and [tools](../../Tools/README.md). Do not recursively add all historical versions to the MATLAB path.

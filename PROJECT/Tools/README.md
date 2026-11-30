@@ -19,7 +19,7 @@ same saved measurements, or `PROJECT/Tools/diagnosticarSalidaRecta.m` to inspect
 the straight-line departure chronology. These scripts read the published
 histories and write diagnostic reports; they do not modify block internals.
 
-Use [the active Live Script](../Current%20State/Integracion_estado_actual.mlx)
+Use [the active MATLAB script](../Current%20State/Integracion_estado_actual.m)
 for a complete circuit run. Its generated output is separate from the recorded
 evidence. Documentation is English; the current MATLAB source keeps Spanish
 identifiers and comments. The localization records below concern older stages.
@@ -35,7 +35,18 @@ addpath('PROJECT/Tools');
 outputFile = reproduce_run('V12_35_3D.m', fullfile(tempdir,'vehicle_v12'));
 ```
 
-Autoplay is disabled in a temporary copy only; equations and scenario parameters are unchanged. Original Live Scripts and snapshots remain intact. Scenario figures are created without display, and a complete MAT file is saved. No MP4 is automatically rerendered. The temporary copy remains available for traceability.
+Autoplay is disabled in a temporary copy only; equations and scenario parameters are unchanged. Historical sources are reconstructed from the shared P2 code and their additions before execution. Scenario figures are created without display, and a complete MAT file is saved. No MP4 is automatically rerendered. The temporary copy remains available for traceability.
+
+## Source-only publication
+
+Original teaching `.mlx` documents must not be committed. The longitudinal, bicycle, ACC and tracking code references are consolidated in [minor improvements](../minor%20improvements/README.md), with a separate academic-foundations section.
+
+```bash
+python PROJECT/Tools/verify_source_publication.py
+python PROJECT/Tools/reconstruct_historical.py --verify-all
+```
+
+The first check enforces the source-only structure; the second verifies byte-identical restoration of all 25 historical snapshots. MATLAB launchers use `reconstruirFuenteHistorica.m` without Python. Generated `*_local.m` files are ignored. The `.additions.m` files contain review fragments, not standalone scripts. Permission to share code is not a licence to redistribute the teaching documents.
 
 ## Verify the published archive
 

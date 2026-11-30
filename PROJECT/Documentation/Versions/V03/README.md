@@ -10,7 +10,7 @@ Prevent Fx and Fy from independently consuming the entire same contact capacity.
 
 A common factor limits resultant force. Telemetry shows adhesion utilization and saturation during turning.
 
-**Source:** [CuatroruedasV3_simulacion_circulo_adherencia.mlx](../../../Dynamic%20Model/CuatroruedasV3_simulacion_circulo_adherencia.mlx). Readable `.m` code is available in that family's Source Exports directory.
+**Source:** [CuatroruedasV3_simulacion_circulo_adherencia.m](../../../Dynamic%20Model/Source%20Exports/CuatroruedasV3_simulacion_circulo_adherencia.additions.m). The linked additions omit statements shared with P2. The source launcher reconstructs them locally from the single shared reference.
 
 ## Simulations and results
 
@@ -23,3 +23,5 @@ Artifacts are indexed in [Results](../../../Results/README.md). Recent metrics c
 Saturation alone models neither mechanical wheel lock nor a real tyre's post-peak force drop.
 
 Each stage's evidence retains its own configuration. The entire history has not been rerun, and measurements are not transferred between versions.
+
+**Code-only publication:** shared P2 statements are stored once in [minor improvements](../../../minor%20improvements/README.md). Historical source is reconstructed and hash-checked before execution; the `.additions.m` excerpts are not standalone programs.

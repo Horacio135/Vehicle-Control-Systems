@@ -2,7 +2,7 @@
 
 [← Project](../README.md) · [Manoeuvres](Ensayos/README.md) · [Design decisions](../Documentation/Design_Decisions/README.md)
 
-**Historical V8 reference:** `CuatroruedasV8_bloqueo_ruedas.mlx`. The active plant is now in [Current State](../Current%20State/README.md): rear traction-only Pacejka with rotational dynamics, restored historical braking and ideal Ackermann. The interface and limitations below describe V8, not the later hybrid selection.
+**Historical V8 reference:** `CuatroruedasV8_bloqueo_ruedas.m`. The active plant is now in [Current State](../Current%20State/README.md): rear traction-only Pacejka with rotational dynamics, restored historical braking and ideal Ackermann. The interface and limitations below describe V8, not the later hybrid selection.
 
 Read [the full theoretical development](../Documentation/Dynamics_Development.md), [post-V12 milestones](../Documentation/Versions/After_V12/README.md) and [archived model alternatives](Archived%20Models/README.md) for the subsequent decisions and rejected combined-slip model.
 
@@ -12,12 +12,12 @@ The prototypes and V1–V7 are retained to explain the design history. Their equ
 
 | Stage | Main addition | Available evidence |
 |---|---|---|
-| V1 | Planar motion, four contact forces, kinematic/dynamic comparison; separate Fx/Fy limits | Code and embedded MLX outputs |
-| V2 | Per-wheel telemetry | Code and embedded MLX outputs |
+| V1 | Planar motion, four contact forces, kinematic/dynamic comparison; separate Fx/Fy limits | Code additions and separately published results |
+| V2 | Per-wheel telemetry | Code additions and separately published results |
 | V3 | Shared longitudinal/lateral adhesion circle | [Figures](../Results/V3_Friction_Circle/README.md) |
 | V4 | Longitudinal/lateral load transfer and load-dependent stiffness | [Figures](../Results/V4_Load_Transfer/README.md) |
 | V5 | Rear lateral-capacity loss/recovery under excess traction demand | [Figures and videos](../Results/V5_Slip_Tests/README.md) |
-| V6 | Velocity projection into individual wheel coordinates | Code and embedded MLX outputs |
+| V6 | Velocity projection into individual wheel coordinates | Code additions and separately published results |
 | V7 | Manoeuvre extraction and function organization | Historical code with older interface dependencies |
 | V8 | Approximate braking-lock mode, recovery and complete state | [Braking tests](../Results/V8_Braking/README.md) |
 
@@ -71,7 +71,7 @@ In the special lock mode, `Fy` is zero and longitudinal braking force is not rot
 
 ## Running and compatibility
 
-Set this directory as MATLAB's Current Folder and run the V8 `.mlx`. The six [manoeuvre scripts](Ensayos/README.md) target the current V8 interface. Do not assume V7 is interchangeable: its dynamic step still requires separate memory arguments, while the current straight-line test expects four inputs.
+Run the V8 `.m` launcher from `Source Exports`; it reconstructs the historical source locally from the shared P2 reference and version-specific additions. The six [manoeuvre scripts](Ensayos/README.md) target the historical V8 interface and expect the `Ensayos` folder relative to the working directory. Do not assume V7 is interchangeable: its dynamic step still requires separate memory arguments, while the later straight-line test expects four inputs. Original `.mlx` documents are excluded.
 
 V1–V6 are self-contained historical files with differing parameters and signatures. They were not all rerun during publication, and current helpers are not guaranteed to regenerate every historical figure.
 

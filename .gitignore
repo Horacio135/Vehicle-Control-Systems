@@ -19,3 +19,8 @@ PROJECT/Current State/Resultados/*
 
 # Generated GitHub Pages artifact
 /_site/
+
+# Teaching Live Scripts and generated historical reconstructions stay local.
+*.mlx
+*_local.m
+__pycache__/

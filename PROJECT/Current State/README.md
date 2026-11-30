@@ -12,11 +12,11 @@
 
 ```matlab
 cd(fullfile('PROJECT','Current State'))
-open('Integracion_estado_actual.mlx')
-% Run the entire Live Script.
+run('Integracion_estado_actual.m')
+% Run the entire MATLAB script.
 ```
 
-MATLAB R2026a was used. Do not recursively add every historical model or Source Exports folder to the path. The Live Script checks that it resolves the functions from this package.
+MATLAB R2026a was used. Do not recursively add every historical model or Source Exports folder to the path. The MATLAB script checks that it resolves the functions from this package.
 
 ## What the retained fourteen-corner entry runs
 
@@ -27,7 +27,7 @@ The default configuration compares ABS off/on with TC enabled in both complete n
 | Estimated loop, ABS off / TC on | 49.250 s | 2.016 m | 0.14452 m |
 | Estimated loop, modulated ABS on / TC on | 47.294 s | 0.35427 m | 0.14233 m |
 
-These are seed-1 simulation results, not a robustness claim or a full-body cone-clearance check. The `.m` and `.mlx` entry points contain the same integration source.
+These are seed-1 simulation results, not a robustness claim or a full-body cone-clearance check. Only the `.m` entry point is published; native teaching documents are excluded.
 
 ## Block connections
 
@@ -65,7 +65,7 @@ Documentation is in English. MATLAB identifiers and comments remain in Spanish a
 
 ## Important limits
 
-- ESC V1 is connected to estimated signals in the dedicated 33-corner harness. The default fourteen-corner Live Script remains an ABS/TC benchmark and does not call ESC. None of these aids directly corrects steering.
+- ESC V1 is connected to estimated signals in the dedicated 33-corner harness. The default fourteen-corner MATLAB script remains an ABS/TC benchmark and does not call ESC. None of these aids directly corrects steering.
 - ABS/TC limit force demands; they are not wheel-slip feedback regulators.
 - Rear wheel rotation is dynamic during traction. Front wheels are kinematic; all wheel speeds are diagnostic reconstructions during historical braking.
 - The plant disallows mixed positive driving and negative braking commands across wheels.

@@ -10,7 +10,7 @@ Observe each wheel's forces and relate them to the vehicle trajectory.
 
 pasoDinamico returns telemetry as well as the state. Logging and circular-manoeuvre plots are expanded.
 
-**Source:** [CuatroruedasV2_simulacion_4ruedas.mlx](../../../Dynamic%20Model/CuatroruedasV2_simulacion_4ruedas.mlx). Readable `.m` code is available in that family's Source Exports directory.
+**Source:** [CuatroruedasV2_simulacion_4ruedas.m](../../../Dynamic%20Model/Source%20Exports/CuatroruedasV2_simulacion_4ruedas.additions.m). The linked additions omit statements shared with P2. The source launcher reconstructs them locally from the single shared reference.
 
 ## Simulations and results
 
@@ -23,3 +23,5 @@ Artifacts are indexed in [Results](../../../Results/README.md). Recent metrics c
 Longitudinal and lateral forces still need a shared capacity constraint. Wheel angular velocities are not calculated.
 
 Each stage's evidence retains its own configuration. The entire history has not been rerun, and measurements are not transferred between versions.
+
+**Code-only publication:** shared P2 statements are stored once in [minor improvements](../../../minor%20improvements/README.md). Historical source is reconstructed and hash-checked before execution; the `.additions.m` excerpts are not standalone programs.

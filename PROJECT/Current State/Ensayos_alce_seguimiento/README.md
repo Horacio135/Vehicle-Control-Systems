@@ -4,8 +4,8 @@
 
 ```matlab
 cd(fullfile('PROJECT','Current State','Ensayos_alce_seguimiento'))
-open('Ejecutar_alce_seguimiento.mlx')
-% Run the entire Live Script to simulate and render only Alce_PP_02.
+run('Ejecutar_alce_seguimiento.m')
+% Run the entire MATLAB script to simulate and render only Alce_PP_02.
 ```
 
 The `.m` entry point is equivalent. MATLAB R2026a was used. The scenario calls the current Pure Pursuit, longitudinal, ABS/TC and dynamic functions without changing their interiors. Sensors, estimator and ESC are bypassed. Only test 02 remains; rerunning does not recreate discarded campaigns.

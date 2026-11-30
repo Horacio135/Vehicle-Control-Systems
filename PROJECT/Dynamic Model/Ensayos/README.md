@@ -2,7 +2,7 @@
 
 [← Dynamic model](../README.md) · [Braking results](../../Results/V8_Braking/README.md)
 
-These functions receive parameters and function handles from the main Live Script. They are not standalone programs to run before initializing the plant. The historical directory name `Ensayos` is retained because existing scripts use it.
+These functions receive parameters and function handles from the main MATLAB script. They are not standalone programs to run before initializing the plant. The historical directory name `Ensayos` is retained because existing scripts use it.
 
 | File | Manoeuvre and purpose |
 |---|---|

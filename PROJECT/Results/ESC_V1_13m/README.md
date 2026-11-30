@@ -35,7 +35,7 @@ The corridor check samples the perimeter of a 2×1.2 m body against `yref(X) ± 
 
 - [Full histories and parameters](Ensayos_estabilidad.mat).
 - [2D comparison](Comparacion_alce_02_sin_con_ESC_2D.mp4), showing the same data.
-- [3D renderer](Renderizar_alce_ESC_V1_13m_3D_naranja_giro15_opuesto.m) and [Live Script](Visualizacion_3D_ESC_V1_13m.mlx), which read the saved MAT and do not simulate again.
+- [3D renderer](Renderizar_alce_ESC_V1_13m_3D_naranja_giro15_opuesto.m) and [MATLAB script](Visualizacion_3D_ESC_V1_13m.m), which read the saved MAT and do not simulate again.
 - [Render verification](Verificacion_render_3D_naranja_giro15_opuesto.json): unchanged original-data hash, fixed camera direction/height and MP4 decoding checks.
 
 Only source-path metadata in the published MAT has been made portable. Native MATLAB `isequaln` verified identical histories, parameters, summaries and other payloads. The video's verification retains the hash of the original MAT used to render it; repackaging path metadata changes the published MAT's file hash without changing the simulation.

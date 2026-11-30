@@ -1,0 +1,15 @@
+name: Verify source-only publication
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  source-policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python PROJECT/Tools/verify_source_publication.py

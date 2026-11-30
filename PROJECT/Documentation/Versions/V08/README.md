@@ -10,7 +10,7 @@ Distinguish normal saturation from capacity loss under excessive braking and pre
 
 A hysteretic mode adds speed-dependent capacity, rapid release recovery and zero lateral force during locking. Memories move into the 20-component z, leaving four inputs and two outputs.
 
-**Source:** [CuatroruedasV8_bloqueo_ruedas.mlx](../../../Dynamic%20Model/CuatroruedasV8_bloqueo_ruedas.mlx). Readable `.m` code is available in that family's Source Exports directory.
+**Source:** [CuatroruedasV8_bloqueo_ruedas.m](../../../Dynamic%20Model/Source%20Exports/CuatroruedasV8_bloqueo_ruedas.additions.m). The linked additions omit statements shared with P2. The source launcher reconstructs them locally from the single shared reference.
 
 ## Simulations and results
 
@@ -23,3 +23,5 @@ Artifacts are indexed in [Results](../../../Results/README.md). Recent metrics c
 The mode does not calculate physical lock. ABS/TCS and independent wheel actuation are absent. Hybrid V8 adds Pure Pursuit without changing the plant.
 
 Each stage's evidence retains its own configuration. The entire history has not been rerun, and measurements are not transferred between versions.
+
+**Code-only publication:** shared P2 statements are stored once in [minor improvements](../../../minor%20improvements/README.md). Historical source is reconstructed and hash-checked before execution; the `.additions.m` excerpts are not standalone programs.

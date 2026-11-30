@@ -10,7 +10,7 @@ Show how excessive driving demand degrades rear-axle guidance capacity.
 
 eta_slip provides per-wheel memory and additional rear lateral loss when demand exceeds capacity. Recovery is progressive.
 
-**Source:** [CuatroruedasV5_simulacion_deslizamiento_longitudinal.mlx](../../../Dynamic%20Model/CuatroruedasV5_simulacion_deslizamiento_longitudinal.mlx). Readable `.m` code is available in that family's Source Exports directory.
+**Source:** [CuatroruedasV5_simulacion_deslizamiento_longitudinal.m](../../../Dynamic%20Model/Source%20Exports/CuatroruedasV5_simulacion_deslizamiento_longitudinal.additions.m). The linked additions omit statements shared with P2. The source launcher reconstructs them locally from the single shared reference.
 
 ## Simulations and results
 
@@ -23,3 +23,5 @@ Artifacts are indexed in [Results](../../../Results/README.md). Recent metrics c
 The historical filename does not imply physical slip ratio: wheel omega and rotational inertia are absent.
 
 Each stage's evidence retains its own configuration. The entire history has not been rerun, and measurements are not transferred between versions.
+
+**Code-only publication:** shared P2 statements are stored once in [minor improvements](../../../minor%20improvements/README.md). Historical source is reconstructed and hash-checked before execution; the `.additions.m` excerpts are not standalone programs.

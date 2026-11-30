@@ -47,11 +47,11 @@ Percentages use time samples: lock mode if any wheel is flagged; saturation if a
 
 | Stage | Available evidence |
 |---|---|
-| V1–V2 | Code and embedded MLX outputs in Dynamic Model; no independent metric tables |
+| V1–V2 | Code additions and separately published results in Dynamic Model; no independent metric tables |
 | [V3](V3_Friction_Circle/README.md) | Five PNGs: friction circle, skidpad and telemetry |
 | [V4](V4_Load_Transfer/README.md) | Nine PNGs: loads, stiffness and saturation |
 | [V5](V5_Slip_Tests/README.md) | One figure and three drift/slalom videos |
-| V6–V7 | Code and embedded MLX outputs; historical limitations documented |
+| V6–V7 | Code additions and separately published results; historical limitations documented |
 | [V8](V8_Braking/README.md) | Braking, release and steering under approximate lock |
 | [V9](V9_Speed_Planner/README.md) | Speed profiles, forces and tracking response |
 | [V10](V10_Stress/README.md) | Stress circuit and abrupt driver demands |

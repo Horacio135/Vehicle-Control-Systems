@@ -2,6 +2,7 @@
 from pathlib import Path
 from urllib.parse import unquote,urlsplit
 import csv,hashlib,json,re,subprocess,zipfile,xml.etree.ElementTree as ET
+from reconstruct_historical import restore
 
 ROOT=Path(__file__).resolve().parents[2]
 errors=[];checked_links=0
@@ -40,18 +41,11 @@ for entry in manifest['files']:
     index_checks+=1
     if index[entry['path']]!=expected:errors.append('Git index changed archived bytes: '+entry['path'])
 
-ns={'w':'http://schemas.openxmlformats.org/wordprocessingml/2006/main'}
 exports=0
-for p in ROOT.rglob('*.mlx'):
-    exp=p.parent/'Source Exports'/p.with_suffix('.m').name
-    if not exp.exists():continue # Original course material is retained verbatim.
-    with zipfile.ZipFile(p) as z:doc=ET.fromstring(z.read('matlab/document.xml'))
-    blocks=[]
-    for para in doc.findall('.//w:p',ns):
-        style=para.find('w:pPr/w:pStyle',ns)
-        if style is not None and style.attrib.get('{'+ns['w']+'}val')=='code':blocks.append(''.join(para.itertext()))
-    if exp.read_text(encoding='utf-8')!='\n\n'.join(blocks):errors.append('Code export mismatch: '+str(exp.relative_to(ROOT)))
-    exports+=1
+for p in ROOT.rglob('*.mlx'):errors.append('Native teaching document must not be published: '+str(p.relative_to(ROOT)))
+for item in json.loads((ROOT/'PROJECT/Documentation/historical_source_index.json').read_text())['snapshots']:
+    try:restore(ROOT/item['recipe']);exports+=1
+    except (ValueError,OSError) as error:errors.append('Historical reconstruction failed: '+str(error))
 
 for n in range(1,13):
     if not (ROOT/f'PROJECT/Documentation/Versions/V{n:02}/README.md').exists():errors.append(f'Missing version V{n}')

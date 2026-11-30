@@ -10,7 +10,7 @@ Distribute contact capacity differently during acceleration, braking and corneri
 
 Longitudinal/lateral transfer uses previous accelerations, and lateral stiffness depends on Fz. Slalom and standstill scenarios are expanded.
 
-**Source:** [CuatroruedasV4_simulacion_transferencia_pesos.mlx](../../../Dynamic%20Model/CuatroruedasV4_simulacion_transferencia_pesos.mlx). Readable `.m` code is available in that family's Source Exports directory.
+**Source:** [CuatroruedasV4_simulacion_transferencia_pesos.m](../../../Dynamic%20Model/Source%20Exports/CuatroruedasV4_simulacion_transferencia_pesos.additions.m). The linked additions omit statements shared with P2. The source launcher reconstructs them locally from the single shared reference.
 
 ## Simulations and results
 
@@ -23,3 +23,5 @@ Artifacts are indexed in [Results](../../../Results/README.md). Recent metrics c
 Load transfer is quasi-static: dynamic suspension, roll and pitch are not introduced.
 
 Each stage's evidence retains its own configuration. The entire history has not been rerun, and measurements are not transferred between versions.
+
+**Code-only publication:** shared P2 statements are stored once in [minor improvements](../../../minor%20improvements/README.md). Historical source is reconstructed and hash-checked before execution; the `.additions.m` excerpts are not standalone programs.
