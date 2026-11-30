@@ -2,7 +2,7 @@
 
 [Repository](../README.md) · [Run the selected system](Current%20State/README.md) · [Video gallery](https://horacio135.github.io/Vehicle-Control-Systems/)
 
-The project is organized by responsibility. The selected reference is the 14-corner complete loop with steering-priority ESC, ABS and TC, reduced Q and R = diag([1 1].²). It completes in **47.168 s**, with **0.360 m** maximum actual path error and **0.118 m** position-estimation RMSE. It is a validated simulation configuration, not a frozen final release or experimental vehicle validation.
+The project is organized by responsibility. The selected reference is the 14-corner complete loop with steering-priority ESC, ABS and TC, reduced Q and `R = diag([1 1].^2)`. It completes in **47.168 s**, with **0.360 m** maximum actual path error and **0.118 m** position-estimation RMSE. It is a validated simulation configuration, not a frozen final release or experimental vehicle validation.
 
 | Area | What belongs here |
 |---|---|
