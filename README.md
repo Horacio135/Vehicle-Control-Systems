@@ -32,7 +32,7 @@ MATLAB R2026a was used for verification. Do not recursively add every historical
 |---|---|
 | [PROJECT](PROJECT/README.md) | Current implementation, historical code, results and documentation |
 | [Current State](PROJECT/Current%20State/README.md) | Callable plant, sensors, estimator, controllers and simulation entry points |
-| [Minor improvements](PROJECT/minor%20improvements/README.md) | Consolidated longitudinal, bicycle, ACC and tracking code; academic foundations and attribution |
+| [Minor improvements](PROJECT/minor%20improvements) | Consolidated longitudinal, bicycle, ACC and tracking code; academic foundations and attribution |
 | [Development history](PROJECT/Documentation/Versions/README.md) | V1–V12 contributions and later milestones |
 | [Results](PROJECT/Results/README.md) | Videos, figures, telemetry and measured comparisons |
 | [Gallery](https://horacio135.github.io/Vehicle-Control-Systems/) | Direct playback of selected official and explicitly temporary recordings |
@@ -51,8 +51,8 @@ The 33-corner estimated case has 0.154 m position-estimation RMSE. These retaine
 
 ## Source publication and scope
 
-Only code is published from the teaching exercises. Original `.mlx` documents, instructional prose, embedded outputs and layouts are excluded. [Academic foundations and publication policy](PROJECT/minor%20improvements/README.md#academic-foundations-and-attribution).
+Only code is published from the teaching exercises. Original `.mlx` documents, instructional prose, embedded outputs and layouts are excluded. [Academic foundations and publication policy](PROJECT/Tools/README.md#source-only-publication).
 
-Historical V1–V12 sources no longer repeat the P2 baseline. Shared statements are stored once; each historical source contains its additions and a recipe that reconstructs and hash-checks the complete code locally. [How reconstruction works](PROJECT/minor%20improvements/README.md#historical-versions-without-duplicated-p2-code).
+Historical V1–V12 sources no longer repeat the P2 baseline. Shared statements are stored once; each historical source contains its additions and a recipe that reconstructs and hash-checks the complete code locally. [How reconstruction works](PROJECT/Tools/README.md#source-only-publication).
 
 The model is an academic simulation, not experimental validation of a physical car. ABS and TC intentionally use force comparisons. Rear wheel rotation is dynamic during traction; braking retains the documented approximation. Three-dimensional videos visualize planar dynamics. Documentation is in English; MATLAB identifiers and comments retain their existing language.

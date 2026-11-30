@@ -39,14 +39,14 @@ Autoplay is disabled in a temporary copy only; equations and scenario parameters
 
 ## Source-only publication
 
-Original teaching `.mlx` documents must not be committed. The longitudinal, bicycle, ACC and tracking code references are consolidated in [minor improvements](../minor%20improvements/README.md), with a separate academic-foundations section.
+Original teaching `.mlx` documents must not be committed. The longitudinal, bicycle, ACC and tracking code references are consolidated in [minor improvements](../minor%20improvements), with a separate academic-foundations section.
 
 ```bash
 python PROJECT/Tools/verify_source_publication.py
 python PROJECT/Tools/reconstruct_historical.py --verify-all
 ```
 
-The first check enforces the source-only structure; the second verifies byte-identical restoration of all 25 historical snapshots. MATLAB launchers use `reconstruirFuenteHistorica.m` without Python. Generated `*_local.m` files are ignored. The `.additions.m` files contain review fragments, not standalone scripts. Permission to share code is not a licence to redistribute the teaching documents.
+The first check enforces the source-only structure and scans MATLAB sources, including reconstructions, for teaching prose disguised as comments. It uses one-way fingerprints of non-code paragraphs; the original prose is not published in the policy file. Genuine code-cell comments are excluded from those fingerprints. The second check verifies byte-identical restoration of all 25 historical snapshots. MATLAB launchers use `reconstruirFuenteHistorica.m` without Python. Generated `*_local.m` files are ignored. The `.additions.m` files contain review fragments, not standalone scripts. Permission to share code is not a licence to redistribute the teaching documents.
 
 ## Verify the published archive
 

@@ -1,17 +1,31 @@
 """Enforce source-only teaching references and verify historical reconstruction."""
 from pathlib import Path
-import hashlib,json,subprocess,zipfile
+import hashlib,json,re,subprocess,zipfile
 from reconstruct_historical import restore
 
 ROOT=Path(__file__).resolve().parents[2]
 files=[p for p in subprocess.check_output(['git','ls-files','-z'],cwd=ROOT).decode().split('\0') if p]
 errors=[]
+policy=json.loads((ROOT/'PROJECT/Tools/teaching_prose_fingerprints.json').read_text())
+fingerprints=set(policy['fingerprints']);n=policy['words_per_fingerprint'];scanned=0
+def inspect_prose(text,name):
+    global scanned
+    # Stripping comment markers also detects prose disguised as MATLAB comments.
+    normalized=re.sub(r'^\s*%+\s*','',text,flags=re.M)
+    words=re.sub(r'[^\w]+',' ',normalized,flags=re.UNICODE).strip().casefold().split()
+    for i in range(len(words)-n+1):
+        phrase=' '.join(words[i:i+n])
+        if hashlib.sha256(phrase.encode('utf-8')).hexdigest() in fingerprints:
+            errors.append('Teaching prose copied outside code cells: '+name)
+            break
+    scanned+=1
 for relative in files:
     path=ROOT/relative
     if not path.is_file():
         errors.append('Tracked file missing: '+relative);continue
     if path.suffix.lower()=='.mlx':errors.append('Native teaching document: '+relative)
     if path.name.endswith('_local.m'):errors.append('Generated full historical source: '+relative)
+    if path.suffix.lower()=='.m':inspect_prose(path.read_text(encoding='utf-8-sig'),relative)
     if path.suffix.lower() in {'.zip','.mlx','.bin'} and zipfile.is_zipfile(path):
         with zipfile.ZipFile(path) as archive:
             if any(n.lower().endswith('.mlx') or n=='matlab/document.xml' for n in archive.namelist()):
@@ -20,12 +34,13 @@ for folder in ['Base_Model','Bicicle_Dynamic_Model','ACC controller design','Tra
     if (ROOT/folder).exists():errors.append('Unconsolidated directory: '+folder)
 index=json.loads((ROOT/'PROJECT/Documentation/historical_source_index.json').read_text())
 for item in index['snapshots']:
-    try:restore(ROOT/item['recipe'])
+    try:inspect_prose(restore(ROOT/item['recipe']).decode('utf-8'),item['source']+' [reconstructed]')
     except (OSError,ValueError) as error:errors.append(str(error))
     # Full inherited source must not be reintroduced in the public launcher.
     path=ROOT/item['source']
     if len(path.read_bytes())>1500:errors.append('Expected a small historical launcher: '+item['source'])
 report={'success':not errors,'native_live_scripts_allowed':False,'historical_sources_verified':len(index['snapshots']),
+        'MATLAB_sources_checked_for_teaching_prose':scanned,
         'shared_P2_lines_referenced':sum(x['shared_P2_lines'] for x in index['snapshots']),
         'errors':errors,'scope':'Publication structure and byte-identical source reconstruction, not a legal clearance or physical validation.'}
 print(json.dumps(report,indent=2))

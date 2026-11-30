@@ -9,7 +9,7 @@ The project develops a four-wheel vehicle plant, trajectory and speed planning, 
 | Directory | Purpose |
 |---|---|
 | [Current State](Current%20State/README.md) | Current callable blocks and complete-loop MATLAB entry points |
-| [minor improvements](minor%20improvements/README.md) | Consolidated coursework code and explanation of the academic foundations |
+| [minor improvements](minor%20improvements) | Consolidated coursework code and explanation of the academic foundations |
 | [Dynamic Model](Dynamic%20Model/README.md) | V1–V8 additions, reconstruction launchers and later archived physical alternatives |
 | [Hybrid Tests](Hybrid%20Tests/README.md) | Tracking, planning and V8–V12 stress-test additions |
 | [Results](Results/README.md) | Recorded videos, plots, numerical histories and comparisons |
@@ -47,4 +47,4 @@ flowchart LR
 
 The plant interface is `[z_next,tele]=pasoDinamicoSoloTraccion(z,u,p,dt)`, with `u=[FxDI;FxDD;FxTI;FxTD;delta]`. Mixed traction/braking handling depends on the recorded version. Internal tyre memories are not sensor measurements. The physics is planar even in 3D recordings.
 
-The [V1–V12 history](Documentation/Versions/README.md) separates project additions from the shared P2 source. The [academic-foundations section](minor%20improvements/README.md#academic-foundations-and-attribution) describes the teaching exercises without redistributing their documents. [Results](Results/README.md) distinguish successful laps, departures and unvalidated assumptions; a completed lap is not proof of full-body cone clearance or experimental fidelity.
+The [V1–V12 history](Documentation/Versions/README.md) separates project additions from the shared P2 source. The [academic-foundations section](Tools/README.md#source-only-publication) describes the teaching exercises without redistributing their documents. [Results](Results/README.md) distinguish successful laps, departures and unvalidated assumptions; a completed lap is not proof of full-body cone clearance or experimental fidelity.
