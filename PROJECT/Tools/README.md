@@ -33,3 +33,5 @@ The first command checks the eight areas, local links, recorded evidence, galler
 Native teaching `.mlx` documents and exercise prose are excluded. The project-authored base-code README is navigation only; genuine code-cell comments are retained. One-way prose fingerprints detect previous mistakes where teaching paragraphs were converted into MATLAB comments. Generated `*_local.m` reconstructions and runtime outputs are ignored.
 
 Old verification reports describe the historical clean source snapshot, under Documentation/Provenance. They are not silently relabelled as checks of a newer Current State. Current checks are reported by verify_project.py.
+
+`compararCircuito14SinESC` reproduces the 1 December synchronized comparison: direct-state ABS/TC without ESC versus the selected current complete loop, then renders both with native MATLAB VideoWriter.

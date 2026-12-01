@@ -11,25 +11,36 @@ header a{white-space:nowrap;flex-shrink:0}.video-frame{position:relative}
 </style></head><body>
 <header><div class="bar"><div class="brand">VCS / Vehicle Control Systems</div><a href="https://github.com/Horacio135/Vehicle-Control-Systems" target="_blank" rel="noreferrer">Repository ↗</a></div></header>
 <div class="proposal">Simulation evidence · Current results, diagnostics and development history</div>
-<main><div class="eyebrow">Simulation evidence · Snapshot 29 November 2026</div>
+<main><div class="eyebrow">Simulation evidence · Updated 1 December 2026</div>
 <h1>Simulation video gallery</h1>
 <p class="intro">The official 33-corner complete-loop recording includes noisy sensors, state estimation, ABS, TC and ESC. Compare the actual blue car with its orange dotted estimated footprint. Separate perfect-state moose and fourteen-corner ABS benchmarks retain their own configurations.</p>
 <div class="stats"><div class="stat"><strong>191.074 s</strong><span>33-corner estimated-loop lap</span></div><div class="stat"><strong>0.154 m</strong><span>Position estimation RMSE</span></div><div class="stat"><strong>+0.56%</strong><span>Lap time versus perfect state</span></div></div>
 <p class="mobile-note">Recorded simulation results, not experimental validation. Videos load on demand; no autoplay.</p>
-<nav><a href="#esc-direct-state">Temporary direct-state ESC</a><a href="#esc-steering">Temporary steering ESC</a><a href="#esc-traction">Temporary ESC comparison</a><a href="#current">Current results</a><a href="#diagnostic">Diagnostic evidence</a><a href="#history">Development milestones</a><a href="#archive">Full video archive</a></nav>
+<nav><a href="#esc-direct-state">Direct-state ESC</a><a href="#esc-steering">Original-Q steering ESC</a><a href="#current">Current results</a><a href="#diagnostic">Diagnostic evidence</a><a href="#history">Development milestones</a><a href="#archive">Full video archive</a></nav>
 
-<section id="esc-direct-state"><div class="section-top"><div><h2>Temporary ESC trial without sensors or estimator</h2><p>Same ±3° experimental controller with true-state feedback. Normal-speed recording; no estimated outline.</p></div><span class="count">1 temporary video</span></div><div class="grid" id="direct-state-grid"></div><p><a href="https://github.com/Horacio135/Vehicle-Control-Systems/blob/main/PROJECT/Results/Temporary_ESC_Steering_Direct_State_14/README.md">Read the direct-state comparison and limitations ↗</a></p></section>
-<section id="esc-steering"><div class="section-top"><div><h2>Temporary steering-priority ESC trial</h2><p>New ±3° prototype, original Q and the existing sensing/estimation loop. Steering correction is prioritized, with selective braking as support.</p></div><span class="count">1 temporary video</span></div><div class="grid" id="steering-grid"></div><p><a href="https://github.com/Horacio135/Vehicle-Control-Systems/blob/main/PROJECT/Results/Temporary_ESC_Steering_V1_14/README.md">Read the trial results and limitations ↗</a></p></section>
-<section id="esc-traction"><div class="section-top"><div><h2>Temporary ESC rear-traction comparison</h2><p>Original-Q diagnostic: retained traction of 100%, 50% and 25% on the opposite rear wheel during rear-wheel ESC braking. Same seed, full sensing and estimation loop.</p></div><span class="count">1 temporary video</span></div><div class="grid" id="comparison-grid"></div><p><a href="https://github.com/Horacio135/Vehicle-Control-Systems/blob/main/PROJECT/Results/ESC_Rear_Traction_Comparison/README.md">Read the results and limitations ↗</a></p></section>
-<section id="current"><div class="section-top"><div><h2>Current ESC and ABS results</h2><p>Official 33-corner sensing/EKF loop with ABS, TC and ESC; retained benchmarks below use their stated configurations.</p></div><span class="count">5 featured videos</span></div><div class="grid" id="current-grid"></div></section>
-<section id="diagnostic"><div class="section-top"><div><h2>Diagnostic evidence</h2><p>A failed run remains visible alongside the improvement it motivated.</p></div><span class="count">1 diagnostic video</span></div><div class="diagnostic-layout"><div id="diagnostic-card"></div><div class="notes"><div class="eyebrow">Before the residual-Q adjustment</div><h3>Why keep a failed attempt?</h3><p>The first complete-loop run with ABS/TC crossed 10 m of path error at 6.046 s. This recording shows real and estimated motion during that failure.</p><ul><li>It is historical evidence, distinct from the current modulated-ABS runs.</li><li>The later Q adjustment improved a same-measurement estimator replay.</li><li>Working Q is reduced again; a successful lap does not establish robustness.</li></ul><p class="caution">The featured ESC 3D view uses perfect state. It is separate from the sensing/EKF full-loop recordings.</p><a href="https://github.com/Horacio135/Vehicle-Control-Systems/blob/main/PROJECT/Documentation/Estimator_Q_and_Failure_Analysis.md" target="_blank" rel="noreferrer">Read the Q and failure analysis ↗</a></div></div></section>
+<section id="esc-direct-state"><div class="section-top"><div><h2>Steering ESC without sensors or estimator</h2><p>Recorded ±3° steering-priority controller with true-state feedback. Normal-speed recording; no estimated outline.</p></div><span class="count">Official recording</span></div><div class="grid" id="direct-state-grid"></div><p><a href="https://github.com/Horacio135/Vehicle-Control-Systems/blob/main/PROJECT/Results/Controllers/Temporary_ESC_Steering_Direct_State_14/README.md">Read the direct-state comparison and limitations ↗</a></p></section>
+<section id="esc-steering"><div class="section-top"><div><h2>Steering-priority ESC with original Q</h2><p>Recorded ±3° controller, original Q and the existing sensing/estimation loop. Steering correction is prioritized, with selective braking as support.</p></div><span class="count">Official recording</span></div><div class="grid" id="steering-grid"></div><p><a href="https://github.com/Horacio135/Vehicle-Control-Systems/blob/main/PROJECT/Results/Controllers/Temporary_ESC_Steering_V1_14/README.md">Read the trial results and limitations ↗</a></p></section>
+
+<section id="current"><div class="section-top"><div><h2>Current ESC and ABS results</h2><p>Official 14- and 33-corner complete loops, direct-state comparisons and retained benchmarks, each with its recorded configuration.</p></div><span class="count">7 official videos</span></div><div class="grid" id="current-grid"></div></section>
+<section id="diagnostic"><div class="section-top"><div><h2>Diagnostic evidence</h2><p>A failed run remains visible alongside the improvement it motivated.</p></div><span class="count">1 diagnostic video</span></div><div class="diagnostic-layout"><div id="diagnostic-card"></div><div class="notes"><div class="eyebrow">Before the residual-Q adjustment</div><h3>Why keep a failed attempt?</h3><p>The first complete-loop run with ABS/TC crossed 10 m of path error at 6.046 s. This recording shows real and estimated motion during that failure.</p><ul><li>It is historical evidence, distinct from the current modulated-ABS runs.</li><li>The later Q adjustment improved a same-measurement estimator replay.</li><li>Working Q is reduced again; a successful lap does not establish robustness.</li></ul><p class="caution">The featured ESC 3D view uses perfect state. It is separate from the sensing/EKF full-loop recordings.</p><a href="https://github.com/Horacio135/Vehicle-Control-Systems/blob/main/PROJECT/minor%20improvements/Estimation/Analysis.md" target="_blank" rel="noreferrer">Read the Q and failure analysis ↗</a></div></div></section>
 <section id="history"><div class="section-top"><div><h2>Development milestones</h2><p>Historical evidence explaining model and controller decisions.</p></div><span class="count">8 historical videos</span></div><details><summary>Explore the development archive</summary><p class="history-note">These recordings use different configurations. They must not be interpreted as additional runs of the current estimated loop. The 3D scenes still display planar vehicle physics.</p><div class="grid" id="history-grid"></div></details></section>
-<section id="archive"><div class="section-top"><div><h2>Remaining repository recordings</h2><p>Kept in GitHub for traceability; not embedded in this compact gallery.</p></div><span class="count">14 archive links</span></div><details><summary>View all remaining recordings and exclusion reasons</summary><div class="archive-list" id="archive-list"></div></details></section>
-<div class="reading"><a href="https://github.com/Horacio135/Vehicle-Control-Systems/tree/main/PROJECT/Current%20State" target="_blank" rel="noreferrer">Run the current model ↗</a><a href="https://github.com/Horacio135/Vehicle-Control-Systems/blob/main/PROJECT/Documentation/Dynamics_Development.md" target="_blank" rel="noreferrer">Read the dynamics theory ↗</a><a href="https://github.com/Horacio135/Vehicle-Control-Systems/tree/main/PROJECT/Results" target="_blank" rel="noreferrer">Browse numeric results ↗</a></div>
+<section id="archive"><div class="section-top"><div><h2>Remaining repository recordings</h2><p>Kept in GitHub for traceability; not embedded in this compact gallery.</p></div><span class="count">19 archive links</span></div><details><summary>View all remaining recordings and exclusion reasons</summary><div class="archive-list" id="archive-list"></div></details></section>
+<div class="reading"><a href="https://github.com/Horacio135/Vehicle-Control-Systems/tree/main/PROJECT/Current%20State" target="_blank" rel="noreferrer">Run the current model ↗</a><a href="https://github.com/Horacio135/Vehicle-Control-Systems/blob/main/PROJECT/Dynamic%20Model/Theory.md" target="_blank" rel="noreferrer">Read the dynamics theory ↗</a><a href="https://github.com/Horacio135/Vehicle-Control-Systems/tree/main/PROJECT/Results" target="_blank" rel="noreferrer">Browse numeric results ↗</a></div>
 <footer>Public page content is English. Original recorded labels are retained. ABS and TC are force-based limiters. ESC V1 is evaluated in the official 33-corner estimated loop and a separate perfect-state manoeuvre. Recordings are identified by development stage; the gallery does not change the simulation models.</footer></main>
 <script>
 const mediaBase = './';
 const catalogue = [
+  {
+    "id": "video-40",
+    "path": "PROJECT/Results/Complete Loop/Comparison_14_Direct_No_ESC_vs_Current_2026_12_01/Comparison_2D_x1.mp4",
+    "poster": "PROJECT/Results/Complete Loop/Comparison_14_Direct_No_ESC_vs_Current_2026_12_01/Preview.png",
+    "include": true,
+    "group": "current",
+    "title": "14 corners — ABS/TC with direct state versus the complete current loop",
+    "rationale": "Left: ABS and TC, no ESC or sensors/estimator (47.066 s, maximum lateral CG error 0.332 m). Right: current complete loop with ABS, TC, steering ESC, sensors and EKF (47.168 s, 0.360 m). Both finish. This changes ESC and state feedback together; it does not isolate the ESC effect.",
+    "detail": "Official comparison · synchronized normal speed · purple estimated outline · 20 fps",
+    "size_mib": 10.72
+  },
   {
     "id": "video-39",
     "path": "PROJECT/Results/Complete Loop/Selected_14_2026_11_30/Simulation_2D_x1.mp4",
@@ -100,44 +111,33 @@ const catalogue = [
     "id": "video-33",
     "path": "PROJECT/Results/Controllers/Temporary_ESC_Steering_Direct_State_14/ESC_steering_direct_state_14corners_2D_x1.mp4",
     "include": true,
-    "group": "temporary",
-    "title": "Temporary â€” steering ESC without sensors or estimator",
-    "rationale": "Same Â±3Â° experimental ESC, ABS and TC on the 14-corner circuit; true motion state directly feeds the control loop. Lap: 47.112 s; maximum lateral error: 0.313 m. ESC still corrects steering for 2.844 s and selectively brakes for 0.410 s. Q is not used.",
+    "group": "current",
+    "title": "Steering ESC with direct-state feedback — no sensors or estimator",
+    "rationale": "Same ±3° experimental ESC, ABS and TC on the 14-corner circuit; true motion state directly feeds the control loop. Lap: 47.112 s; maximum lateral error: 0.313 m. ESC still corrects steering for 2.844 s and selectively brakes for 0.410 s. Q is not used.",
     "poster": "PROJECT/Results/Controllers/Temporary_ESC_Steering_Direct_State_14/Preview.png",
-    "detail": "Temporary direct-state test Â· normal speed Â· steering telemetry Â· 20 fps",
+    "detail": "Official recording · normal speed · steering telemetry · 20 fps",
     "size_mib": 19.04
   },
   {
     "id": "video-32",
     "path": "PROJECT/Results/Controllers/Temporary_ESC_Steering_V1_14/ESC_steering_V1_3deg_original_Q_14corners_2D_x1.mp4",
     "include": true,
-    "group": "temporary",
-    "title": "Temporary â€” steering-priority ESC, Â±3Â°",
-    "rationale": "Original-Q full loop with noisy sensors, existing estimator, ABS and TC. Steering is prioritized; selective braking provides support. Seed 1: 59.848 s lap and 1.037 m maximum path error. Three Â±3Â° seeds complete with their CG inside the corridor; body clearance is not verified.",
+    "group": "current",
+    "title": "Steering-priority ESC, ±3° — original-Q estimated loop",
+    "rationale": "Original-Q full loop with noisy sensors, existing estimator, ABS and TC. Steering is prioritized; selective braking provides support. Seed 1: 59.848 s lap and 1.037 m maximum path error. Three ±3° seeds complete with their CG inside the corridor; body clearance is not verified.",
     "poster": "PROJECT/Results/Controllers/Temporary_ESC_Steering_V1_14/Preview.png",
-    "detail": "Temporary review Â· normal speed Â· actual and estimated poses Â· steering telemetry Â· 20 fps",
+    "detail": "Official recording · normal speed · actual and estimated poses · 20 fps",
     "size_mib": 41.57
-  },
-  {
-    "id": "video-31",
-    "path": "PROJECT/Results/Controllers/ESC_Rear_Traction_Comparison/ESC_rear_traction_100_50_25_2D_x4.mp4",
-    "include": true,
-    "group": "temporary",
-    "title": "Temporary â€” ESC rear traction: 100%, 50% and 25%",
-    "rationale": "Original-Q complete loop, 14 corners, identical seed. Opposite-rear traction is reduced only during rear-wheel ESC braking. Laps: 61.278 / 92.910 / 99.100 s. The 100% case leaves the corridor; reduced cases retain their CG inside, without body-clearance validation.",
-    "poster": "PROJECT/Results/Controllers/ESC_Rear_Traction_Comparison/Preview.png",
-    "detail": "Temporary diagnostic Â· synchronized playback Ã—4 Â· actual and estimated poses Â· 20 fps",
-    "size_mib": 19.67
   },
   {
     "id": "video-25",
     "path": "PROJECT/Results/Complete Loop/Extreme_33_Corners/Complete_Loop/Full_loop_33_corners_2D_actual_estimated.mp4",
     "include": true,
     "group": "current",
-    "title": "33-corner complete loop â€” ABS, TC and ESC",
+    "title": "33-corner complete loop — ABS, TC and ESC",
     "rationale": "Noisy sensors and EKF feed the planner, Pure Pursuit, longitudinal control, ABS, TC and ESC. Blue: actual car; orange dotted outline: estimated pose. Lap: 191.074 s; maximum path error: 0.505 m; position estimation RMSE: 0.154 m. Selected reduced Q is unchanged.",
     "poster": "PROJECT/Results/Complete Loop/Extreme_33_Corners/Complete_Loop/Preview.png",
-    "detail": "Official complete-loop result Â· normal speed Â· actual and estimated pose Â· 20 fps",
+    "detail": "Official complete-loop result · normal speed · actual and estimated pose · 20 fps",
     "size_mib": 86.9
   },
   {
@@ -145,10 +145,10 @@ const catalogue = [
     "path": "PROJECT/Results/Controllers/ESC_V1_13m/Alce_ESC_V1_13m_3D_naranja_giro15_opuesto.mp4",
     "include": true,
     "group": "current",
-    "title": "ESC V1 â€” moose manoeuvre in 3D",
-    "rationale": "Blue: ESC; translucent orange: no ESC. Perfect-state test, 13 m transitions and a 20 m/s reference; nominal braking is suppressed. ESC reduces maximum sideslip to 1.88Â° and completes, with three cone contacts.",
+    "title": "ESC V1 — moose manoeuvre in 3D",
+    "rationale": "Blue: ESC; translucent orange: no ESC. Perfect-state test, 13 m transitions and a 20 m/s reference; nominal braking is suppressed. ESC reduces maximum sideslip to 1.88° and completes, with three cone contacts.",
     "poster": "PROJECT/Results/Controllers/ESC_V1_13m/Alce_ESC_V1_13m_3D_naranja_giro15_opuesto_previa.png",
-    "detail": "Normal speed Â· fixed-orientation tracking camera Â· 25 fps",
+    "detail": "Normal speed · fixed-orientation tracking camera · 25 fps",
     "size_mib": 2.91
   },
   {
@@ -156,10 +156,10 @@ const catalogue = [
     "path": "PROJECT/Results/Controllers/ESC_V1_13m/Comparacion_alce_02_sin_con_ESC_2D.mp4",
     "include": true,
     "group": "current",
-    "title": "ESC V1 â€” 2D manoeuvre comparison",
+    "title": "ESC V1 — 2D manoeuvre comparison",
     "rationale": "The same 13 m-transition perfect-state test as the 3D recording. Compare both trajectories, sideslip, yaw rate and speed. ESC stabilizes and completes but still contacts three cones.",
     "poster": "PROJECT/Results/Controllers/ESC_V1_13m/Comparacion_alce_ESC_previa.png",
-    "detail": "Normal speed Â· simultaneous ESC on/off Â· 20 fps",
+    "detail": "Normal speed · simultaneous ESC on/off · 20 fps",
     "size_mib": 3.23
   },
   {
@@ -167,10 +167,10 @@ const catalogue = [
     "path": "PROJECT/Results/Controllers/Modulated_ABS/Circuit_14/Comparacion_ABS_off_on_TC_on_2D_x4.mp4",
     "include": true,
     "group": "current",
-    "title": "Modulated ABS off versus on â€” TC on in both",
-    "rationale": "Same fourteen-corner track, TC, noisy sensors and EKF in both cases. Only ABS changes: off versus new 0.98/0.80 releaseâ€“holdâ€“rebuild modulation. Both complete the lap.",
+    "title": "Modulated ABS off versus on — TC on in both",
+    "rationale": "Same fourteen-corner track, TC, noisy sensors and EKF in both cases. Only ABS changes: off versus new 0.98/0.80 release–hold–rebuild modulation. Both complete the lap.",
     "poster": "PROJECT/Results/Controllers/Modulated_ABS/Circuit_14/Comparacion_ABS_off_on_TC_on_2D_x4_previa.png",
-    "detail": "Playback Ã—4 Â· 49.250 s vs 47.294 s",
+    "detail": "Playback ×4 · 49.250 s vs 47.294 s",
     "size_mib": 1.87
   },
   {
@@ -178,10 +178,10 @@ const catalogue = [
     "path": "PROJECT/Results/Controllers/Modulated_ABS/Circuit_14/ABS_TC_on_real_estimado_2D.mp4",
     "include": true,
     "group": "current",
-    "title": "Modulated ABS and TC on â€” actual versus estimated",
+    "title": "Modulated ABS and TC on — actual versus estimated",
     "rationale": "Actual and estimated positions superposed, with speed and error traces. Selected working reduced Q; sensor noise, R, P0 and EKF equations unchanged. Maximum path error 0.354 m.",
     "poster": "PROJECT/Results/Controllers/Modulated_ABS/Circuit_14/ABS_TC_on_real_estimado_2D_previa.png",
-    "detail": "Normal speed Â· 47.294 s lap",
+    "detail": "Normal speed · 47.294 s lap",
     "size_mib": 28.46
   },
   {
@@ -189,10 +189,10 @@ const catalogue = [
     "path": "PROJECT/Results/Controllers/Moose_Test_02/Alce_PP_02_2D_capacidad.mp4",
     "include": true,
     "group": "history",
-    "title": "Retained moose-style test 02 â€” failed manoeuvre",
+    "title": "Retained moose-style test 02 — failed manoeuvre",
     "rationale": "Checks the functional boundary with ESC: TC limits driving demand but lateral instability remains possible. Pure Pursuit, fixed 20 m/s target; ABS enabled without braking. Sensors, estimator and ESC omitted. Failed manoeuvre; only test 02 retained.",
     "poster": "PROJECT/Results/Controllers/Moose_Test_02/Alce_PP_02_previa.png",
-    "detail": "Normal speed Â· fixed reference, failed tracking",
+    "detail": "Normal speed · fixed reference, failed tracking",
     "size_mib": 1.4
   },
   {
@@ -200,10 +200,10 @@ const catalogue = [
     "path": "PROJECT/Results/Complete Loop/Closed_Loop/Actual_vs_estimated_ABS_TC_2D.mp4",
     "include": true,
     "group": "history",
-    "title": "Actual versus estimated trajectory â€” previous reduced Q",
+    "title": "Actual versus estimated trajectory — previous reduced Q",
     "rationale": "Historical full-loop evidence with the previous instantaneous ABS and reduced Q; it is not the new modulated-ABS comparison.",
     "poster": "PROJECT/Results/Complete Loop/Closed_Loop/Actual_vs_estimated_preview.png",
-    "detail": "47.45 s video Â· normal speed",
+    "detail": "47.45 s video · normal speed",
     "size_mib": 28.57
   },
   {
@@ -211,10 +211,10 @@ const catalogue = [
     "path": "PROJECT/Results/Complete Loop/Closed_Loop/Closed_loop_ABS_TC_comparison_2D_x4.mp4",
     "include": true,
     "group": "history",
-    "title": "ABS and TC on versus off â€” previous reduced Q",
+    "title": "ABS and TC on versus off — previous reduced Q",
     "rationale": "Historical full-loop evidence with the previous instantaneous ABS and reduced Q; it is not the new modulated-ABS comparison.",
     "poster": "PROJECT/Results/Complete Loop/Closed_Loop/Closed_loop_comparison_preview.png",
-    "detail": "25.40 s video Â· playback Ã—4",
+    "detail": "25.40 s video · playback ×4",
     "size_mib": 3.56
   },
   {
@@ -225,7 +225,7 @@ const catalogue = [
     "title": "First failed complete-loop attempt",
     "rationale": "Historical failed attempt with inherited Q; later restored-Q and X/Y-only tests also fail. The selected reduced-Q configuration is documented separately.",
     "poster": "PROJECT/Results/Complete Loop/Closed_Loop/First_Failed_Attempt/First_failed_attempt_preview.png",
-    "detail": "Inherited Q Â· abandoned at 6.046 s",
+    "detail": "Inherited Q · abandoned at 6.046 s",
     "size_mib": 2.24
   },
   {
@@ -236,7 +236,7 @@ const catalogue = [
     "title": "V9 curvature-based speed planning",
     "rationale": "Shows the planning milestone before later tyre and estimator changes.",
     "poster": "PROJECT/Results/Historical/V9_Speed_Planner/circuito_y_trayectorias.png",
-    "detail": "Historical V9 Â· five speed caps",
+    "detail": "Historical V9 · five speed caps",
     "size_mib": 4.57
   },
   {
@@ -247,7 +247,7 @@ const catalogue = [
     "title": "V10 fourteen-corner stress circuit",
     "rationale": "Choose the higher-cap campaign because its 35 m/s case provides the more useful comparison to later stages.",
     "poster": "PROJECT/Results/Historical/V10_Stress/vista_previa_15_35.png",
-    "detail": "Historical V10 Â· 15â€“35 m/s caps",
+    "detail": "Historical V10 · 15–35 m/s caps",
     "size_mib": 9.55
   },
   {
@@ -258,7 +258,7 @@ const catalogue = [
     "title": "V11 single-car 3D view",
     "rationale": "Retain one clear 3D presentation milestone; it is not the current estimated loop.",
     "poster": "PROJECT/Results/Historical/V11_3D/english_preview.png",
-    "detail": "Historical V11 Â· planar physics in 3D",
+    "detail": "Historical V11 · planar physics in 3D",
     "size_mib": 21.56
   },
   {
@@ -269,7 +269,7 @@ const catalogue = [
     "title": "V12 aggressive acceleration in 3D",
     "rationale": "Explains the decision to develop traction/stability control by showing an intentionally severe pre-Pacejka test.",
     "poster": "PROJECT/Results/Historical/V12_Aggressive_Acceleration/english_preview.png",
-    "detail": "Historical V12 Â· extreme drive demand",
+    "detail": "Historical V12 · extreme drive demand",
     "size_mib": 42.04
   },
   {
@@ -278,9 +278,9 @@ const catalogue = [
     "include": true,
     "group": "history",
     "title": "Longitudinal Pacejka V1 experiment",
-    "rationale": "Shows the rotational forceâ€“slip milestone. This branch also used rotational braking and differs from the selected hybrid.",
+    "rationale": "Shows the rotational force–slip milestone. This branch also used rotational braking and differs from the selected hybrid.",
     "poster": "PROJECT/Results/Complete Loop/Modular_Integration/Pacejka_V1/Comparacion_Pacejka_ABS_TC_2D_previa.png",
-    "detail": "Historical branch Â· not the selected hybrid",
+    "detail": "Historical branch · not the selected hybrid",
     "size_mib": 3.14
   },
   {
@@ -398,7 +398,7 @@ const catalogue = [
     "path": "PROJECT/Results/Complete Loop/Extreme_33_Corners/Perfect_State/Comparacion_4_coches_2D_x4.mp4",
     "include": false,
     "group": "archive",
-    "title": "33 corners â€” four perfect-state aid configurations",
+    "title": "33 corners — four perfect-state aid configurations",
     "rationale": "Perfect state; three early failures and a 190.006 s controlled lap. Separate from the sensing/EKF recording.",
     "poster": "",
     "detail": "",
@@ -409,7 +409,7 @@ const catalogue = [
     "path": "PROJECT/Results/Complete Loop/Extreme_33_Corners/ESC_Recovery/Cenital_completa_ABS_TC_con_y_sin_ESC_x8.mp4",
     "include": false,
     "group": "archive",
-    "title": "33 corners â€” whole-track ESC comparison with recovery",
+    "title": "33 corners — whole-track ESC comparison with recovery",
     "rationale": "Perfect state, ABS+TC in both; temporary ordinary-driver recovery without pose resets. Original aggressive driving resumes. Times are not equivalent-demand lap scores.",
     "poster": "",
     "detail": "",
@@ -420,7 +420,7 @@ const catalogue = [
     "path": "PROJECT/Results/Complete Loop/Extreme_33_Corners/Telemetry_Perfect_State/ESC_ABS_TC_2D_telemetria_x1.mp4",
     "include": false,
     "group": "archive",
-    "title": "33 corners â€” controlled 2D telemetry, perfect state",
+    "title": "33 corners — controlled 2D telemetry, perfect state",
     "rationale": "Aid intervention, nominal/corrected/transmitted force, wheel capacity and steering; no sensors/EKF.",
     "poster": "",
     "detail": "",
@@ -431,7 +431,7 @@ const catalogue = [
     "path": "PROJECT/Results/Complete Loop/Extreme_33_Corners/Telemetry_Perfect_State/ESC_ABS_TC_3D_telemetria_x1.mp4",
     "include": false,
     "group": "archive",
-    "title": "33 corners â€” controlled 3D telemetry, perfect state",
+    "title": "33 corners — controlled 3D telemetry, perfect state",
     "rationale": "Same perfect-state history and panels in a fixed-orientation chase view; planar physics, no sensors/EKF.",
     "poster": "",
     "detail": "",
@@ -440,7 +440,7 @@ const catalogue = [
 ];
 const sourceUrl = path => 'https://github.com/Horacio135/Vehicle-Control-Systems/blob/main/'+encodeURI(path);
 function card(item){
- const article=document.createElement('article');article.className='card';
+ const article=document.createElement('article');article.className='card';article.id=item.id;
  const frame=document.createElement('div');frame.className='video-frame';
  const video=document.createElement('video');video.controls=false;video.preload='none';video.playsInline=true;
  video.poster=mediaBase+encodeURI(item.poster);
@@ -450,7 +450,7 @@ function card(item){
  video.addEventListener('play',()=>document.querySelectorAll('video').forEach(other=>{if(other!==video)other.pause();}));
  frame.append(video,play);article.append(frame);
  const content=document.createElement('div');content.className='card-content';
- const badge=document.createElement('div');badge.className='tag '+item.group;badge.textContent=item.group==='temporary'?'Temporary preview':item.group==='current'?'Current model':item.group==='diagnostic'?'Diagnostic · previous configuration':'Historical model';
+ const badge=document.createElement('div');badge.className='tag '+item.group;badge.textContent=item.group==='current'?'Official recording':item.group==='diagnostic'?'Diagnostic · previous configuration':'Historical model';
  const title=document.createElement('h3');title.textContent=item.title;
  const desc=document.createElement('p');desc.textContent=item.rationale;
  const detail=document.createElement('div');detail.className='detail';detail.textContent=item.detail+' · '+item.size_mib.toFixed(2)+' MiB';
@@ -458,7 +458,8 @@ function card(item){
  content.append(badge,title,desc,detail,link);article.append(content);return article;
 }
 for(const item of catalogue){
- if(item.include){const parent=item.group==='temporary'?(item.id==='video-33'?'direct-state-grid':item.id==='video-32'?'steering-grid':'comparison-grid'):item.group==='current'?'current-grid':item.group==='diagnostic'?'diagnostic-card':'history-grid';document.getElementById(parent).append(card(item));}
+ if(item.include){const parent=item.id==='video-33'?'direct-state-grid':item.id==='video-32'?'steering-grid':item.group==='current'?'current-grid':item.group==='diagnostic'?'diagnostic-card':'history-grid';document.getElementById(parent).append(card(item));}
  else{const entry=document.createElement('article'),link=document.createElement('a'),reason=document.createElement('p');link.href=sourceUrl(item.path);link.textContent=item.title+' ↗';link.target='_blank';link.rel='noreferrer';reason.textContent=item.rationale;entry.append(link,reason);document.getElementById('archive-list').append(entry);}
 }
+if(location.hash){const target=document.getElementById(location.hash.slice(1));if(target)requestAnimationFrame(()=>target.scrollIntoView());}
 </script></body></html>

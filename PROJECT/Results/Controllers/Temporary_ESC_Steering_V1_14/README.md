@@ -1,6 +1,6 @@
-# Temporary steering-priority ESC V1 trial
+# Steering-priority ESC V1 with original Q
 
-**Temporary publication for review; not the selected global controller.**
+**Official gallery recording. Its original run configuration is retained; this does not replace the selected current reference.**
 
 [Watch in the gallery](https://horacio135.github.io/Vehicle-Control-Systems/#esc-steering) · [MP4](ESC_steering_V1_3deg_original_Q_14corners_2D_x1.mp4) · [Metrics](Metrics.csv)
 

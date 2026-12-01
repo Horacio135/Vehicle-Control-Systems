@@ -1,6 +1,6 @@
-# Temporary direct-state steering ESC trial
+# Steering ESC without sensors or estimator
 
-**Temporary gallery publication for review.** [Watch the video](https://horacio135.github.io/Vehicle-Control-Systems/#esc-direct-state) · [MP4](ESC_steering_direct_state_14corners_2D_x1.mp4) · [Metrics](Metrics.csv)
+**Official gallery recording; the original direct-state configuration is retained.** [Watch the video](https://horacio135.github.io/Vehicle-Control-Systems/#esc-direct-state) · [MP4](ESC_steering_direct_state_14corners_2D_x1.mp4) · [Metrics](Metrics.csv)
 
 The saved 14-corner run removes both the sensor and state-estimator block calls. The same experimental steering-priority ESC V1 (±3°), ABS, TC, physical model, track, speed planner, driver and initialization are retained. Controller inputs receive the true physical motion state. Existing ESC filters and controller-owned tyre-capacity prediction are retained; internal true tyre memories are not supplied as measurements. Q is not used because the EKF is not executed. This is a separate diagnostic test, not a change to the selected sensing/estimation configuration.
 
