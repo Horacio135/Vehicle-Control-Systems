@@ -1,6 +1,6 @@
 # ESC development
 
-[Controllers](../README.md) · [Selected source](../../Current%20State/Control/controlEstabilidadDireccion.m) · [Coordinator](../../Current%20State/Control/coordinarAyudasExtremo.m)
+[Controllers](../README.md) · [Selected source](../../Current%20State/controlESC.m) · [Coordinator](../../Current%20State/controlador.m)
 
 The progression is selective-braking ESC, improved traction coordination, then steering-priority recovery with selective-braking support. [Selective-braking theory](Selective_Braking_Theory.md), [professional steering-intervention research](ESC_Steering_Intervention_Research.md) and the [29 November implementation record](ESC_Steering_V1_Implementation.md) preserve the reasoning and sources.
 

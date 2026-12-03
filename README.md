@@ -9,15 +9,16 @@
 
 [Watch videos](https://horacio135.github.io/Vehicle-Control-Systems/) · [Project map](PROJECT/README.md) · [Current State](PROJECT/Current%20State/README.md) · [Results](PROJECT/Results/README.md)
 
-## Run the selected reference
+## Use the portable current core
 
-From the repository root in MATLAB R2026a:
+The portable core requires a caller-supplied scenario. The local 14-corner scenario and its renderer are excluded from this publication. From the repository root in MATLAB R2026a:
 
 ```matlab
-run(fullfile('PROJECT','Current State','Integracion_estado_actual.m'));
+% Supply escenario.pista, escenario.perfil and escenario.opciones first.
+run(fullfile('PROJECT','Current State','FS_Horacio.mlx'));
 ```
 
-The 14-corner loop uses noisy sensors, the existing seven-state estimator, ABS, TC and steering-priority ESC. Selected Q = diag([0.001 0.001 0.00001 0.003 0.003].²), R = diag([1 1].²), seed 1. Simulated GPS noise remains 0.5 m per axis. Recorded lap **47.168 s**, maximum actual path error **0.360 m**, position-estimation RMSE **0.118 m**. [Configuration and reproduction](PROJECT/Current%20State/README.md).
+The 14-corner loop uses noisy sensors, the existing seven-state estimator, ABS, TC and steering-priority ESC. Selected Q = diag([0.001 0.001 0.00001 0.003 0.003].^2), R = diag([1 1].^2), seed 1. Simulated GPS noise remains 0.5 m per axis. Recorded lap **47.168 s**, maximum actual path error **0.360 m**, position-estimation RMSE **0.118 m**. [Configuration and reproduction](PROJECT/Current%20State/README.md).
 
 ## Navigate the project
 
@@ -34,3 +35,5 @@ The selected state is provisional until the project is formally frozen. ESC V2 w
 The model is an academic simulation, not experimental identification of a physical car. ABS/TC intentionally compare forces. Historical braking and tyre approximations retain their documented limits. Three-dimensional scenes visualize planar physics; corridor containment refers to the CG unless full-body clearance is explicitly tested.
 
 Teaching documents and instructional prose are not distributed. Only permitted code and genuine code comments are retained. Historical scenarios keep their recorded settings and results; changing the selected configuration never relabels an older experiment.
+
+The 3 December portable refactor preserves the validated loop signals exactly and integrates emergency arbitration. See [the current architecture and scenario contract](PROJECT/Current%20State/README.md). The project-authored FS_Horacio Live Script is permitted; confidential teaching Live Scripts remain excluded.

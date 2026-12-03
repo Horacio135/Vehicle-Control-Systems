@@ -8,11 +8,13 @@ The nominal motor allocation stays equal. A brake-equivalent subtraction B at on
 
 The predictor evaluates steering and support together. Net selective braking remains the fallback. Light support does not trigger the coordinator's 50% reduction of the opposite rear wheel. The plant interface represents net force; it does not separately identify simultaneous motor/brake power or brake temperature.
 
-The four implementation files must be used together with canonical Current State dependencies. From the repository root in MATLAB:
+The four implementation files retain their pre-portable dependencies and are not adapted to the new flat Current State. Restore the matching reference package from full Git history. From the repository root in MATLAB:
 
 ```matlab
+addpath(fullfile('PROJECT','Tools'));
+reference = restaurarLazoReferencia14;
 addpath(fullfile('PROJECT','Controller Development','ESC','Experimental','Tractor_Support_V2'));
-Verificar_ESC_apoyo(fullfile(pwd,'PROJECT','Current State'));
+Verificar_ESC_apoyo(reference);
 ```
 
 The verification includes symmetric moment signs in the original plant and preservation of positive net traction. A lap comparison, steering-effort measurements and actual transmitted moment remain necessary before adoption.

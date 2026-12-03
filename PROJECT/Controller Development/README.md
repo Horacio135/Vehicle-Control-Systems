@@ -13,3 +13,5 @@ This directory explains the project's main control development. The selected exe
 | [Validation](Validation/README.md) | Recorded scenarios, restoration references and comparisons |
 
 [Initial extraction](History/Initial_Extraction.md) documents the earlier block interfaces. Obsolete complete Blocks/Archive packages are recovered from the clean historical Git snapshot when needed; they are not alternative current packages.
+
+The portable coordinator is now `Current State/controlador.m`: nominal control, TC, steering ESC, emergency arbitration and one shared final ABS application. Helpers are local to their owning block. See [portable architecture](../Documentation/Portable_Architecture_2026_12_03.md).

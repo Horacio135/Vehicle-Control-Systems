@@ -18,9 +18,12 @@ The project is organized by responsibility. The selected reference is the 14-cor
 Earlier `Archive`, `Blocks`, `Modular Architecture` and `Hybrid Tests` directories have been absorbed into these areas. Exact copies are stored once. Obsolete complete source packages are retrieved from a clean Git revision when needed, preserving history without presenting several competing current packages.
 
 ```matlab
-run(fullfile('PROJECT','Current State','Integracion_estado_actual.m'));
+% Supply escenario.pista, escenario.perfil and escenario.opciones first.
+run(fullfile('PROJECT','Current State','FS_Horacio.mlx'));
 ```
 
 MATLAB R2026a was used. Runtime outputs go to the ignored `Current State/Resultados` directory; published Results remain recorded evidence. Do not recursively add all historical or experimental folders to the MATLAB path.
 
 Documentation is English; MATLAB source retains its existing identifiers and comments. Confidential teaching `.mlx` files and prose disguised as MATLAB comments are excluded. Original code-cell comments are allowed. [Publication checks](Tools/README.md).
+
+The 3 December portable refactor preserves the validated loop signals exactly and integrates emergency arbitration. See [the current architecture and scenario contract](Current%20State/README.md). The project-authored FS_Horacio Live Script is permitted; confidential teaching Live Scripts remain excluded.

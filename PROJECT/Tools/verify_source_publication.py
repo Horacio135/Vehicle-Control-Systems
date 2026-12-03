@@ -1,11 +1,13 @@
 """Enforce source-only teaching references and verify historical reconstruction."""
 from pathlib import Path
 import hashlib,json,re,subprocess,zipfile
+import xml.etree.ElementTree as ET
 from reconstruct_historical import restore
 
 ROOT=Path(__file__).resolve().parents[2]
 files=[p for p in subprocess.check_output(['git','ls-files','-z'],cwd=ROOT).decode().split('\0') if p]
 errors=[]
+APPROVED_LIVE={'PROJECT/Current State/FS_Horacio.mlx':'777fc124af13d12844d5e1520b08398feaacd6add7afb8629a837d8a14c576f5'}
 policy=json.loads((ROOT/'PROJECT/Tools/teaching_prose_fingerprints.json').read_text())
 fingerprints=set(policy['fingerprints']);n=policy['words_per_fingerprint'];scanned=0
 def inspect_prose(text,name):
@@ -23,12 +25,17 @@ for relative in files:
     path=ROOT/relative
     if not path.is_file():
         errors.append('Tracked file missing: '+relative);continue
-    if path.suffix.lower()=='.mlx':errors.append('Native teaching document: '+relative)
+    approved=relative in APPROVED_LIVE and hashlib.sha256(path.read_bytes()).hexdigest()==APPROVED_LIVE[relative]
+    if path.suffix.lower()=='.mlx' and not approved:errors.append('Unapproved native Live Script: '+relative)
+    if approved:
+        with zipfile.ZipFile(path) as live:
+            text=' '.join(ET.fromstring(live.read('matlab/document.xml')).itertext())
+            inspect_prose(text,relative+' [native extracted text]')
     if path.name.endswith('_local.m'):errors.append('Generated full historical source: '+relative)
     if path.suffix.lower()=='.m':inspect_prose(path.read_text(encoding='utf-8-sig'),relative)
     if path.suffix.lower() in {'.zip','.mlx','.bin'} and zipfile.is_zipfile(path):
         with zipfile.ZipFile(path) as archive:
-            if any(n.lower().endswith('.mlx') or n=='matlab/document.xml' for n in archive.namelist()):
+            if not approved and any(n.lower().endswith('.mlx') or n=='matlab/document.xml' for n in archive.namelist()):
                 errors.append('Archive contains a native teaching document: '+relative)
 for folder in ['Base_Model','Bicicle_Dynamic_Model','ACC controller design','Trajectory Tracking']:
     if (ROOT/folder).exists():errors.append('Unconsolidated directory: '+folder)
@@ -43,7 +50,7 @@ for item in index['snapshots']:
     # Full inherited source must not be reintroduced in the public launcher.
     path=ROOT/item['source']
     if len(path.read_bytes())>1500:errors.append('Expected a small historical launcher: '+item['source'])
-report={'success':not errors,'native_live_scripts_allowed':False,'historical_sources_verified':len(index['snapshots']),
+report={'success':not errors,'approved_project_live_scripts':list(APPROVED_LIVE),'historical_sources_verified':len(index['snapshots']),
         'MATLAB_sources_checked_for_teaching_prose':scanned,
         'shared_P2_lines_referenced':sum(x['shared_P2_lines'] for x in index['snapshots']),
         'errors':errors,'scope':'Publication structure and byte-identical source reconstruction, not a legal clearance or physical validation.'}

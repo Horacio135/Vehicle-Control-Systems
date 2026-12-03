@@ -1,4 +1,4 @@
-function [FxTraserasCorregidas, info] = controlTraccion(FxTraserasSolicitadas, z, p, dt)
+function [FxTraserasCorregidas, info] = controlTC(FxTraserasSolicitadas, z, p, dt)
 % Limitador de tracción trasera. Orden de ruedas: [TI TD].
 % Entradas: FxTraserasSolicitadas [N], estado físico completo z,
 % parámetros p y paso de integración dt [s].

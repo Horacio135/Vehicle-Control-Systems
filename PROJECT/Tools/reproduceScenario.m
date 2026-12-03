@@ -6,6 +6,7 @@ assert(~contains(identificador,{'/','\','..'}),'Identificador no válido.');
 ficha=fullfile(raiz,'PROJECT','minor improvements','Simulation','Scenarios',[identificador '.json']);
 assert(isfile(ficha),'Caso no registrado.');opciones=jsondecode(fileread(ficha));
 opciones.salida=salida;
-addpath(fullfile(raiz,'PROJECT','Current State'),'-begin');
+rutaAnterior=path;restaurar=onCleanup(@()path(rutaAnterior)); %#ok<NASGU>
+carpeta=restaurarLazoReferencia14;addpath(carpeta,'-begin');
 [resumen,archivo]=simularCircuito14(opciones);
 end

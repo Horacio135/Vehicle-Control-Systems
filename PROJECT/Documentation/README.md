@@ -15,3 +15,5 @@ This area holds cross-project methodology and traceability. Detailed plant theor
 The original intermediate presentation and its English transcript retain their historical milestone. The selected 30 November reference does not retrospectively change older measurements or design records.
 
 Confidential teaching Live Scripts, exercise prose and obsolete links to their native documents are excluded. The base-code README and all surrounding explanations are project-authored. Code comments and recorded graphic labels keep their provenance.
+
+[3 December portable architecture and equivalence](Portable_Architecture_2026_12_03.md) describes the new current core and the deliberately excluded scenario.

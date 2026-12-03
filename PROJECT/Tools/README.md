@@ -9,7 +9,7 @@ addpath('PROJECT/Tools');
 reproduceScenario('reducedQ_R1');
 ```
 
-The six 30 November Q/R specifications live under minor improvements/Simulation/Scenarios and share the selected simulation implementation. `simularCircuito14` also supports a direct-state reference. Runtime outputs go to Current State/Resultados, outside the published evidence.
+The six 30 November Q/R specifications live under minor improvements/Simulation/Scenarios and reproduce the pinned pre-portable implementation at commit 56c1c75. The public portable core excludes the local 14-corner scenario. `restaurarLazoReferencia14` extracts the old package into a temporary directory, requiring full Git history. Runtime outputs go to Current State/Resultados, outside the published evidence.
 
 `runHistoricalScenario('complete_loop_33')` restores the old code package from a clean Git source revision into a temporary directory. It preserves that run's original block versions and restores the previous MATLAB path afterwards. This avoids complete duplicated legacy packages. Full Git history is required for restoration.
 
@@ -35,3 +35,5 @@ Native teaching `.mlx` documents and exercise prose are excluded. The project-au
 Old verification reports describe the historical clean source snapshot, under Documentation/Provenance. They are not silently relabelled as checks of a newer Current State. Current checks are reported by verify_project.py.
 
 `compararCircuito14SinESC` reproduces the 1 December synchronized comparison: direct-state ABS/TC without ESC versus the selected current complete loop, then renders both with native MATLAB VideoWriter.
+
+The current native Live Script exception is limited to the project-authored `Current State/FS_Horacio.mlx`, checked by exact SHA-256 and extracted-text fingerprints. No teacher Live Script is permitted. The new core scenario contract is documented in its README; old reproduction tools do not claim to execute the excluded new scenario.

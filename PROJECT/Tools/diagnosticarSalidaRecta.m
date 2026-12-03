@@ -30,4 +30,6 @@ for j=1:3
  end
 end
 tabla=array2table(muestras,'VariableNames',{'t','X','Y','ErrorTray','ErrorPos','ErrorPsi_deg','vx','vxEst','vy','delta_deg','kappaTras','Fsol'});
-disp(tabla);writetable(tabla,fullfile(proyecto,'PROJECT','Current State','Resultados','diagnostico_recta_sin_control.csv'));
+carpetaSalida=fullfile(proyecto,'PROJECT','Current State','Resultados');
+if ~isfolder(carpetaSalida),mkdir(carpetaSalida);end
+disp(tabla);writetable(tabla,fullfile(carpetaSalida,'diagnostico_recta_sin_control.csv'));

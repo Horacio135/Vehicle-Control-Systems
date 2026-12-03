@@ -24,3 +24,6 @@ PROJECT/Current State/Resultados/*
 *.mlx
 *_local.m
 __pycache__/
+
+# Project-authored portable core; all other native Live Scripts stay ignored.
+!PROJECT/Current State/FS_Horacio.mlx

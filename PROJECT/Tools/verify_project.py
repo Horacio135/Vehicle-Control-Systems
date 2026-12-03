@@ -42,8 +42,9 @@ for item in catalog:
  if item['include'] and not (ROOT/item['poster']).is_file():errors.append('Poster missing: '+item['poster'])
 selected=json.loads((ROOT/'PROJECT/Results/Complete Loop/Selected_14_2026_11_30/Summary.json').read_text(encoding='utf-8-sig'))
 assert abs(selected['tiempo_s']-47.168)<1e-9
-release=json.loads((ROOT/'PROJECT/Current State/release.json').read_text(encoding='utf-8-sig'))
-assert release['R_sigma']==[1,1] and release['Q_sigma']==[.001,.001,.00001,.003,.003]
+expected_current={'controlLateral.m', 'estimador.m', 'modeloDinamico.m', 'controlador.m', 'controlLongitudinal.m', 'README.md', 'emergencia.m', 'sensores.m', 'FS_Horacio.mlx', 'controlABS.m', 'controlTC.m', 'controlESC.m'}
+assert {p.name for p in (ROOT/'PROJECT/Current State').iterdir() if p.name!='Resultados'}==expected_current
+assert all((ROOT/'PROJECT/Current State'/name).is_file() for name in expected_current)
 privacy=subprocess.run([sys.executable,str(ROOT/'PROJECT/Tools/verify_source_publication.py')],capture_output=True,text=True)
 if privacy.returncode:errors.append('Source-only check failed: '+privacy.stdout)
 report={'success':not errors,'areas':sorted(expected),'local_links_checked':checked,

@@ -13,4 +13,4 @@ These are source snapshots for reviewing equations, not competing default entry 
 | [Before_Sensor_Extension](../../minor%20improvements/Sensing/History/Initial_GPS_IMU) | Original GPS/longitudinal-IMU measurement interface |
 | [Before_EKF_Extension](../../minor%20improvements/Estimation/History/Four_State) | Four-state P5 EKF before lateral motion was added |
 
-Original Spanish identifiers/comments and source bytes are retained. The active runnable package supplies the current configuration and dependencies; archived alternatives are not silently adapted to its interfaces.
+Original Spanish identifiers/comments and source bytes are retained. Archived alternatives are not silently adapted to the portable core's interfaces. For the pre-portable configuration and shared helpers, use `restaurarLazoReferencia14` from PROJECT/Tools, which restores commit 56c1c75 into a temporary directory. The flat current plant embeds its helpers locally and is not a drop-in source of standalone helper files for historical alternatives.

@@ -1,7 +1,8 @@
 function compararCircuito14SinESC
 % Comparación solicitada: cambia ESC y la presencia de sensores/estimador.
-actual=fullfile(fileparts(mfilename('fullpath')),'..','Current State');
-salida=fullfile(actual,'Resultados','Comparacion_sin_ESC_20261201');
+actual=restaurarLazoReferencia14;
+rutaAnterior=path;restaurar=onCleanup(@()path(rutaAnterior)); %#ok<NASGU>
+salida=fullfile(fileparts(mfilename('fullpath')),'..','Current State','Resultados','Comparacion_sin_ESC_20261201');
 if ~isfolder(salida),mkdir(salida);end
 addpath(actual,'-begin');
 op=struct('ABS',true,'TC',true,'ESC',false,'usarSensoresEstimador',false,...

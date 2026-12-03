@@ -1,6 +1,6 @@
 # Dynamic-model development
 
-[Project map](../README.md) · [Physical theory and decisions](Theory.md) · [Selected implementation](../Current%20State/Dinamica/pasoDinamicoSoloTraccion.m) · [Physical results](../Results/Dynamics/README.md)
+[Project map](../README.md) · [Physical theory and decisions](Theory.md) · [Selected implementation](../Current%20State/modeloDinamico.m) · [Physical results](../Results/Dynamics/README.md)
 
 This area records the project's main physical-model development. The current runnable plant is canonical in Current State; historical sources here explain the progression without duplicating active blocks.
 
