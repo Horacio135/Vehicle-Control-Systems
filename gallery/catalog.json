@@ -1,5 +1,16 @@
 [
   {
+    "id": "r-sweep-14-temporary",
+    "path": "PROJECT/Results/Supporting Systems/R_Sweep_14_2026_12_04/Comparison_2D_x1.mp4",
+    "poster": "PROJECT/Results/Supporting Systems/R_Sweep_14_2026_12_04/Preview.png",
+    "include": true,
+    "group": "temporary",
+    "title": "Temporary — 14 corners, original Q and five R settings",
+    "rationale": "Synchronized sigma R = 0.75, 0.80, 0.85, 0.90 and 0.95 before square. Original Q; seed 1; unchanged sensor noise; ABS, TC, steering ESC, sensors and EKF enabled. All complete, with differing off-track excursions. A single-seed comparison does not establish robustness.",
+    "detail": "Temporary, pending review · normal speed · overview and five close views · 20 fps",
+    "size_mib": 44.61
+  },
+  {
     "id": "video-40",
     "path": "PROJECT/Results/Complete Loop/Comparison_14_Direct_No_ESC_vs_Current_2026_12_01/Comparison_2D_x1.mp4",
     "poster": "PROJECT/Results/Complete Loop/Comparison_14_Direct_No_ESC_vs_Current_2026_12_01/Preview.png",

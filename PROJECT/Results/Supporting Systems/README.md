@@ -25,3 +25,5 @@ Measurement/estimation studies and enabling speed-planning, tracking, scenario a
 - [V12_Aggressive_Acceleration](V12_Aggressive_Acceleration/README.md)
 
 - [V9_Speed_Planner](V9_Speed_Planner/README.md)
+
+- [Temporary R sweep, 14 corners](R_Sweep_14_2026_12_04/README.md)
