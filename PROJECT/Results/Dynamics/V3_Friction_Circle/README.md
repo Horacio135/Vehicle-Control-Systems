@@ -7,9 +7,13 @@ Skidpad runs at 5 and 30 m/s, wheel telemetry and combined Fx/Fy utilization are
 ## Recorded artifacts
 
 - [Skidpad at 30 m/s](Skidpad%20a%2030ms.png)
+
 - [Skidpad at 5 m/s](Skidpad%20a%205ms.png)
+
 - [Wheel telemetry at 30 m/s](Telemetria%20ruedas%2030ms.png)
+
 - [Wheel telemetry at 5 m/s](Telemetria%20ruedas%205ms.png)
+
 - [Friction-circle utilization](Uso%20del%20c%C3%ADrculo%20de%20adherencia.png)
 
 ## Preview

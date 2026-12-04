@@ -14,7 +14,7 @@
     ],
     "semilla": 1,
     "usarSensoresEstimador": true,
-    "result_directory": "PROJECT/Results/Supporting Systems/Covariance_2026_11_30/originalQ_R07",
+    "result_directory": "PROJECT/Results/Supporting Systems/Covariance_2026_11_30",
     "selected_current": false,
     "GPS_noise_sigma_m": 0.5,
     "summary": {
@@ -102,7 +102,7 @@
     ],
     "semilla": 1,
     "usarSensoresEstimador": true,
-    "result_directory": "PROJECT/Results/Supporting Systems/Covariance_2026_11_30/xy003_R07",
+    "result_directory": "PROJECT/Results/Supporting Systems/Covariance_2026_11_30",
     "selected_current": false,
     "GPS_noise_sigma_m": 0.5,
     "summary": {
@@ -190,7 +190,7 @@
     ],
     "semilla": 1,
     "usarSensoresEstimador": true,
-    "result_directory": "PROJECT/Results/Supporting Systems/Covariance_2026_11_30/originalQ_R1",
+    "result_directory": "PROJECT/Results/Supporting Systems/Covariance_2026_11_30",
     "selected_current": false,
     "GPS_noise_sigma_m": 0.5,
     "summary": {
@@ -278,7 +278,7 @@
     ],
     "semilla": 1,
     "usarSensoresEstimador": true,
-    "result_directory": "PROJECT/Results/Supporting Systems/Covariance_2026_11_30/xy003_R1",
+    "result_directory": "PROJECT/Results/Supporting Systems/Covariance_2026_11_30",
     "selected_current": false,
     "GPS_noise_sigma_m": 0.5,
     "summary": {
@@ -366,7 +366,7 @@
     ],
     "semilla": 1,
     "usarSensoresEstimador": true,
-    "result_directory": "PROJECT/Results/Supporting Systems/Covariance_2026_11_30/reducedQ_R07",
+    "result_directory": "PROJECT/Results/Supporting Systems/Covariance_2026_11_30",
     "selected_current": false,
     "GPS_noise_sigma_m": 0.5,
     "summary": {

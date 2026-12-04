@@ -9,9 +9,13 @@ Three original-Q, 14-corner complete-loop runs compare the fraction of positive 
 All cases include noisy sensors, state estimation, ABS, TC and ESC, with the same track, planner, controller gains and random seed 1. The test Q is `diag([0.02 0.02 0.005 0.10 0.10].^2)`: the original P5 values extended to lateral velocity. It does not replace the selected global Q configuration. The mixed-demand plant retains the historical braking law on braked wheels and the existing longitudinal Pacejka law on driven rear wheels, with one common vehicle integration.
 
 | Retained opposite-rear traction | Lap [s] | Maximum speed [m/s] | Maximum path error [m] | CG outside corridor [%] |
+
 |---|---:|---:|---:|---:|
+
 | 100% | 61.278 | 25.192 | 5.022 | 3.747 |
+
 | 50% | 92.910 | 18.972 | 1.248 | 0 |
+
 | 25% | 99.100 | 14.431 | 1.378 | 0 |
 
 The 50% case offers the better time/path-error tradeoff in this single-seed comparison. Reducing opposite-rear traction reduces the longitudinal force imbalance that contributes to yaw, but these runs also change speed and operating conditions. Maximum yaw acceleration falls, while its RMS does not improve. ESC remains active for about 96% of both reduced-traction runs. The change is not a validated solution to abrupt intervention; no additional ramp was introduced.

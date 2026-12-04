@@ -1,6 +1,6 @@
 # Traction-control development
 
-[Controllers](README.md) · [Runtime source](../../Current%20State/controlTC.m) · [Recorded modular comparisons](../../Results/Complete%20Loop/Modular_Integration/README.md)
+[Controllers](README.md#section-1) · [Runtime source](../../Current%20State/controlTC.m) · [Recorded modular comparisons](../../Results/Complete%20Loop/Modular_Integration/README.md#section-1)
 
 The selected TC limits positive rear traction requests to a configurable 0.98 fraction of estimated available longitudinal capacity. It does not regulate braking and does not subtract lateral force as an ESC stability target. Equal rear motor allocation uses the tighter limit of the driven wheels; ESC can subsequently introduce a differential action.
 

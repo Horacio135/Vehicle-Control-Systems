@@ -7,6 +7,9 @@ Ideal front-wheel geometry and correction of double-counted steering in the hist
 ## Recorded artifacts
 
 - [ackermann_checks.json](ackermann_checks.json)
+
 - [comparison.png](comparison.png)
+
 - [histories.mat](histories.mat)
+
 - [summary.csv](summary.csv)

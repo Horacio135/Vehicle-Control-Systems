@@ -1,13 +1,271 @@
+<a id="section-1"></a>
+
 # ESC development
 
-[Controllers](../README.md) · [Selected source](../../../Current%20State/controlESC.m) · [Coordinator](../../../Current%20State/controlador.m)
+[Overview](#section-1) · [Selective braking](#section-2) · [Steering research](#section-3) · [Steering implementation](#section-4)
 
-The progression is selective-braking ESC, improved traction coordination, then steering-priority recovery with selective-braking support. [Selective-braking theory](Selective_Braking_Theory.md), [professional steering-intervention research](ESC_Steering_Intervention_Research.md) and the [29 November implementation record](ESC_Steering_V1_Implementation.md) preserve the reasoning and sources.
+[Controllers](../README.md#section-1) · [Selected source](../../../Current%20State/controlESC.m) · [Coordinator](../../../Current%20State/controlador.m)
+
+The progression is selective-braking ESC, improved traction coordination, then steering-priority recovery with selective-braking support. [Selective-braking theory](README.md#section-2), [professional steering-intervention research](README.md#section-3) and the [29 November implementation record](README.md#section-4) preserve the reasoning and sources.
 
 The selected configuration is steering V1 at ±3°, reduced Q and R=[1 1] before squaring. A 0.30 s approximate predictor updates every 10 ms and evaluates steering candidates with strict viability priority. Steering-only intervention keeps the post-TC motor demand. Net rear braking replaces that wheel's positive demand and retains 50% traction on the opposite rear wheel. [Current State](../../../Current%20State/README.md) defines the exact active settings.
 
 ## Experimental tractor support V2
 
-[Source and checks](Experimental/Tractor_Support_V2/README.md) adds a light brake-equivalent subtraction while both rear net forces stay positive. It seeks a small correcting yaw moment to assist steering before net selective braking. The prototype passed sign, bounds, ramp, selector and short plant checks. **It has no validated complete lap and is not selected.**
+[Source and checks](../ESC_V2/README.md) adds a light brake-equivalent subtraction while both rear net forces stay positive. It seeks a small correcting yaw moment to assist steering before net selective braking. The prototype passed sign, bounds, ramp, selector and short plant checks. **It has no validated complete lap and is not selected.**
 
 No abandoned circuit or controller candidate is silently substituted into the selected state. Each retained result identifies its own configuration.
+
+---
+
+<a id="section-2"></a>
+
+## ESC V1: theory, implementation and scope
+
+[Runnable scenario](../Validation.md#section-4) · [Recorded evidence](../../../Results/Controllers/ESC_V1_13m/README.md)
+
+### Control objective and reference
+
+ESC V1 requests a corrective yaw moment through wheel braking. Pure Pursuit remains the source of steering; this ESC does not add active steering. Propulsion is removed while braking or its release is active, matching the hybrid plant's prohibition on simultaneous positive and negative wheel-force commands.
+
+The reference uses a steady-state linear bicycle relation, with `Cf` and `Cr` denoting total axle cornering stiffnesses:
+
+```math
+
+K_u=\frac{m}{L}\left(\frac{b}{C_f}-\frac{a}{C_r}\right),\qquad
+
+r_0=\frac{v_x\delta}{L+K_uv_x^2}.
+
+```
+
+The reference is limited to `0.85 min(mu) g / max(vx,2)` and filtered with an 80 ms time constant. Here `delta` is the equivalent road-wheel angle, not an unconverted steering-wheel angle. The controlled error is `er = rref − r`; vehicle sideslip is `beta = atan2(vy,max(vx,0.1))`.
+
+### Activation and moment demand
+
+Entry occurs when `|er| > 0.15 rad/s` or `|beta| > 5°`. Release requires both `|er| < 0.06 rad/s` and `|beta| < 2°`. Activation is disabled below 2 m/s. During intervention:
+
+```math
+
+M_{z,req}=1800\,e_r+2500\,\beta,
+
+\qquad |M_{z,req}|\leq1000\ \mathrm{Nm}.
+
+```
+
+The sideslip sign follows the package's X-forward/Y-left convention. These gains and thresholds are initial simulation choices, not identified Bosch calibration or guarantees for another vehicle.
+
+### Wheel selection and actuation
+
+Front-wheel candidates are used for same-direction oversteer or excessive sideslip; rear-wheel candidates otherwise. Selection checks the sign and magnitude of the direct braking moment arm:
+
+```math
+
+\ell_i=y_i\cos\delta_i-x_i\sin\delta_i,\qquad
+
+\Delta M_{z,i}=b_i\ell_i,\quad b_i\geq0.
+
+```
+
+The largest valid lever arm determines the selected wheel; requested braking is limited to 1800 N. Application/release time constants are 15/20 ms, followed by the existing modulated force-based ABS. The selection is a simple heuristic, not an optimal allocation. Changed lateral tyre force also contributes to the actual yaw response, so the direct moment expression alone does not predict the whole vehicle response.
+
+There is no path-curvature speed planner or common preventive deceleration request in this controller. Its reference speed remains 20 m/s; actual speed decreases as an outcome of stabilization. The driver sends no negative wheel-force demand. The original physical model and ABS/TC blocks remain intact.
+
+### Relationship to real ESC
+
+Bosch describes comparison of desired and actual motion followed by powertrain/brake intervention. Its technical teaching material separates reference generation, yaw-moment regulation and wheel-level allocation. Vehicle sideslip estimation is important when yaw rate alone does not describe stability. These principles motivate the structure, not its numerical calibration. [Bosch ESP overview](https://www.bosch-mobility.com/en/solutions/braking-systems/electronic-stability-program/), [Bosch technical lecture, pp.24–43](https://moodle.hs-kempten.de/pluginfile.php/41757/mod_resource/content/1/02_Bremsbasierte-Assistenzsysteme_ESP_HSK_WSS21-22.pdf), [van Zanten, public SAE abstract](https://saemobilus.sae.org/papers/bosch-esp-systems-5-years-experience-2000-01-1633).
+
+### Current evidence and next integration work
+
+In the 13 m-transition test, maximum sideslip falls from 87.8843° to 1.8809°. The baseline aborts at 3.810 s; the controlled car completes at 7.052 s, with three cone contacts. Stabilization is demonstrated in this case; cone-clearance success is not.
+
+The moose benchmark supplies perfect state and physical capacity memories explicitly. The later [33-corner complete-loop harness](../Validation.md#section-2) now supplies estimated motion and controller-owned capacity prediction, combining nominal and selective braking before one final ABS call. It completes in 191.074 s versus 190.006 s with perfect state. The default fourteen-corner entry remains separate; multiple noise seeds and targeted validation are still needed. No active steering or hydraulic pressure plant has been added. The 3D recording is a visualization of the same planar histories, not an additional dynamic simulation.
+
+---
+
+<a id="section-3"></a>
+
+## Decision record: steering intervention for stability control
+
+Recorded: 29 November 2026. Status: research and proposed design direction; not implemented or validated. Publication: retain locally for a later GitHub README/documentation update.
+
+### Project decision and scope
+
+The intended priority is to attempt vehicle stabilization through corrective front steering, using selective wheel braking when steering authority is insufficient. This is a project design choice supported by related experimental and production examples; it is not claimed to reproduce a proprietary Bosch, Lexus or other manufacturer algorithm.
+
+The immediate research question is **when to intervene in steering**, rather than the final steering feedback law. Pure Pursuit remains the nominal path-following controller. A proposed supervisory stabilizer would modify its demand when necessary for stability. No controller, estimator, sensor, plant or Q configuration was changed by this research.
+
+### Sources and their decision relevance
+
+#### 1. Stanford: shared control with safe driving envelopes
+
+- Author: Stephen Erlien.
+
+- Title: *Shared Vehicle Control Using Safe Driving Envelopes for Obstacle Avoidance and Stability*.
+
+- Date: March 2015.
+
+- Primary source: https://ddl.stanford.edu/publications/thesis/shared-vehicle-control-using-safe-driving-envelopes-obstacle-avoidance-and
+
+- Evidence: the thesis describes predictive assessment of whether nominal driver commands permit a safe trajectory within handling and environmental envelopes. Intervention seeks to preserve nominal commands whenever feasible. The approach was experimentally evaluated with human drivers on a vehicle in low-friction conditions.
+
+- Decision relevance: use predicted feasibility, rather than path error alone, to decide when nominal steering needs intervention. Consider both stability and available road space.
+
+- Limit: this shared-control architecture does not establish our future controller gains or prove that a strict steering-first policy is optimal in every manoeuvre.
+
+#### 2. Stanford: autonomous path tracking with stability and environmental constraints
+
+- Authors: Matthew Brown, Joseph Funke, Stephen Erlien and J. Christian Gerdes.
+
+- Title: *Safe Driving Envelopes for Path Tracking in Autonomous Vehicles*.
+
+- Publication: *Control Engineering Practice*, 2016; author-hosted preprint dated 20 April 2016.
+
+- Primary source PDF: https://ddl.stanford.edu/sites/g/files/sbiybj25996/files/media/file/brown_safe_driving_envelopes_2016_0.pdf
+
+- Publication page: https://ddl.stanford.edu/publications/journal/safe-driving-envelopes-path-tracking-autonomous-vehicles
+
+- Relevant passages: abstract and introduction; vehicle/tyre model and safe-envelope formulation.
+
+- Evidence: MPC combines desired-path tracking with stability and obstacle-avoidance envelopes, allowing limited deviations from the nominal path to avoid loss of control or collision. The controller was implemented on an experimental vehicle.
+
+- Decision relevance: stabilizing yaw alone is insufficient if the recovery leaves the road. A steering correction must be assessed against tyre authority and environmental boundaries as well as trajectory objectives.
+
+- Limit: an experimental controller with its own models and assumptions is not validation of our current four-wheel model or original-Q estimator.
+
+#### 3. Lexus: production VDIM and active steering
+
+- Organization: Lexus UK.
+
+- Title: *The New Lexus GS 450h*, first-generation UK launch press pack, May 2006.
+
+- Primary source PDF: https://media.lexus.co.uk/wp-content/uploads/sites/3/pdf/GS-450h-1st-gen-press-pack.pdf
+
+- Relevant location: VDIM discussion, PDF pages 26–29, particularly the oversteer and understeer examples.
+
+- Evidence: the documented oversteer strategy introduces a countersteer correction through VGRS at the onset of oversteer, then commands braking and hybrid torque control if oversteer persists. The document also describes restricting excessive steering to retain front-wheel grip in understeer.
+
+- Decision relevance: a production precedent exists for early corrective steering supported by braking/powertrain actions. More steering is not always the appropriate response to understeer.
+
+- Limit: this is a driver-assistance/stability system, not an autonomous path tracker. The sequence described for oversteer is not a universal direction-first rule for all operating conditions. Public press material does not disclose the complete trigger logic, gains or calibration. Do not adopt the document's stated steering authority as a calibrated value for our vehicle.
+
+#### 4. Autoware: practical autonomous steering control
+
+- Organization: Autoware Foundation.
+
+- Title: *MPC Lateral Controller*, Autoware Universe documentation.
+
+- Primary source: https://autowarefoundation.github.io/autoware_universe/latest/control/autoware_mpc_lateral_controller/
+
+- Documentation consulted: 29 November 2026. The `latest` page can change.
+
+- Relevant sections: Design, Filtering, Vehicle Model, Lowpass Filter for Noise Reduction, and How to tune MPC parameters.
+
+- Evidence: the controller generates steering angle/rate commands, considers steering delay and dynamics, filters feedback/output signals, and supports steering-rate limits dependent on velocity and curvature. The documentation warns about degraded performance from inaccurate input signals.
+
+- Decision relevance: intervention and release should account for actuator limits, delay, noise and reliable state feedback. Avoid directly converting a fluctuating estimated state into abrupt steering commands.
+
+- Limit: this is primarily path-tracking documentation, not evidence that this controller implements our proposed ESC supervisor. Default filter or actuator parameters are not transferable calibrations.
+
+#### 5. Bosch: coordinated motion control
+
+- Organization: Bosch Mobility.
+
+- Title: *Vehicle Motion Management*.
+
+- Primary source: https://www.bosch-mobility.com/en/solutions/software/vehicle-motion-management/
+
+- Evidence: Bosch describes integrated control of braking, steering, powertrain and suspension, with anticipatory vehicle-dynamics functions.
+
+- Decision relevance: coordinate actuator requests through a common supervisor rather than adding mutually conflicting steering and brake corrections.
+
+- Limit: the public overview does not disclose a steering intervention threshold, an explicit steering-first hierarchy, or a reproducible control law. It cannot support a claim that our proposed hierarchy is Bosch's implementation.
+
+### Implications for a future policy — not yet implemented
+
+1. Distinguish nominal path tracking from stability intervention.
+
+2. Assess yaw-rate error, sideslip and its evolution, rear-axle slip, front lateral authority, available road space, and steering angle/rate limits. These are candidate project signals, not a universal manufacturer sensor list.
+
+3. Prefer minimum necessary correction when the nominal demand predicts unsafe motion.
+
+4. Give steering priority when an admissible steering action can maintain or restore a safe evolution.
+
+5. Escalate to selective braking when steering cannot achieve that result within tyre, actuator and environmental constraints. Priority should not mean waiting an arbitrary interval for an actual failed recovery.
+
+6. Address noisy state estimates through an explicit intervention/release design. Thresholds, persistence, hysteresis, uncertainty handling and prediction horizon remain to be designed and tested; no numerical calibration is justified by these sources alone.
+
+7. Preserve a nominal reference independent of the corrective steering action so that the stabilizer does not redefine its own target through its intervention. This is a project architecture consideration requiring validation.
+
+### Claims to avoid in the future README
+
+- Do not present all steering control as stability control: autonomous path tracking and active stabilization have different objectives.
+
+- Do not describe the production Lexus example as an autonomous-driving experiment.
+
+- Do not claim that Bosch or all manufacturers prioritize steering before braking in every situation.
+
+- Do not claim that steering can recover any state, create additional adhesion, or compensate for arbitrarily poor state estimation.
+
+- Do not describe the future policy as implemented, calibrated or validated until separate tests establish those results.
+
+### Draft README paragraph
+
+> We are investigating a stability supervisor that corrects the nominal Pure Pursuit steering demand before requesting additional selective braking when steering authority is insufficient. The intervention concept is informed by Stanford's experimentally evaluated safe-driving-envelope controllers and the production Lexus VDIM example of early countersteering supported by braking and powertrain control. Autonomous steering documentation from Autoware motivates explicit treatment of actuator delay, steering-rate limits and noisy feedback. This is a proposed project policy, not a reproduction of a proprietary production controller; its trigger logic, arbitration and calibration remain to be validated.
+
+Use the numbered primary-source links above beside the corresponding claims when incorporating this paragraph into repository documentation.
+
+---
+
+<a id="section-4"></a>
+
+> Historical 29 November original-Q trial record. The 30 November selected configuration is documented in [Current State](../../../Current%20State/README.md).
+
+## Experimental ESC V1: steering priority with selective-braking support
+
+Recorded: 29 November 2026. Status: initial experimental implementation; not selected as the global ESC. The prior selected controller, plant, sensors and estimator are preserved.
+
+### Implementation
+
+Pure Pursuit supplies nominal steering. A filtered nominal yaw reference is limited by nominal adhesion. A linear-bicycle steady-state sideslip reference is used rather than demanding zero sideslip in every corner. The supervisor activates for yaw error above 0.15 rad/s or sideslip-reference error above 5 degrees; it releases below 0.06 rad/s and 2 degrees, with a 2 m/s lower operating threshold.
+
+Every 10 ms an approximate saturated bicycle predictor evaluates seven correction angles plus the previous correction, over 0.30 s with 20 ms integration. Predicted steering correction dynamics are included. A direction candidate satisfying the predictor's checks has priority over every candidate that fails them, irrespective of nominal tracking cost. If none passes, the controller chooses the lowest-cost candidate and requests selective braking for the moment remaining after its estimated steering contribution. ABS is the final braking stage; TC remains enabled. Opposite-rear traction retains the previously tested 50% fraction during rear ESC braking.
+
+Internal correction has a 50 ms first-order response and a 1.5 rad/s rate bound. Total steering is clipped to ±0.5 rad. Final clipping against nominal Pure Pursuit demand can change the effective added correction more quickly than the internal ramp; it is not a total steering-actuator rate model.
+
+The predictor uses estimated state and controller-owned capacity, nominal tyre coefficients and known circuit geometry. It never receives the true vehicle state. It assumes constant longitudinal speed over its short horizon and approximates the road locally. It is a finite-candidate supervisor, not a full MPC optimizer or a formal reachability proof. Finite candidate infeasibility does not establish that no physically feasible steering trajectory exists.
+
+Initial feasibility checks: predicted lateral position within ±1.25 m of the local nominal centre, sideslip-reference error below 10 degrees along the horizon, terminal yaw error below 0.25 rad/s, terminal sideslip-reference error below 7 degrees, and terminal rear slip angle below 10 degrees. These are initial project calibration assumptions, not manufacturer-derived settings. No explicit covariance-based confidence weighting or online adhesion identification is included yet.
+
+### Test configuration
+
+14-corner circuit, complete sensor/EKF loop, ABS/TC/ESC enabled. Each case runs one lap. All use `Q=diag([0.02 0.02 0.005 0.10 0.10].^2)` and the unchanged sensor noise, R, P0, driver, speed planner and physical model. Q is overridden only inside these trial runners. The paired seed-1 reference is the previous brake-only ESC with opposite-rear traction at 50%: 92.910 s and 1.248 m maximum lateral path error.
+
+| Correction limit | Noise seed | Lap [s] | Maximum lateral error [m] | CG outside corridor [%] | ESC braking [s] |
+
+|---|---:|---:|---:|---:|---:|
+
+| 3° | 1 | 59.848 | 1.037 | 0.000 | 45.468 |
+
+| 6° | 1 | 56.794 | 2.436 | 2.715 | 41.104 |
+
+| 3° | 2 | 60.760 | 0.980 | 0.000 | 45.922 |
+
+| 3° | 3 | 59.876 | 1.092 | 0.000 | 47.144 |
+
+Completing a lap does not establish absence of cone contact. Corridor departures are measured using the centre of gravity, not the whole body. Reference comparisons change the supervisory ESC architecture, including filtering, sideslip reference and brake arbitration; time differences cannot be attributed to steering alone. Multiple seeds expose sensitivity but do not constitute comprehensive robustness validation.
+
+### Reproduction and sources
+
+Run `Ejecutar_pruebas_ESC_direccion_V1` from this experiment folder, or run `Ejecutar_14_curvas_Q_original_ESC.m` inside an individual case. The combined runner copies freshly generated results to the common results folder.
+
+Design precedents and their limits are recorded separately in `Documentacion/Toma_de_decisiones/ESC_Steering_Intervention_Research.md`:
+
+- Stanford shared-control envelopes: https://ddl.stanford.edu/publications/thesis/shared-vehicle-control-using-safe-driving-envelopes-obstacle-avoidance-and
+
+- Brown et al., 2016: https://ddl.stanford.edu/sites/g/files/sbiybj25996/files/media/file/brown_safe_driving_envelopes_2016_0.pdf
+
+- Lexus production VDIM example: https://media.lexus.co.uk/wp-content/uploads/sites/3/pdf/GS-450h-1st-gen-press-pack.pdf
+
+- Autoware steering controller design: https://autowarefoundation.github.io/autoware_universe/latest/control/autoware_mpc_lateral_controller/
+
+This experiment is not claimed to reproduce any proprietary production algorithm. Publication to GitHub and video rendering are pending a separate request.

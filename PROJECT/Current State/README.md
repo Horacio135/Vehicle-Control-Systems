@@ -1,6 +1,6 @@
 # Current State — portable FS_Horacio core
 
-[Project map](../README.md) · [Controllers](../Development/Controllers/README.md) · [Selected numerical evidence](../Results/Complete%20Loop/Selected_14_2026_11_30/README.md)
+[Project map](../README.md) · [Controllers](../Development/Controllers/README.md#section-1) · [Selected numerical evidence](../Results/Complete%20Loop/Selected_14_2026_11_30/README.md)
 
 Updated 3 December 2026 from the local **VersionFinal_V1** package. This is the current portable implementation of the validated system. It reorganizes code and integrates the existing emergency demand into the coordinator; it does not retune the plant, sensor noise, estimator or normal-control laws. It is not a frozen final release or experimental vehicle validation.
 
@@ -11,13 +11,21 @@ This directory contains **one project-authored Live Script and ten MATLAB block 
 **FS_Horacio.mlx is the vehicle core, not a standalone circuit demonstration.** Prepare an `escenario` structure in the calling workspace, then run it once. Opening and running the core without that input intentionally reports a missing-scenario error. In the complete local package, Circuito_14_curvas.mlx performs this preparation, the one core call and the 2D rendering.
 
 ```matlab
+
 % pista and perfil are prepared by your own scenario.
+
 escenario = struct('pista',pista,'perfil',perfil);
+
 escenario.cfg = struct('obstaculo',[]);
+
 escenario.opciones = struct('semilla',1,'ABS',true,'TC',true,'ESC',true, ...
+
     'usarSensoresEstimador',true,'salida',fullfile(pwd,'run_output'));
+
 run(fullfile('PROJECT','Current State','FS_Horacio.mlx'));
+
 % Outputs in the caller: resumen and archivo (saved history path).
+
 ```
 
 This is an interface example, not a complete scenario generator. No manual execution of individual block files is needed.
@@ -25,11 +33,17 @@ This is an interface example, not a complete scenario generator. No manual execu
 ## Scenario contract
 
 | Input | Meaning |
+
 |---|---|
+
 | `escenario.pista` | Closed route with `centro` (N×2), `tangente` (N×2), `s`, `segmentoA`, `segmentoD`, `segmentoL` and `longitud`. Positions/lengths in metres; valid nonzero segments. Additional fields are preserved in saved data. |
+
 | `escenario.perfil` | Periodic speed profile: `s`, `v` in m/s and `longitud`, consistent with the route. |
+
 | `escenario.cfg` | Optional scenario overrides, including `obstaculo=[]` or a static obstacle with `X,Y`, and corridor/termination settings. |
+
 | `escenario.plan` | Optional planner metadata saved alongside results; planning is performed by the external scenario. |
+
 | `escenario.opciones` | Required options structure; may be empty. Supports seed, ABS/TC/ESC switches, sensor/estimator bypass, output directory, time limit and optional Q/R sigma overrides. |
 
 The loop starts at the route's first point and tangent, from rest. It saves history and summary under `Resultados` by default, or under the supplied output directory. It does not create the route or render a video. The current projection and speed lookup assume a closed periodic route; arbitrary open-route operation is not claimed.
@@ -37,26 +51,45 @@ The loop starts at the route's first point and tangent, from rest. It saves hist
 ## Blocks and ownership
 
 ```mermaid
+
 flowchart LR
+
   S["sensores.m"] -->|med| E["estimador.m"]
+
   E -->|est| C["controlador.m"]
+
   C -->|"four forces + steering"| D["modeloDinamico.m"]
+
   D -->|"next state + telemetry"| S
+
   R["External scenario: route and references"] --> C
+
 ```
 
 | File | Responsibility |
+
 |---|---|
+
 | `FS_Horacio.mlx` | Vehicle configuration, initialization, time loop, generic route projection and result recording; helper functions are local to the Live Script. |
+
 | `sensores.m` | GPS, planar IMU and steering measurements with the existing noise model. |
+
 | `estimador.m` | Seven-state estimator, IMU propagation and measurement correction; local Kalman helper. |
+
 | `controlador.m` | Capacity prediction, interface adaptation, nominal-control calls, demand arbitration and one final ABS call per step. |
+
 | `controlLongitudinal.m` | Existing aggressive driver/velocity-control logic and its local helpers. |
+
 | `controlLateral.m` | Existing speed-dependent Pure Pursuit and local target search. |
+
 | `controlTC.m` | Existing force-based rear-traction limitation. |
+
 | `controlABS.m` | Existing stateful release/hold/reapply modulation of braking demands. |
+
 | `controlESC.m` | Steering-priority ESC V1, local predictor and selective-braking demand. |
+
 | `emergencia.m` | Existing latched TTC emergency-braking demand; no new evasive-steering law. |
+
 | `modeloDinamico.m` | 24-state plant, traction-only Pacejka, historical braking and Ackermann; all physical helpers are local. |
 
 The five functional blocks are sensing, estimation, control, emergency and dynamics. Emergency is called as a subblock of the controller. External-file depth inside the core is **FS_Horacio → major block → control subblock**. An external scenario adds an outer caller; local helper calls do not add file dependencies.
@@ -64,8 +97,11 @@ The five functional blocks are sensing, estimation, control, emergency and dynam
 ESC and emergency request actions; neither calls ABS directly. The coordinator combines demands and applies ABS once to final braking requests. During emergency, its demand takes priority, TC/ESC are bypassed and the final ABS remains governed by its enable switch. Without an obstacle, emergency stays inactive. Controller-owned capacity/memories are predicted from estimates and known commands, not read from hidden true tyre states.
 
 ```matlab
+
 [z_next,tele] = modeloDinamico(z,u,p,dt);
+
 u = [Fx_DI;Fx_DD;Fx_TI;Fx_TD;delta]; % N, rad
+
 ```
 
 Each block carries explicit memory between calls; there are no global state variables. Wheel order is front-left, front-right, rear-left, rear-right. Steering is the equivalent road-wheel angle, not steering-wheel rotation.
@@ -75,8 +111,11 @@ Each block carries explicit memory between calls; there are no global state vari
 Q and R are defined in the configuration section/local helpers of FS_Horacio:
 
 ```matlab
+
 p.Q = diag([.001 .001 .00001 .003 .003].^2);
+
 p.R = diag([1 1].^2);
+
 ```
 
 Actual GPS noise remains 0.5 m per axis. The reference uses seed 1, dt=0.002 s, ABS/TC/ESC on and a ±3° ESC correction limit. The excluded local 14-corner scenario retains the 35 m/s speed cap and 11/6/12 m/s² lateral/acceleration/braking planning bounds.

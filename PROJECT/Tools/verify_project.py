@@ -9,6 +9,8 @@ expected={'base code','Development','Results','Current State','Tools'}
 errors=[];checked=0
 actual={p.name for p in (ROOT/'PROJECT').iterdir() if p.is_dir()}
 if actual!=expected:errors.append('PROJECT area mismatch: '+str(actual^expected))
+for folder in (ROOT/'PROJECT').rglob('*'):
+ if folder.is_dir() and len(folder.relative_to(ROOT/'PROJECT').parts)>3 and 'Resultados' not in folder.parts:errors.append('Folder deeper than level 3: '+str(folder.relative_to(ROOT)))
 for name in expected:
  if not (ROOT/'PROJECT'/name/'README.md').is_file():errors.append('Area README missing: '+name)
 files=[x for x in subprocess.check_output(['git','ls-files','-z'],cwd=ROOT).decode().split('\0') if x]

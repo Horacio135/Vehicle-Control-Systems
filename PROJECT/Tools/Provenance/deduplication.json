@@ -43,14 +43,14 @@
     }
   },
   "exact_content_aliases": {
-    "PROJECT/Development/Dynamics/Archived Models/Before_Ackermann/fuerzaTractoraPacejka.m": "PROJECT/Current State/Dinamica/fuerzaTractoraPacejka.m",
+    "PROJECT/Development/Dynamics/Before_Ackermann/fuerzaTractoraPacejka.m": "PROJECT/Current State/Dinamica/fuerzaTractoraPacejka.m",
     "PROJECT/Development/Dynamics/Archived Models/Traction_Only_Before_Ackermann/fuerzaTractoraPacejka.m": "PROJECT/Current State/Dinamica/fuerzaTractoraPacejka.m",
-    "PROJECT/Development/Dynamics/Archived Models/Before_Ackermann/inicializarEstadoSoloTraccion.m": "PROJECT/Current State/Dinamica/inicializarEstadoSoloTraccion.m",
+    "PROJECT/Development/Dynamics/Before_Ackermann/inicializarEstadoSoloTraccion.m": "PROJECT/Current State/Dinamica/inicializarEstadoSoloTraccion.m",
     "PROJECT/Development/Dynamics/Archived Models/Traction_Only_Before_Ackermann/inicializarEstadoSoloTraccion.m": "PROJECT/Current State/Dinamica/inicializarEstadoSoloTraccion.m",
-    "PROJECT/Development/Dynamics/Archived Models/Traction_Only_Before_Ackermann/pasoDinamicoSoloTraccion.m": "PROJECT/Development/Dynamics/Archived Models/Before_Ackermann/pasoDinamicoSoloTraccion.m",
-    "PROJECT/Development/Dynamics/Archived Models/Traction_Only_Before_Ackermann/pasoFrenadoAnterior.m": "PROJECT/Development/Dynamics/Archived Models/Before_Ackermann/pasoFrenadoAnterior.m",
-    "PROJECT/Development/Dynamics/Archived Models/Before_EKF_Extension/estimadorEstado.m": "PROJECT/Development/Sensing and Estimation/Estimation/History/Four_State/estimadorEstado.m",
-    "PROJECT/Development/Dynamics/Archived Models/Before_Sensor_Extension/sensores.m": "PROJECT/Development/Sensing and Estimation/Sensors/History/Initial_GPS_IMU/sensores.m",
+    "PROJECT/Development/Dynamics/Archived Models/Traction_Only_Before_Ackermann/pasoDinamicoSoloTraccion.m": "PROJECT/Development/Dynamics/Before_Ackermann/pasoDinamicoSoloTraccion.m",
+    "PROJECT/Development/Dynamics/Archived Models/Traction_Only_Before_Ackermann/pasoFrenadoAnterior.m": "PROJECT/Development/Dynamics/Before_Ackermann/pasoFrenadoAnterior.m",
+    "PROJECT/Development/Dynamics/Archived Models/Before_EKF_Extension/estimadorEstado.m": "PROJECT/Development/Sensing and Estimation/estimador_original.m",
+    "PROJECT/Development/Dynamics/Archived Models/Before_Sensor_Extension/sensores.m": "PROJECT/Development/Sensing and Estimation/sensores_originales.m",
     "PROJECT/Results/Data/V09_four_caps_case_01.csv": "PROJECT/Results/Data/V09_five_caps_case_03.csv",
     "PROJECT/Results/Data/V09_five_caps_case_05.csv": "PROJECT/Results/Data/V09_five_caps_case_04.csv",
     "PROJECT/Results/Data/V09_four_caps_case_02.csv": "PROJECT/Results/Data/V09_five_caps_case_04.csv",
@@ -66,7 +66,7 @@
     "PROJECT/Results/Data/V11_current_caps_case_04.csv": "PROJECT/Results/Data/V11_single_3D_hist35.csv",
     "PROJECT/Results/Data/V12_aggressive_3D_histBase.csv": "PROJECT/Results/Data/V11_single_3D_hist35.csv",
     "PROJECT/Results/Data/V11_initial_comparison_case_05.csv": "PROJECT/Results/Data/V11_single_3D_hist35.csv",
-    "PROJECT/Development/Dynamics/Archived Models/Before_EKF_Extension": "PROJECT/Development/Sensing and Estimation/Estimation/History/Four_State",
-    "PROJECT/Development/Dynamics/Archived Models/Before_Sensor_Extension": "PROJECT/Development/Sensing and Estimation/Sensors/History/Initial_GPS_IMU"
+    "PROJECT/Development/Dynamics/Archived Models/Before_EKF_Extension": "PROJECT/Development/Sensing and Estimation",
+    "PROJECT/Development/Dynamics/Archived Models/Before_Sensor_Extension": "PROJECT/Development/Sensing and Estimation"
   }
 }

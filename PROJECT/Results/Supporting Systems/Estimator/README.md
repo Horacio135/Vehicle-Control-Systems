@@ -7,4 +7,5 @@ The 6,000-sample planar benchmark includes a GPS outage from 4 to 6 s; a 500-ste
 ## Recorded artifacts
 
 - [estimator_benchmark.mat](estimator_benchmark.mat)
+
 - [estimator_checks.json](estimator_checks.json)

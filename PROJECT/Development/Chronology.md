@@ -1,6 +1,6 @@
 # Development chronology
 
-[Development](README.md) · [Current State](../Current%20State/README.md) · [Results](../Results/README.md)
+[Development](README.md#section-1) · [Current State](../Current%20State/README.md) · [Results](../Results/README.md)
 
 Versions identify historical stages, not alternative current packages. The detailed rationale lives with each subsystem; this chronology retains source and evidence links.
 
@@ -19,7 +19,6 @@ Per-contact forces, chassis transformations and yaw moments are calculated along
 ### Simulations and results
 
 The retained code additions and separately published results are the evidence; native teaching documents are excluded. No independent V1 numerical campaign is available; no error measurements are invented.
-
 
 ### Interpretation and limitations
 
@@ -41,7 +40,6 @@ pasoDinamico returns telemetry as well as the state. Logging and circular-manoeu
 
 The MLX and readable code export are retained. The file configures an 18 m/s skidpad; this value must not be attributed to every historical figure.
 
-
 ### Interpretation and limitations
 
 Longitudinal and lateral forces still need a shared capacity constraint. Wheel angular velocities are not calculated.
@@ -61,7 +59,6 @@ A common factor limits resultant force. Telemetry shows adhesion utilization and
 ### Simulations and results
 
 Five figures are retained: skidpad and telemetry at 5/30 m/s, plus friction-circle utilization. Their labels describe those runs, not the single setting in the current MLX.
-
 
 ### Interpretation and limitations
 
@@ -83,7 +80,6 @@ Longitudinal/lateral transfer uses previous accelerations, and lateral stiffness
 
 Nine figures retain wheel loads, stiffness, utilization, skidpad and slalom. Tests are labelled at 5 and 14 m/s. Vertical equilibrium and load response are internal consistency checks.
 
-
 ### Interpretation and limitations
 
 Load transfer is quasi-static: dynamic suspension, roll and pitch are not introduced.
@@ -103,7 +99,6 @@ eta_slip provides per-wheel memory and additional rear lateral loss when demand 
 ### Simulations and results
 
 V5_Slip_Tests retains one figure and three drift/skidpad/slalom videos. They are visual evidence of the approximate model.
-
 
 ### Interpretation and limitations
 
@@ -125,7 +120,6 @@ vxw and vyw are projected into wheel coordinates while retaining per-wheel force
 
 Code additions and separately published results are retained. There is no independent V6 metrics dataset; V5/V8 values are not reassigned to it.
 
-
 ### Interpretation and limitations
 
 The delta-atan2(vy_local,vx_local) convention needs future review for possible double introduction of delta. Publication does not alter the physics.
@@ -145,7 +139,6 @@ External helpers are placed in Ensayos; previous-step memories still enter the d
 ### Simulations and results
 
 The file records the pre-normalization interface. Current helpers target V8 and do not provide a complete historical V7 environment.
-
 
 ### Interpretation and limitations
 
@@ -167,7 +160,6 @@ A hysteretic mode adds speed-dependent capacity, rapid release recovery and zero
 
 Evidence includes stopping after acceleration, a 50 ms brake release, two turns after 4 m of braking, and before/after state-interface comparisons. The straight-line record reaches 35.002 m/s and ends at 7.472 s including acceleration and braking; this is not braking time alone.
 
-
 ### Interpretation and limitations
 
 The mode does not calculate physical lock. ABS/TCS and independent wheel actuation are absent. Hybrid V8 adds Pure Pursuit without changing the plant.
@@ -182,12 +174,11 @@ Accelerate on straights and slow before corners instead of following the first h
 
 Curvature limits, v² sweeps, periodic profile queries and a longitudinal PI are combined. Campaigns use 14/18/22/26, then 6/10/14/18/22 m/s.
 
-**Source:** [Prueba_hibrida_V9_PurePursuit_animada.m](minor%20improvements/Trajectory/History/Source%20Exports/Prueba_hibrida_V9_PurePursuit_animada.additions.m). The linked additions omit statements shared with P2. The source launcher reconstructs them locally from the single shared reference.
+**Source:** [Prueba_hibrida_V9_PurePursuit_animada.m](minor%20improvements/Trajectory/Prueba_hibrida_V9_PurePursuit_animada.additions.m). The linked additions omit statements shared with P2. The source launcher reconstructs them locally from the single shared reference.
 
 ### Simulations and results
 
 All five animated cases complete laps in 44.164, 31.628, 30.436, 30.432 and 30.432 s. Raising the cap above 14 m/s adds little here because curvature constrains the profile.
-
 
 ### Interpretation and limitations
 
@@ -203,12 +194,11 @@ Expose plant limits with more demanding corners and rapid throttle/brake applica
 
 The 631.56 m circuit has fourteen corners, a chicane, a 90° R4 m corner after a 172 m straight, and a 70° R3.5 m corner. Maximum targets use exponential application: 95% in 90 ms for acceleration and 60 ms for braking.
 
-**Source:** [Prueba_hibrida_V10_Estres_14_curvas.m](minor%20improvements/Trajectory/History/Source%20Exports/Prueba_hibrida_V10_Estres_14_curvas.additions.m). The linked additions omit statements shared with P2. The source launcher reconstructs them locally from the single shared reference.
+**Source:** [Prueba_hibrida_V10_Estres_14_curvas.m](minor%20improvements/Trajectory/Prueba_hibrida_V10_Estres_14_curvas.additions.m). The linked additions omit statements shared with P2. The source launcher reconstructs them locally from the single shared reference.
 
 ### Simulations and results
 
 Campaigns at 6/10/14/18/22 and 15/20/25/30/35 m/s are retained. At 35 m/s: 51.384 s, 1.263 m maximum error, 12.276% approximate lock time, 0% CG outside. All five cases in both campaigns complete a lap.
-
 
 ### Interpretation and limitations
 
@@ -224,12 +214,11 @@ Reduce corner-entry speed less and start braking later without changing the plan
 
 ayMax=11, axFreno=12 m/s² and anticipacionPI=0; axAcel remains 6. A V10 baseline comparison and a single-car 35 m/s 3D variant are retained.
 
-**Source:** [Prueba_hibrida_V11_Mapeo_limite.m](minor%20improvements/Trajectory/History/Source%20Exports/Prueba_hibrida_V11_Mapeo_limite.additions.m). The linked additions omit statements shared with P2. The source launcher reconstructs them locally from the single shared reference.
+**Source:** [Prueba_hibrida_V11_Mapeo_limite.m](minor%20improvements/Trajectory/Prueba_hibrida_V11_Mapeo_limite.additions.m). The linked additions omit statements shared with P2. The source launcher reconstructs them locally from the single shared reference.
 
 ### Simulations and results
 
 At 35 m/s: 47.680 s, 0.776 m maximum error, 19.869% lock time and 0% CG outside. Planned braking starts 25.5 m later on the initial straight. Current caps are 25/30/32/35/40 m/s; the 40 case reaches only 37.405 m/s peak vx.
-
 
 ### Interpretation and limitations
 
@@ -245,12 +234,11 @@ Request more driving force more rapidly even if corner-exit tracking deteriorate
 
 Maximum driving-force request rises from 2500 to 5000 N and tauAcel drops from 0.030 to 0.010 s, reaching 95% in about 30 ms. Braking, mapping, circuit, tracking and plant equations are unchanged.
 
-**Source:** [Prueba_hibrida_V12_35ms_3D_Aceleracion_agresiva.m](minor%20improvements/Trajectory/History/Source%20Exports/Prueba_hibrida_V12_35ms_3D_Aceleracion_agresiva.additions.m). The linked additions omit statements shared with P2. The source launcher reconstructs them locally from the single shared reference.
+**Source:** [Prueba_hibrida_V12_35ms_3D_Aceleracion_agresiva.m](minor%20improvements/Trajectory/Prueba_hibrida_V12_35ms_3D_Aceleracion_agresiva.additions.m). The linked additions omit statements shared with P2. The source launcher reconstructs them locally from the single shared reference.
 
 ### Simulations and results
 
 Lap time is 149.036 s; maximum error 4.347 m; RMS 1.258 m; CG outside 18.103%. Minimum rear lateral factor drops from 0.153 to 0.078. Rear longitudinal excess during acceleration rises from 49.664% to 98.556%. The complete MP4 lasts 149.133 s at 15 fps.
-
 
 ### Interpretation and limitations
 
@@ -261,32 +249,42 @@ This is not a performance improvement. It is an extreme adhesion-loss scenario f
 These are named integration milestones, not invented V13–V20 releases. V1–V12 retain their original chronology.
 
 | Milestone | Decision and outcome | Evidence |
-|---|---|---|
-| Block extraction and force control | Separate functions; add force-based ABS and rear TC, emergency priority and equal rear motor force | [Modular results](../Results/Complete%20Loop/Modular_Integration/README.md) |
-| Pure Pursuit refinement | Shorter lookahead reduces premature corner cutting; does not add stability control | [Tracking adjustment](../Results/Complete%20Loop/Modular_Integration/PurePursuit_Adjustment/README.md) |
-| Longitudinal eta experiment | Applying old lateral-loss eta to Fx exposed excessive persistent loss; rejected as final law | [Experiment](../Results/Complete%20Loop/Modular_Integration/Discarded_Longitudinal_Eta/README.md) |
-| Pacejka V1 | Add wheel rotation and longitudinal force–slip law, initially including braking | [V1 results](../Results/Complete%20Loop/Modular_Integration/Pacejka_V1/README.md) |
-| Combined Pacejka V2 | Lateral curve and uncalibrated combined-slip weights fail the circuit; version discarded | [V2 results](../Results/Complete%20Loop/Modular_Integration/Discarded_Pacejka_V2/README.md) |
-| Traction-only selection | Keep Pacejka only for rear driving slip; recover historical braking | [Selected branch](../Results/Complete%20Loop/Modular_Integration/Traction_Only/README.md) |
-| Slip-model audit | Eight ablations show that pure lateral Magic Formula itself is not the demonstrated cause of V2 failure | [Study](../Results/Dynamics/Tire_Model_Study/README.md) |
-| Ackermann, 23 Nov | Individual front angles and corrected historical slip-angle geometry; 47.132 s controlled lap | [Geometry checks](../Results/Dynamics/Ackermann/README.md) |
-| Sensors, 26 Nov | Add lateral acceleration and equivalent steering measurement; 20,000-sample checks | [Sensor checks](../Results/Supporting%20Systems/Sensors/README.md) |
-| EKF, 26 Nov | Extend to seven states; preserve prediction/GPS-correction method | [Estimator checks](../Results/Supporting%20Systems/Estimator/README.md) |
-| Full loop, 26 Nov | External adapters keep all thirteen block functions unchanged; tune residual Q; 47.370 s controlled lap | [Full-loop results](../Results/Complete%20Loop/Closed_Loop/README.md) |
 
-| Modulated ABS, 27 Nov | Independent release/hold/rebuild; TC on in both comparison cases; 47.294 s controlled lap | [New evidence](../Results/Controllers/Modulated_ABS/README.md) |
+|---|---|---|
+
+| Block extraction and force control | Separate functions; add force-based ABS and rear TC, emergency priority and equal rear motor force | [Modular results](../Results/Complete%20Loop/Modular_Integration/README.md#section-1) |
+
+| Pure Pursuit refinement | Shorter lookahead reduces premature corner cutting; does not add stability control | [Tracking adjustment](../Results/Complete%20Loop/Modular_Integration/README.md#section-6) |
+
+| Longitudinal eta experiment | Applying old lateral-loss eta to Fx exposed excessive persistent loss; rejected as final law | [Experiment](../Results/Complete%20Loop/Modular_Integration/README.md#section-2) |
+
+| Pacejka V1 | Add wheel rotation and longitudinal force–slip law, initially including braking | [V1 results](../Results/Complete%20Loop/Modular_Integration/README.md#section-5) |
+
+| Combined Pacejka V2 | Lateral curve and uncalibrated combined-slip weights fail the circuit; version discarded | [V2 results](../Results/Complete%20Loop/Modular_Integration/README.md#section-3) |
+
+| Traction-only selection | Keep Pacejka only for rear driving slip; recover historical braking | [Selected branch](../Results/Complete%20Loop/Modular_Integration/README.md#section-8) |
+
+| Slip-model audit | Eight ablations show that pure lateral Magic Formula itself is not the demonstrated cause of V2 failure | [Study](../Results/Dynamics/Tire_Model_Study/README.md) |
+
+| Ackermann, 23 Nov | Individual front angles and corrected historical slip-angle geometry; 47.132 s controlled lap | [Geometry checks](../Results/Dynamics/Ackermann/README.md) |
+
+| Sensors, 26 Nov | Add lateral acceleration and equivalent steering measurement; 20,000-sample checks | [Sensor checks](../Results/Supporting%20Systems/Sensors/README.md) |
+
+| EKF, 26 Nov | Extend to seven states; preserve prediction/GPS-correction method | [Estimator checks](../Results/Supporting%20Systems/Estimator/README.md) |
+
+| Full loop, 26 Nov | External adapters keep all thirteen block functions unchanged; tune residual Q; 47.370 s controlled lap | [Full-loop results](../Results/Complete%20Loop/Closed_Loop/README.md#section-1) |
+
+| Modulated ABS, 27 Nov | Independent release/hold/rebuild; TC on in both comparison cases; 47.294 s controlled lap | [New evidence](../Results/Controllers/Modulated_ABS/README.md#section-1) |
 
 Physical limits and rejected alternatives are retained explicitly. Current full-loop videos must not be relabelled as evidence for earlier tyre models, and earlier 3D videos do not imply a new 3D estimated-loop run.
 
-
 **ESC V1, 28 November:** selective-braking control evaluated in a 13 m-transition manoeuvre, with 1.88° maximum controlled sideslip and three cone contacts. [Evidence](../Results/Controllers/ESC_V1_13m/README.md).
 
-
-**33-corner complete loop, 28 November:** sensors/EKF and ABS/TC/ESC complete in 191.074 s; +0.56% versus perfect state. [Integration, results and academic scope](Controllers/Validation/Recorded_33_Corner_Integration.md).
+**33-corner complete loop, 28 November:** sensors/EKF and ABS/TC/ESC complete in 191.074 s; +0.56% versus perfect state. [Integration, results and academic scope](Controllers/Validation.md#section-3).
 
 ## Portable core, 3 December
 
-The flat core and external scenario preserve all 30 history fields exactly and the 47.168 s lap. Emergency is integrated with one final ABS application. [Implementation and validation](Integration.md).
+The flat core and external scenario preserve all 30 history fields exactly and the 47.168 s lap. Emergency is integrated with one final ABS application. [Implementation and validation](README.md#section-2).
 
 ## Historical V12 hand-off: items pending at that stage
 

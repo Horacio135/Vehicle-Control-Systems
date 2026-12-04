@@ -1,15 +1,21 @@
 # Results
 
-[Project map](../README.md) · [Development and decisions](../Development/README.md) · [Gallery](https://horacio135.github.io/Vehicle-Control-Systems/)
+[Project map](../README.md) · [Development and decisions](../Development/README.md#section-1) · [Gallery](https://horacio135.github.io/Vehicle-Control-Systems/)
 
 Each experiment keeps its original configuration, metrics, histories and media. Results explain the test and its conclusions, while the subsystem's development page owns the theory and design rationale.
 
 | Area | Evidence |
+
 |---|---|
+
 | [Dynamics](Dynamics/README.md) | Adhesion, slip, load transfer, braking and Ackermann |
+
 | [Controllers](Controllers/README.md) | ABS/TC/ESC comparisons and emergency checks |
+
 | [Complete loop](Complete%20Loop/README.md) | Integrated vehicle, sensing/estimation and controller campaigns |
+
 | [Supporting systems](Supporting%20Systems/README.md) | Sensors, estimator, mapping, tracking, demanding scenarios and visualization; historical and later runs together by function |
+
 | [Shared data](Data/README.md) | Fifty experiment records with identical sampled data stored once |
 
 The selected 14-corner record remains 47.168 s, maximum actual path error 0.360 m and position-estimation RMSE 0.118 m. The portable refactor preserved its history exactly. The excluded local portable scenario/video is not published by this reorganization. The older 33-corner record remains 191.074 s with its own implementation. Completion/CG containment is not full-body cone-clearance or physical validation.

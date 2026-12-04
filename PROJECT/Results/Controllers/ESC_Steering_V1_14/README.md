@@ -11,10 +11,15 @@ Pure Pursuit supplies nominal steering. Every 10 ms a saturated bicycle predicto
 The plant is unchanged relative to the preceding mixed traction/braking tests. TC and the modulated ABS are retained. When ESC brakes a rear wheel, the opposite rear wheel retains the previous 50% drive-demand setting. The preceding brake-only seed-1 reference takes 92.910 s, with 1.248 m maximum lateral error and 89.580 s of ESC braking.
 
 | Correction limit | Noise seed | Lap [s] | Maximum path error [m] | CG outside corridor [%] |
+
 |---|---:|---:|---:|---:|
+
 | ±3° | 1 | 59.848 | 1.037 | 0 |
+
 | ±3° | 2 | 60.760 | 0.980 | 0 |
+
 | ±3° | 3 | 59.876 | 1.092 | 0 |
+
 | ±6° | 1 | 56.794 | 2.436 | 2.715 |
 
 The video is the first row, played at normal speed: 59.90 s, 20 fps. Blue is actual vehicle motion; the dotted orange outline is estimated pose. The lower plot shows nominal steering, final steering and the applied ESC correction. Wheel colour indicates requested traction/braking, not guaranteed transmitted force.

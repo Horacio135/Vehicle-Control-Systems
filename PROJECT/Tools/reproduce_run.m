@@ -7,9 +7,9 @@ arguments
     outputDirectory (1,:) char = fullfile(tempdir,'vehicle_project_results')
 end
 toolDir=fileparts(mfilename('fullpath'));
-sourceDir=fullfile(toolDir,'..','Development','minor improvements','Trajectory','Recorded_Runs');
+sourceDir=fullfile(toolDir,'..','Development','minor improvements','Recorded Runs');
 [folder,name,ext]=fileparts(snapshotName);
-assert(isempty(folder)&&strcmp(ext,'.m'),'Choose a filename from minor improvements/Trajectory/Recorded_Runs.');
+assert(isempty(folder)&&strcmp(ext,'.m'),'Choose a filename from Development/minor improvements/Recorded Runs.');
 sourcePath=fullfile(sourceDir,[name ext]); assert(isfile(sourcePath),'Unknown snapshot.');
 if ~isfolder(outputDirectory),mkdir(outputDirectory);end
 [ok,attributes]=fileattrib(outputDirectory);assert(ok);outputDirectory=attributes.Name;

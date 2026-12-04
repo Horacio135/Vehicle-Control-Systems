@@ -7,6 +7,9 @@ Drift, skidpad and slalom recordings show rear lateral-capacity loss. The loss d
 ## Recorded artifacts
 
 - [Skidpad drift animation](Animacion_derrape_skidpad.mp4)
+
 - [Slalom animation](Animacion_Eslalon.mp4)
+
 - [Drift recording](Derrape.mp4)
+
 - [Slalom result](slalon.png)

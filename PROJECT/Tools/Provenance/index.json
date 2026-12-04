@@ -7,7 +7,7 @@
       "git_ref": "f6297ceb581373dfe2cbe942dca34fd9cf5a44ac"
     },
     {
-      "file": "PROJECT/Results/Complete Loop/Modular_Integration/Initial/block_checks.json",
+      "file": "PROJECT/Results/Complete Loop/Modular_Integration/Initial__block_checks.json",
       "git_path": "PROJECT/Blocks/block_checks.json",
       "git_ref": "f6297ceb581373dfe2cbe942dca34fd9cf5a44ac"
     },
@@ -22,7 +22,7 @@
       "git_ref": "f6297ceb581373dfe2cbe942dca34fd9cf5a44ac"
     },
     {
-      "file": "PROJECT/Results/Complete Loop/Modular_Integration/Initial/traction_control_checks.json",
+      "file": "PROJECT/Results/Complete Loop/Modular_Integration/Initial__traction_control_checks.json",
       "git_path": "PROJECT/Blocks/traction_control_checks.json",
       "git_ref": "f6297ceb581373dfe2cbe942dca34fd9cf5a44ac"
     },

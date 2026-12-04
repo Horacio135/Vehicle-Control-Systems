@@ -23,8 +23,8 @@
   },
   {
     "id": "video-38",
-    "path": "PROJECT/Results/Supporting Systems/Covariance_2026_11_30/reducedQ_R07/Simulation_2D_x1.mp4",
-    "poster": "PROJECT/Results/Supporting Systems/Covariance_2026_11_30/reducedQ_R07/Preview.png",
+    "path": "PROJECT/Results/Supporting Systems/Covariance_2026_11_30/reducedQ_R07__Simulation_2D_x1.mp4",
+    "poster": "PROJECT/Results/Supporting Systems/Covariance_2026_11_30/reducedQ_R07__Preview.png",
     "include": false,
     "group": "archive",
     "title": "Covariance study — reducedQ_R07",
@@ -34,8 +34,8 @@
   },
   {
     "id": "video-37",
-    "path": "PROJECT/Results/Supporting Systems/Covariance_2026_11_30/xy003_R1/Simulation_2D_x1.mp4",
-    "poster": "PROJECT/Results/Supporting Systems/Covariance_2026_11_30/xy003_R1/Preview.png",
+    "path": "PROJECT/Results/Supporting Systems/Covariance_2026_11_30/xy003_R1__Simulation_2D_x1.mp4",
+    "poster": "PROJECT/Results/Supporting Systems/Covariance_2026_11_30/xy003_R1__Preview.png",
     "include": false,
     "group": "archive",
     "title": "Covariance study — xy003_R1",
@@ -45,8 +45,8 @@
   },
   {
     "id": "video-36",
-    "path": "PROJECT/Results/Supporting Systems/Covariance_2026_11_30/originalQ_R1/Simulation_2D_x1.mp4",
-    "poster": "PROJECT/Results/Supporting Systems/Covariance_2026_11_30/originalQ_R1/Preview.png",
+    "path": "PROJECT/Results/Supporting Systems/Covariance_2026_11_30/originalQ_R1__Simulation_2D_x1.mp4",
+    "poster": "PROJECT/Results/Supporting Systems/Covariance_2026_11_30/originalQ_R1__Preview.png",
     "include": false,
     "group": "archive",
     "title": "Covariance study — originalQ_R1",
@@ -56,8 +56,8 @@
   },
   {
     "id": "video-35",
-    "path": "PROJECT/Results/Supporting Systems/Covariance_2026_11_30/xy003_R07/Simulation_2D_x1.mp4",
-    "poster": "PROJECT/Results/Supporting Systems/Covariance_2026_11_30/xy003_R07/Preview.png",
+    "path": "PROJECT/Results/Supporting Systems/Covariance_2026_11_30/xy003_R07__Simulation_2D_x1.mp4",
+    "poster": "PROJECT/Results/Supporting Systems/Covariance_2026_11_30/xy003_R07__Preview.png",
     "include": false,
     "group": "archive",
     "title": "Covariance study — xy003_R07",
@@ -67,8 +67,8 @@
   },
   {
     "id": "video-34",
-    "path": "PROJECT/Results/Supporting Systems/Covariance_2026_11_30/originalQ_R07/Simulation_2D_x1.mp4",
-    "poster": "PROJECT/Results/Supporting Systems/Covariance_2026_11_30/originalQ_R07/Preview.png",
+    "path": "PROJECT/Results/Supporting Systems/Covariance_2026_11_30/originalQ_R07__Simulation_2D_x1.mp4",
+    "poster": "PROJECT/Results/Supporting Systems/Covariance_2026_11_30/originalQ_R07__Preview.png",
     "include": false,
     "group": "archive",
     "title": "Covariance study — originalQ_R07",
@@ -100,12 +100,12 @@
   },
   {
     "id": "video-25",
-    "path": "PROJECT/Results/Complete Loop/Extreme_33_Corners/Complete_Loop/Full_loop_33_corners_2D_actual_estimated.mp4",
+    "path": "PROJECT/Results/Complete Loop/Extreme_33_Corners/Complete_Loop__Full_loop_33_corners_2D_actual_estimated.mp4",
     "include": true,
     "group": "current",
     "title": "33-corner complete loop — ABS, TC and ESC",
     "rationale": "Noisy sensors and EKF feed the planner, Pure Pursuit, longitudinal control, ABS, TC and ESC. Blue: actual car; orange dotted outline: estimated pose. Lap: 191.074 s; maximum path error: 0.505 m; position estimation RMSE: 0.154 m. Selected reduced Q is unchanged.",
-    "poster": "PROJECT/Results/Complete Loop/Extreme_33_Corners/Complete_Loop/Preview.png",
+    "poster": "PROJECT/Results/Complete Loop/Extreme_33_Corners/Complete_Loop__Preview.png",
     "detail": "Official complete-loop result · normal speed · actual and estimated pose · 20 fps",
     "size_mib": 86.9
   },
@@ -133,23 +133,23 @@
   },
   {
     "id": "video-21",
-    "path": "PROJECT/Results/Controllers/Modulated_ABS/Circuit_14/Comparacion_ABS_off_on_TC_on_2D_x4.mp4",
+    "path": "PROJECT/Results/Controllers/Modulated_ABS/Circuit_14__Comparacion_ABS_off_on_TC_on_2D_x4.mp4",
     "include": true,
     "group": "current",
     "title": "Modulated ABS off versus on — TC on in both",
     "rationale": "Same fourteen-corner track, TC, noisy sensors and EKF in both cases. Only ABS changes: off versus new 0.98/0.80 release–hold–rebuild modulation. Both complete the lap.",
-    "poster": "PROJECT/Results/Controllers/Modulated_ABS/Circuit_14/Comparacion_ABS_off_on_TC_on_2D_x4_previa.png",
+    "poster": "PROJECT/Results/Controllers/Modulated_ABS/Circuit_14__Comparacion_ABS_off_on_TC_on_2D_x4_previa.png",
     "detail": "Playback ×4 · 49.250 s vs 47.294 s",
     "size_mib": 1.87
   },
   {
     "id": "video-22",
-    "path": "PROJECT/Results/Controllers/Modulated_ABS/Circuit_14/ABS_TC_on_real_estimado_2D.mp4",
+    "path": "PROJECT/Results/Controllers/Modulated_ABS/Circuit_14__ABS_TC_on_real_estimado_2D.mp4",
     "include": true,
     "group": "current",
     "title": "Modulated ABS and TC on — actual versus estimated",
     "rationale": "Actual and estimated positions superposed, with speed and error traces. Selected working reduced Q; sensor noise, R, P0 and EKF equations unchanged. Maximum path error 0.354 m.",
-    "poster": "PROJECT/Results/Controllers/Modulated_ABS/Circuit_14/ABS_TC_on_real_estimado_2D_previa.png",
+    "poster": "PROJECT/Results/Controllers/Modulated_ABS/Circuit_14__ABS_TC_on_real_estimado_2D_previa.png",
     "detail": "Normal speed · 47.294 s lap",
     "size_mib": 28.46
   },
@@ -188,12 +188,12 @@
   },
   {
     "id": "video-03",
-    "path": "PROJECT/Results/Complete Loop/Closed_Loop/First_Failed_Attempt/First_failed_attempt_2D.mp4",
+    "path": "PROJECT/Results/Complete Loop/Closed_Loop/First_Failed_Attempt__First_failed_attempt_2D.mp4",
     "include": true,
     "group": "diagnostic",
     "title": "First failed complete-loop attempt",
     "rationale": "Historical failed attempt with inherited Q; later restored-Q and X/Y-only tests also fail. The selected reduced-Q configuration is documented separately.",
-    "poster": "PROJECT/Results/Complete Loop/Closed_Loop/First_Failed_Attempt/First_failed_attempt_preview.png",
+    "poster": "PROJECT/Results/Complete Loop/Closed_Loop/First_Failed_Attempt__First_failed_attempt_preview.png",
     "detail": "Inherited Q · abandoned at 6.046 s",
     "size_mib": 2.24
   },
@@ -243,12 +243,12 @@
   },
   {
     "id": "video-08",
-    "path": "PROJECT/Results/Complete Loop/Modular_Integration/Pacejka_V1/Pacejka_V1_ABS_TC_2D.mp4",
+    "path": "PROJECT/Results/Complete Loop/Modular_Integration/Pacejka_V1__Pacejka_V1_ABS_TC_2D.mp4",
     "include": true,
     "group": "history",
     "title": "Longitudinal Pacejka V1 experiment",
     "rationale": "Shows the rotational force–slip milestone. This branch also used rotational braking and differs from the selected hybrid.",
-    "poster": "PROJECT/Results/Complete Loop/Modular_Integration/Pacejka_V1/Comparacion_Pacejka_ABS_TC_2D_previa.png",
+    "poster": "PROJECT/Results/Complete Loop/Modular_Integration/Pacejka_V1__Comparacion_Pacejka_ABS_TC_2D_previa.png",
     "detail": "Historical branch · not the selected hybrid",
     "size_mib": 3.14
   },
@@ -287,7 +287,7 @@
   },
   {
     "id": "video-13",
-    "path": "PROJECT/Results/Complete Loop/Modular_Integration/Initial/ABS_TC_comparison_2D.mp4",
+    "path": "PROJECT/Results/Complete Loop/Modular_Integration/Initial__ABS_TC_comparison_2D.mp4",
     "include": false,
     "group": "archive",
     "title": "Initial modular ABS/TC comparison",
@@ -298,7 +298,7 @@
   },
   {
     "id": "video-14",
-    "path": "PROJECT/Results/Complete Loop/Modular_Integration/Initial/ABS_TC_realtime_2D.mp4",
+    "path": "PROJECT/Results/Complete Loop/Modular_Integration/Initial__ABS_TC_realtime_2D.mp4",
     "include": false,
     "group": "archive",
     "title": "Initial modular realtime 2D",
@@ -309,7 +309,7 @@
   },
   {
     "id": "video-15",
-    "path": "PROJECT/Results/Complete Loop/Modular_Integration/Initial/ABS_TC_realtime_3D.mp4",
+    "path": "PROJECT/Results/Complete Loop/Modular_Integration/Initial__ABS_TC_realtime_3D.mp4",
     "include": false,
     "group": "archive",
     "title": "Initial modular realtime 3D",
@@ -320,7 +320,7 @@
   },
   {
     "id": "video-16",
-    "path": "PROJECT/Results/Complete Loop/Modular_Integration/PurePursuit_Adjustment/ABS_TC_comparison_2D.mp4",
+    "path": "PROJECT/Results/Complete Loop/Modular_Integration/PurePursuit_Adjustment__ABS_TC_comparison_2D.mp4",
     "include": false,
     "group": "archive",
     "title": "Pure Pursuit adjustment comparison",
@@ -364,7 +364,7 @@
   },
   {
     "id": "video-26",
-    "path": "PROJECT/Results/Complete Loop/Extreme_33_Corners/Perfect_State/Comparacion_4_coches_2D_x4.mp4",
+    "path": "PROJECT/Results/Complete Loop/Extreme_33_Corners/Perfect_State__Comparacion_4_coches_2D_x4.mp4",
     "include": false,
     "group": "archive",
     "title": "33 corners — four perfect-state aid configurations",
@@ -375,7 +375,7 @@
   },
   {
     "id": "video-27",
-    "path": "PROJECT/Results/Complete Loop/Extreme_33_Corners/ESC_Recovery/Cenital_completa_ABS_TC_con_y_sin_ESC_x8.mp4",
+    "path": "PROJECT/Results/Complete Loop/Extreme_33_Corners/ESC_Recovery__Cenital_completa_ABS_TC_con_y_sin_ESC_x8.mp4",
     "include": false,
     "group": "archive",
     "title": "33 corners — whole-track ESC comparison with recovery",
@@ -386,7 +386,7 @@
   },
   {
     "id": "video-28",
-    "path": "PROJECT/Results/Complete Loop/Extreme_33_Corners/Telemetry_Perfect_State/ESC_ABS_TC_2D_telemetria_x1.mp4",
+    "path": "PROJECT/Results/Complete Loop/Extreme_33_Corners/Telemetry_Perfect_State__ESC_ABS_TC_2D_telemetria_x1.mp4",
     "include": false,
     "group": "archive",
     "title": "33 corners — controlled 2D telemetry, perfect state",
@@ -397,7 +397,7 @@
   },
   {
     "id": "video-29",
-    "path": "PROJECT/Results/Complete Loop/Extreme_33_Corners/Telemetry_Perfect_State/ESC_ABS_TC_3D_telemetria_x1.mp4",
+    "path": "PROJECT/Results/Complete Loop/Extreme_33_Corners/Telemetry_Perfect_State__ESC_ABS_TC_3D_telemetria_x1.mp4",
     "include": false,
     "group": "archive",
     "title": "33 corners — controlled 3D telemetry, perfect state",

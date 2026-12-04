@@ -3,6 +3,7 @@
 ![Vehicle dynamics and coordinated control](gallery/assets/project_overview.svg)
 
 ![MATLAB R2026a](https://img.shields.io/badge/MATLAB-R2026a-0076A8)
+
 ![Selected simulation reference](https://img.shields.io/badge/Status-selected_reference-148F77)
 
 **Four-wheel vehicle dynamics, sensing, estimation and coordinated ABS/TC/ESC for an academic Formula Student Driverless simulation.**
@@ -14,8 +15,11 @@
 The portable core requires a caller-supplied scenario. The local 14-corner scenario and its renderer are excluded from this publication. From the repository root in MATLAB R2026a:
 
 ```matlab
+
 % Supply escenario.pista, escenario.perfil and escenario.opciones first.
+
 run(fullfile('PROJECT','Current State','FS_Horacio.mlx'));
+
 ```
 
 The 14-corner loop uses noisy sensors, the existing seven-state estimator, ABS, TC and steering-priority ESC. Selected Q = diag([0.001 0.001 0.00001 0.003 0.003].^2), R = diag([1 1].^2), seed 1. Simulated GPS noise remains 0.5 m per axis. Recorded lap **47.168 s**, maximum actual path error **0.360 m**, position-estimation RMSE **0.118 m**. [Configuration and reproduction](PROJECT/Current%20State/README.md).
@@ -23,21 +27,31 @@ The 14-corner loop uses noisy sensors, the existing seven-state estimator, ABS, 
 ## Navigate the project
 
 | Starting point | Design and implementation | Evidence and operation |
+
 |---|---|---|
-| [Base and original proposal](PROJECT/base%20code/README.md) | [Development and decisions](PROJECT/Development/README.md) | [Results](PROJECT/Results/README.md) |
+
+| [Base and original proposal](PROJECT/base%20code/README.md#section-1) | [Development and decisions](PROJECT/Development/README.md#section-1) | [Results](PROJECT/Results/README.md) |
+
 | [Chronology](PROJECT/Development/Chronology.md) | [Enabling minor improvements](PROJECT/Development/minor%20improvements/README.md) | [Current State](PROJECT/Current%20State/README.md) |
+
 | [Project map](PROJECT/README.md) | [Tools and publication policy](PROJECT/Tools/README.md) | [Video gallery](https://horacio135.github.io/Vehicle-Control-Systems/) |
 
 ## Objectives and scope
 
-The original aim is an academic Formula Student Driverless simulation that exposes tyre-force limits and evaluates vehicle-control coordination. The [initial proposal](PROJECT/base%20code/Initial_Proposal.md) records the starting objectives; later scope additions remain identified as such.
+The original aim is an academic Formula Student Driverless simulation that exposes tyre-force limits and evaluates vehicle-control coordination. The [initial proposal](PROJECT/base%20code/README.md#section-2) records the starting objectives; later scope additions remain identified as such.
 
 | Objective / scope addition | Implementation and evidence |
+
 |---|---|
-| Model four-wheel planar motion, per-wheel forces and available adhesion | [Dynamics development](PROJECT/Development/Dynamics/README.md) and its recorded physical tests |
-| Coordinate longitudinal/lateral commands with ABS, TC and ESC | [Controllers](PROJECT/Development/Controllers/README.md); selective braking and later steering-priority ESC |
-| Evaluate behaviour with sensor error and state estimation | [Sensing and estimation](PROJECT/Development/Sensing%20and%20Estimation/README.md), covariance studies and full-loop recordings |
+
+| Model four-wheel planar motion, per-wheel forces and available adhesion | [Dynamics development](PROJECT/Development/Dynamics/README.md#section-1) and its recorded physical tests |
+
+| Coordinate longitudinal/lateral commands with ABS, TC and ESC | [Controllers](PROJECT/Development/Controllers/README.md#section-1); selective braking and later steering-priority ESC |
+
+| Evaluate behaviour with sensor error and state estimation | [Sensing and estimation](PROJECT/Development/Sensing%20and%20Estimation/README.md#section-1), covariance studies and full-loop recordings |
+
 | Create references and manoeuvres that exercise the limits | [minor improvements](PROJECT/Development/minor%20improvements/README.md): speed mapping, Pure Pursuit calibration, demanding circuits and visualization |
+
 | Integrate a portable system with emergency arbitration | [Current State](PROJECT/Current%20State/README.md); exact regression of the reference history and a separate emergency-coordination check |
 
 These are demonstrated academic software capabilities, not experimental calibration or certification. The selected reference remains provisional; experimental tractor-support ESC V2 is not selected. Detailed decisions follow problem → alternatives → choice → implementation → evidence → limitations within Development.

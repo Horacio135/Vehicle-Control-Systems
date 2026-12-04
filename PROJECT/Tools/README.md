@@ -5,15 +5,18 @@
 ## Run and reproduce
 
 ```matlab
+
 addpath('PROJECT/Tools');
+
 reproduceScenario('reducedQ_R1');
+
 ```
 
 The six 30 November Q/R specifications live under Development/Sensing and Estimation/Scenarios and reproduce the pinned pre-portable implementation at commit 56c1c75. The public portable core excludes the local 14-corner scenario. `restaurarLazoReferencia14` extracts the old package into a temporary directory, requiring full Git history. Runtime outputs go to Current State/Resultados, outside the published evidence.
 
 `runHistoricalScenario('complete_loop_33')` restores the old code package from a clean Git source revision into a temporary directory. It preserves that run's original block versions and restores the previous MATLAB path afterwards. This avoids complete duplicated legacy packages. Full Git history is required for restoration.
 
-`reproduce_run('V12_35_3D.m',outputDirectory)` reconstructs a recorded V9–V12 source from Development/minor improvements/Trajectory/Recorded_Runs and disables autoplay only in the temporary run copy.
+`reproduce_run('V12_35_3D.m',outputDirectory)` reconstructs a recorded V9–V12 source from Development/minor improvements/Recorded Runs and disables autoplay only in the temporary run copy.
 
 ## Rendering and analysis
 
@@ -22,8 +25,11 @@ The six 30 November Q/R specifications live under Development/Sensing and Estima
 ## Verify the publication
 
 ```bash
+
 python PROJECT/Tools/verify_project.py
+
 python PROJECT/Tools/reconstruct_historical.py --verify-all
+
 ```
 
 The first command checks the five areas, local links, recorded evidence, gallery, reconstruction and source-only policy. The second verifies 25 byte-identical historical code reconstructions. MATLAB runtime reproduction is recorded separately in Results/Complete Loop/Selected_14_2026_11_30.
