@@ -3,7 +3,7 @@ function [resumen,archivo]=reproduceScenario(identificador,salida)
 raiz=fileparts(fileparts(fileparts(mfilename('fullpath'))));
 if nargin<2,salida=fullfile(raiz,'PROJECT','Current State','Resultados',identificador);end
 assert(~contains(identificador,{'/','\','..'}),'Identificador no válido.');
-ficha=fullfile(raiz,'PROJECT','minor improvements','Simulation','Scenarios',[identificador '.json']);
+ficha=fullfile(raiz,'PROJECT','Development','Sensing and Estimation','Scenarios',[identificador '.json']);
 assert(isfile(ficha),'Caso no registrado.');opciones=jsondecode(fileread(ficha));
 opciones.salida=salida;
 rutaAnterior=path;restaurar=onCleanup(@()path(rutaAnterior)); %#ok<NASGU>

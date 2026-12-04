@@ -1,6 +1,6 @@
 # Vehicle Control Systems
 
-![Vehicle dynamics and coordinated control](PROJECT/Documentation/assets/project_overview.svg)
+![Vehicle dynamics and coordinated control](gallery/assets/project_overview.svg)
 
 ![MATLAB R2026a](https://img.shields.io/badge/MATLAB-R2026a-0076A8)
 ![Selected simulation reference](https://img.shields.io/badge/Status-selected_reference-148F77)
@@ -22,18 +22,28 @@ The 14-corner loop uses noisy sensors, the existing seven-state estimator, ABS, 
 
 ## Navigate the project
 
-| Starting point | Development | Evidence and operation |
+| Starting point | Design and implementation | Evidence and operation |
 |---|---|---|
-| [Base code](PROJECT/base%20code/README.md) | [Dynamic model](PROJECT/Dynamic%20Model/README.md) | [Results](PROJECT/Results/README.md) |
-| [Methodology and history](PROJECT/Documentation/README.md) | [Controllers](PROJECT/Controller%20Development/README.md) | [Current State](PROJECT/Current%20State/README.md) |
-| [Source publication policy](PROJECT/Tools/README.md#source-only-publication) | [Minor improvements](PROJECT/minor%20improvements/README.md) | [Tools](PROJECT/Tools/README.md) |
+| [Base and original proposal](PROJECT/base%20code/README.md) | [Development and decisions](PROJECT/Development/README.md) | [Results](PROJECT/Results/README.md) |
+| [Chronology](PROJECT/Development/Chronology.md) | [Enabling minor improvements](PROJECT/Development/minor%20improvements/README.md) | [Current State](PROJECT/Current%20State/README.md) |
+| [Project map](PROJECT/README.md) | [Tools and publication policy](PROJECT/Tools/README.md) | [Video gallery](https://horacio135.github.io/Vehicle-Control-Systems/) |
 
-The selected state is provisional until the project is formally frozen. ESC V2 with light brake-equivalent tractor support is stored as a block-verified experiment; it is not the default and has no validated lap. [Experimental status](PROJECT/Controller%20Development/ESC/README.md).
+## Objectives and scope
 
-## Scope
+The original aim is an academic Formula Student Driverless simulation that exposes tyre-force limits and evaluates vehicle-control coordination. The [initial proposal](PROJECT/base%20code/Initial_Proposal.md) records the starting objectives; later scope additions remain identified as such.
+
+| Objective / scope addition | Implementation and evidence |
+|---|---|
+| Model four-wheel planar motion, per-wheel forces and available adhesion | [Dynamics development](PROJECT/Development/Dynamics/README.md) and its recorded physical tests |
+| Coordinate longitudinal/lateral commands with ABS, TC and ESC | [Controllers](PROJECT/Development/Controllers/README.md); selective braking and later steering-priority ESC |
+| Evaluate behaviour with sensor error and state estimation | [Sensing and estimation](PROJECT/Development/Sensing%20and%20Estimation/README.md), covariance studies and full-loop recordings |
+| Create references and manoeuvres that exercise the limits | [minor improvements](PROJECT/Development/minor%20improvements/README.md): speed mapping, Pure Pursuit calibration, demanding circuits and visualization |
+| Integrate a portable system with emergency arbitration | [Current State](PROJECT/Current%20State/README.md); exact regression of the reference history and a separate emergency-coordination check |
+
+These are demonstrated academic software capabilities, not experimental calibration or certification. The selected reference remains provisional; experimental tractor-support ESC V2 is not selected. Detailed decisions follow problem → alternatives → choice → implementation → evidence → limitations within Development.
+
+## Validation limits
 
 The model is an academic simulation, not experimental identification of a physical car. ABS/TC intentionally compare forces. Historical braking and tyre approximations retain their documented limits. Three-dimensional scenes visualize planar physics; corridor containment refers to the CG unless full-body clearance is explicitly tested.
 
 Teaching documents and instructional prose are not distributed. Only permitted code and genuine code comments are retained. Historical scenarios keep their recorded settings and results; changing the selected configuration never relabels an older experiment.
-
-The 3 December portable refactor preserves the validated loop signals exactly and integrates emergency arbitration. See [the current architecture and scenario contract](PROJECT/Current%20State/README.md). The project-authored FS_Horacio Live Script is permitted; confidential teaching Live Scripts remain excluded.

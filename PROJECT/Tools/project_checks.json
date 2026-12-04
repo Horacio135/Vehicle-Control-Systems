@@ -1,16 +1,13 @@
 {
   "success": true,
   "areas": [
-    "Controller Development",
     "Current State",
-    "Documentation",
-    "Dynamic Model",
+    "Development",
     "Results",
     "Tools",
-    "base code",
-    "minor improvements"
+    "base code"
   ],
-  "local_links_checked": 690,
+  "local_links_checked": 596,
   "historical_sources_verified": 25,
   "historical_records": 50,
   "gallery_players": 18,

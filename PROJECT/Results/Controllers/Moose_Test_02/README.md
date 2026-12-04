@@ -1,6 +1,6 @@
 # Retained moose-style test 02
 
-[← Results](../../README.md) · [Run the scenario](../../../Controller%20Development/Validation/Tracking_Moose.md) · [Design decision](../../../Documentation/Design_Decisions/Q_Restoration_and_Moose_Test_2026-11-26.md) · [Watch in the gallery](https://horacio135.github.io/Vehicle-Control-Systems/)
+[← Results](../../README.md) · [Run the scenario](../../../Development/Controllers/Validation/Tracking_Moose.md) · [Design decision](../../../Development/Sensing%20and%20Estimation/Estimation/Analysis.md) · [Watch in the gallery](https://horacio135.github.io/Vehicle-Control-Systems/)
 
 **This is a failed exploratory manoeuvre, not a successful avoidance or an ISO-certified moose test.** It is the only retained result from the recent steering-test campaigns. The earlier eight-case battery and the other three Pure Pursuit cases were deliberately deleted locally and are not published.
 

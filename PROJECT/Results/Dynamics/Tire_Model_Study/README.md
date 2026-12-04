@@ -13,4 +13,4 @@ Eight controlled ablations isolate the interaction of combined-slip weights, for
 
 ## Causal finding
 
-Pure lateral MF in the V1 force-priority formulation completes in 47.708 s with 0.390 m maximum error. V2 with both combined weights at 10 abandons at 53.828 s. Removing either weight restores completion in that campaign. This does not justify removing physical coupling; it demonstrates that the assumed coupling was not calibrated. See [the theory](../../../Dynamic%20Model/Theory.md#combined-slip-experiment-and-rejection).
+Pure lateral MF in the V1 force-priority formulation completes in 47.708 s with 0.390 m maximum error. V2 with both combined weights at 10 abandons at 53.828 s. Removing either weight restores completion in that campaign. This does not justify removing physical coupling; it demonstrates that the assumed coupling was not calibrated. See [the theory](../../../Development/Dynamics/Theory.md#combined-slip-experiment-and-rejection).

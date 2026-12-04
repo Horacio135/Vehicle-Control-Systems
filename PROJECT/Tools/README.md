@@ -9,15 +9,15 @@ addpath('PROJECT/Tools');
 reproduceScenario('reducedQ_R1');
 ```
 
-The six 30 November Q/R specifications live under minor improvements/Simulation/Scenarios and reproduce the pinned pre-portable implementation at commit 56c1c75. The public portable core excludes the local 14-corner scenario. `restaurarLazoReferencia14` extracts the old package into a temporary directory, requiring full Git history. Runtime outputs go to Current State/Resultados, outside the published evidence.
+The six 30 November Q/R specifications live under Development/Sensing and Estimation/Scenarios and reproduce the pinned pre-portable implementation at commit 56c1c75. The public portable core excludes the local 14-corner scenario. `restaurarLazoReferencia14` extracts the old package into a temporary directory, requiring full Git history. Runtime outputs go to Current State/Resultados, outside the published evidence.
 
 `runHistoricalScenario('complete_loop_33')` restores the old code package from a clean Git source revision into a temporary directory. It preserves that run's original block versions and restores the previous MATLAB path afterwards. This avoids complete duplicated legacy packages. Full Git history is required for restoration.
 
-`reproduce_run('V12_35_3D.m',outputDirectory)` reconstructs a recorded V9–V12 source from minor improvements/Trajectory/Recorded_Runs and disables autoplay only in the temporary run copy.
+`reproduce_run('V12_35_3D.m',outputDirectory)` reconstructs a recorded V9–V12 source from Development/minor improvements/Trajectory/Recorded_Runs and disables autoplay only in the temporary run copy.
 
 ## Rendering and analysis
 
-`renderizarCircuito14(historyFile,videoFile)` exports saved 14-corner histories using MATLAB VideoWriter. It does not repeat the simulation. The analysis scripts retain their historical inputs for same-measurement Q replay and departure diagnosis. Recorded older renderer sources are referenced from Documentation/Provenance instead of copied into Results.
+`renderizarCircuito14(historyFile,videoFile)` exports saved 14-corner histories using MATLAB VideoWriter. It does not repeat the simulation. The analysis scripts retain their historical inputs for same-measurement Q replay and departure diagnosis. Recorded older renderer sources are referenced from Tools/Provenance instead of copied into Results.
 
 ## Verify the publication
 
@@ -26,13 +26,13 @@ python PROJECT/Tools/verify_project.py
 python PROJECT/Tools/reconstruct_historical.py --verify-all
 ```
 
-The first command checks the eight areas, local links, recorded evidence, gallery, reconstruction and source-only policy. The second verifies 25 byte-identical historical code reconstructions. MATLAB runtime reproduction is recorded separately in Results/Complete Loop/Selected_14_2026_11_30.
+The first command checks the five areas, local links, recorded evidence, gallery, reconstruction and source-only policy. The second verifies 25 byte-identical historical code reconstructions. MATLAB runtime reproduction is recorded separately in Results/Complete Loop/Selected_14_2026_11_30.
 
 ## Source-only publication
 
 Native teaching `.mlx` documents and exercise prose are excluded. The project-authored base-code README is navigation only; genuine code-cell comments are retained. One-way prose fingerprints detect previous mistakes where teaching paragraphs were converted into MATLAB comments. Generated `*_local.m` reconstructions and runtime outputs are ignored.
 
-Old verification reports describe the historical clean source snapshot, under Documentation/Provenance. They are not silently relabelled as checks of a newer Current State. Current checks are reported by verify_project.py.
+Old verification reports describe the historical clean source snapshot, under Tools/Provenance. They are not silently relabelled as checks of a newer Current State. Current checks are reported by verify_project.py.
 
 `compararCircuito14SinESC` reproduces the 1 December synchronized comparison: direct-state ABS/TC without ESC versus the selected current complete loop, then renders both with native MATLAB VideoWriter.
 

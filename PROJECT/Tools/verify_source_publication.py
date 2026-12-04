@@ -42,8 +42,8 @@ for folder in ['Base_Model','Bicicle_Dynamic_Model','ACC controller design','Tra
 base_code=ROOT/'PROJECT/base code'
 if not base_code.is_dir():errors.append('Missing completed base-code directory')
 if not (base_code/'README.md').is_file():errors.append('Missing project-authored base-code navigation README')
-if not (ROOT/'PROJECT/minor improvements/README.md').is_file():errors.append('Missing auxiliary-improvements documentation')
-index=json.loads((ROOT/'PROJECT/Documentation/historical_source_index.json').read_text())
+if not (ROOT/'PROJECT/Development/minor improvements/README.md').is_file():errors.append('Missing auxiliary-improvements documentation')
+index=json.loads((ROOT/'PROJECT/Tools/Provenance/historical_source_index.json').read_text())
 for item in index['snapshots']:
     try:inspect_prose(restore(ROOT/item['recipe']).decode('utf-8'),item['source']+' [reconstructed]')
     except (OSError,ValueError) as error:errors.append(str(error))

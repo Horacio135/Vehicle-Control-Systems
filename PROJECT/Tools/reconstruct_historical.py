@@ -45,7 +45,7 @@ def main():
     parser.add_argument("--verify-all", action="store_true")
     args = parser.parse_args()
     if args.verify_all:
-        index = json.loads((ROOT / "PROJECT/Documentation/historical_source_index.json").read_text())
+        index = json.loads((ROOT / "PROJECT/Tools/Provenance/historical_source_index.json").read_text())
         for item in index["snapshots"]:
             restore(ROOT / item["recipe"])
         print(f"Verified {len(index['snapshots'])} byte-identical historical sources.")

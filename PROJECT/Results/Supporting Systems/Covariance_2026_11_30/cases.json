@@ -1,0 +1,530 @@
+[
+  {
+    "id": "originalQ_R07",
+    "Q_sigma": [
+      0.02,
+      0.02,
+      0.005,
+      0.1,
+      0.1
+    ],
+    "R_sigma": [
+      0.7,
+      0.7
+    ],
+    "semilla": 1,
+    "usarSensoresEstimador": true,
+    "result_directory": "PROJECT/Results/Supporting Systems/Covariance_2026_11_30/originalQ_R07",
+    "selected_current": false,
+    "GPS_noise_sigma_m": 0.5,
+    "summary": {
+      "finalizacion": "Vuelta completada",
+      "tiempo_s": 56.456,
+      "avance_pct": 100,
+      "error_lateral_max_m": 1.609655847684611,
+      "rmse_posicion_estimador_m": 0.33878485817246135,
+      "ABS_s": 13.18,
+      "TC_s": 45.124,
+      "ESC_s": 44.996,
+      "proyecciones_carga": 0,
+      "porcentaje_CG_fuera_corredor": 0.949378298912466,
+      "Q": [
+        [
+          0.0004,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0.0004,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2.5e-05,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0.010000000000000002,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0.010000000000000002
+        ]
+      ],
+      "velocidad_max_ms": 28.622284955569224,
+      "referencia_max_ms": 35,
+      "porcentaje_tiempo_ESC": 79.69818271989799,
+      "horizonte_max_s": 600,
+      "R": [
+        [
+          0.48999999999999994,
+          0
+        ],
+        [
+          0,
+          0.48999999999999994
+        ]
+      ],
+      "gps_sigma": 0.5,
+      "semilla": 1,
+      "ESC_direccion_s": 44.27,
+      "ESC_freno_s": 35.454,
+      "correccion_direccion_max_grados": 2.9938448389797756,
+      "limite_correccion_grados": 3
+    }
+  },
+  {
+    "id": "xy003_R07",
+    "Q_sigma": [
+      0.003,
+      0.003,
+      0.005,
+      0.1,
+      0.1
+    ],
+    "R_sigma": [
+      0.7,
+      0.7
+    ],
+    "semilla": 1,
+    "usarSensoresEstimador": true,
+    "result_directory": "PROJECT/Results/Supporting Systems/Covariance_2026_11_30/xy003_R07",
+    "selected_current": false,
+    "GPS_noise_sigma_m": 0.5,
+    "summary": {
+      "finalizacion": "Vuelta completada",
+      "tiempo_s": 53.554,
+      "avance_pct": 100.0012279805365,
+      "error_lateral_max_m": 1.0307742843255074,
+      "rmse_posicion_estimador_m": 0.3299297915042604,
+      "ABS_s": 12.396,
+      "TC_s": 41.392,
+      "ESC_s": 44.126,
+      "proyecciones_carga": 0,
+      "porcentaje_CG_fuera_corredor": 0,
+      "Q": [
+        [
+          9e-06,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          9e-06,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2.5e-05,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0.010000000000000002,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0.010000000000000002
+        ]
+      ],
+      "velocidad_max_ms": 30.77292818447625,
+      "referencia_max_ms": 35,
+      "porcentaje_tiempo_ESC": 82.39226230487714,
+      "horizonte_max_s": 600,
+      "R": [
+        [
+          0.48999999999999994,
+          0
+        ],
+        [
+          0,
+          0.48999999999999994
+        ]
+      ],
+      "gps_sigma": 0.5,
+      "semilla": 1,
+      "ESC_direccion_s": 42.018,
+      "ESC_freno_s": 32.998,
+      "correccion_direccion_max_grados": 2.9999998918319046,
+      "limite_correccion_grados": 3
+    }
+  },
+  {
+    "id": "originalQ_R1",
+    "Q_sigma": [
+      0.02,
+      0.02,
+      0.005,
+      0.1,
+      0.1
+    ],
+    "R_sigma": [
+      1.0,
+      1.0
+    ],
+    "semilla": 1,
+    "usarSensoresEstimador": true,
+    "result_directory": "PROJECT/Results/Supporting Systems/Covariance_2026_11_30/originalQ_R1",
+    "selected_current": false,
+    "GPS_noise_sigma_m": 0.5,
+    "summary": {
+      "finalizacion": "Vuelta completada",
+      "tiempo_s": 51.646,
+      "avance_pct": 100.00148488624554,
+      "error_lateral_max_m": 0.7158837948346742,
+      "rmse_posicion_estimador_m": 0.3037473373221932,
+      "ABS_s": 11.814,
+      "TC_s": 37.522,
+      "ESC_s": 33.648,
+      "proyecciones_carga": 0,
+      "porcentaje_CG_fuera_corredor": 0,
+      "Q": [
+        [
+          0.0004,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0.0004,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2.5e-05,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0.010000000000000002,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0.010000000000000002
+        ]
+      ],
+      "velocidad_max_ms": 32.20309211741116,
+      "referencia_max_ms": 35,
+      "porcentaje_tiempo_ESC": 65.14869888475836,
+      "horizonte_max_s": 600,
+      "R": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "gps_sigma": 0.5,
+      "semilla": 1,
+      "ESC_direccion_s": 32.094,
+      "ESC_freno_s": 22.626,
+      "correccion_direccion_max_grados": 2.9999744592640365,
+      "limite_correccion_grados": 3
+    }
+  },
+  {
+    "id": "xy003_R1",
+    "Q_sigma": [
+      0.003,
+      0.003,
+      0.005,
+      0.1,
+      0.1
+    ],
+    "R_sigma": [
+      1.0,
+      1.0
+    ],
+    "semilla": 1,
+    "usarSensoresEstimador": true,
+    "result_directory": "PROJECT/Results/Supporting Systems/Covariance_2026_11_30/xy003_R1",
+    "selected_current": false,
+    "GPS_noise_sigma_m": 0.5,
+    "summary": {
+      "finalizacion": "Vuelta completada",
+      "tiempo_s": 50.448,
+      "avance_pct": 100.00013863376793,
+      "error_lateral_max_m": 1.7224728178369162,
+      "rmse_posicion_estimador_m": 0.29967545830941866,
+      "ABS_s": 12.228,
+      "TC_s": 35.302,
+      "ESC_s": 30.648,
+      "proyecciones_carga": 0,
+      "porcentaje_CG_fuera_corredor": 0.8800792864222001,
+      "Q": [
+        [
+          9e-06,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          9e-06,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2.5e-05,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0.010000000000000002,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0.010000000000000002
+        ]
+      ],
+      "velocidad_max_ms": 33.42243348745478,
+      "referencia_max_ms": 35,
+      "porcentaje_tiempo_ESC": 60.74925668979188,
+      "horizonte_max_s": 600,
+      "R": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "gps_sigma": 0.5,
+      "semilla": 1,
+      "ESC_direccion_s": 28.86,
+      "ESC_freno_s": 19.428,
+      "correccion_direccion_max_grados": 2.999938895060071,
+      "limite_correccion_grados": 3
+    }
+  },
+  {
+    "id": "reducedQ_R07",
+    "Q_sigma": [
+      0.001,
+      0.001,
+      1e-05,
+      0.003,
+      0.003
+    ],
+    "R_sigma": [
+      0.7,
+      0.7
+    ],
+    "semilla": 1,
+    "usarSensoresEstimador": true,
+    "result_directory": "PROJECT/Results/Supporting Systems/Covariance_2026_11_30/reducedQ_R07",
+    "selected_current": false,
+    "GPS_noise_sigma_m": 0.5,
+    "summary": {
+      "finalizacion": "Vuelta completada",
+      "tiempo_s": 47.202,
+      "avance_pct": 100.00023938305584,
+      "error_lateral_max_m": 0.37428548902005015,
+      "rmse_posicion_estimador_m": 0.12735591097373644,
+      "ABS_s": 8.886000000000001,
+      "TC_s": 19.304000000000002,
+      "ESC_s": 2.932,
+      "proyecciones_carga": 0,
+      "porcentaje_CG_fuera_corredor": 0,
+      "Q": [
+        [
+          1e-06,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1e-06,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1.0000000000000002e-10,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          9e-06,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          9e-06
+        ]
+      ],
+      "velocidad_max_ms": 35.083454152884016,
+      "referencia_max_ms": 35,
+      "porcentaje_tiempo_ESC": 6.211338022201509,
+      "horizonte_max_s": 600,
+      "R": [
+        [
+          0.48999999999999994,
+          0
+        ],
+        [
+          0,
+          0.48999999999999994
+        ]
+      ],
+      "gps_sigma": 0.5,
+      "semilla": 1,
+      "ESC_direccion_s": 2.84,
+      "ESC_freno_s": 0.442,
+      "correccion_direccion_max_grados": 2.657535660811434,
+      "limite_correccion_grados": 3
+    }
+  },
+  {
+    "id": "reducedQ_R1",
+    "Q_sigma": [
+      0.001,
+      0.001,
+      1e-05,
+      0.003,
+      0.003
+    ],
+    "R_sigma": [
+      1.0,
+      1.0
+    ],
+    "semilla": 1,
+    "usarSensoresEstimador": true,
+    "result_directory": "PROJECT/Results/Complete Loop/Selected_14_2026_11_30",
+    "selected_current": true,
+    "GPS_noise_sigma_m": 0.5,
+    "summary": {
+      "finalizacion": "Vuelta completada",
+      "tiempo_s": 47.168,
+      "avance_pct": 100.00009820538796,
+      "error_lateral_max_m": 0.3601950618222659,
+      "rmse_posicion_estimador_m": 0.11755097195975173,
+      "ABS_s": 8.916,
+      "TC_s": 19.114,
+      "ESC_s": 3.282,
+      "proyecciones_carga": 0,
+      "porcentaje_CG_fuera_corredor": 0,
+      "Q": [
+        [
+          1e-06,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1e-06,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1.0000000000000002e-10,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          9e-06,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          9e-06
+        ]
+      ],
+      "velocidad_max_ms": 35.09027687304653,
+      "referencia_max_ms": 35,
+      "porcentaje_tiempo_ESC": 6.957812168751325,
+      "horizonte_max_s": 600,
+      "R": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "gps_sigma": 0.5,
+      "semilla": 1,
+      "ESC_direccion_s": 3.11,
+      "ESC_freno_s": 0.704,
+      "correccion_direccion_max_grados": 2.998163146340917,
+      "limite_correccion_grados": 3
+    }
+  }
+]

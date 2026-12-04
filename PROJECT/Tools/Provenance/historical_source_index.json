@@ -1,0 +1,206 @@
+{
+  "format": 1,
+  "policy": "Code only; native teaching documents excluded. P2 shared code stored once.",
+  "snapshots": [
+    {
+      "source": "PROJECT/Development/Dynamics/Source Exports/CuatroruedasV1_simulacion.m",
+      "additions": "PROJECT/Development/Dynamics/Source Exports/CuatroruedasV1_simulacion.additions.m",
+      "recipe": "PROJECT/Development/Dynamics/Source Exports/CuatroruedasV1_simulacion.recipe.json",
+      "shared_P2_lines": 147,
+      "restored_sha256": "6ddc1c306337dc25174b7e8af1475994d7b96c535fe81d996ce2b6d026e1b0c4",
+      "original_bytes": 8774
+    },
+    {
+      "source": "PROJECT/Development/Dynamics/Source Exports/CuatroruedasV2_simulacion_4ruedas.m",
+      "additions": "PROJECT/Development/Dynamics/Source Exports/CuatroruedasV2_simulacion_4ruedas.additions.m",
+      "recipe": "PROJECT/Development/Dynamics/Source Exports/CuatroruedasV2_simulacion_4ruedas.recipe.json",
+      "shared_P2_lines": 152,
+      "restored_sha256": "f966006efc2c70921e9180413c2c128b9040120e8ead80383e7ca9cb6ce7486b",
+      "original_bytes": 11425
+    },
+    {
+      "source": "PROJECT/Development/Dynamics/Source Exports/CuatroruedasV3_simulacion_circulo_adherencia.m",
+      "additions": "PROJECT/Development/Dynamics/Source Exports/CuatroruedasV3_simulacion_circulo_adherencia.additions.m",
+      "recipe": "PROJECT/Development/Dynamics/Source Exports/CuatroruedasV3_simulacion_circulo_adherencia.recipe.json",
+      "shared_P2_lines": 153,
+      "restored_sha256": "6f82b3ef425430c8030cddb38c3bf56d22591e3a2437d2ddf71731c7f3bfacd9",
+      "original_bytes": 12737
+    },
+    {
+      "source": "PROJECT/Development/Dynamics/Source Exports/CuatroruedasV4_simulacion_transferencia_pesos.m",
+      "additions": "PROJECT/Development/Dynamics/Source Exports/CuatroruedasV4_simulacion_transferencia_pesos.additions.m",
+      "recipe": "PROJECT/Development/Dynamics/Source Exports/CuatroruedasV4_simulacion_transferencia_pesos.recipe.json",
+      "shared_P2_lines": 161,
+      "restored_sha256": "57fc54e9ba4f958ccfcee5600756b4c003e2c3d112e6a9a916fd8c05c88a3e7b",
+      "original_bytes": 18665
+    },
+    {
+      "source": "PROJECT/Development/Dynamics/Source Exports/CuatroruedasV5_simulacion_deslizamiento_longitudinal.m",
+      "additions": "PROJECT/Development/Dynamics/Source Exports/CuatroruedasV5_simulacion_deslizamiento_longitudinal.additions.m",
+      "recipe": "PROJECT/Development/Dynamics/Source Exports/CuatroruedasV5_simulacion_deslizamiento_longitudinal.recipe.json",
+      "shared_P2_lines": 177,
+      "restored_sha256": "f7494c76b97f06b9e39c637268ce8f4879585859c17226e01471c20bbff0c420",
+      "original_bytes": 31423
+    },
+    {
+      "source": "PROJECT/Development/Dynamics/Source Exports/CuatroruedasV6_dinamica_indiv_rueda.m",
+      "additions": "PROJECT/Development/Dynamics/Source Exports/CuatroruedasV6_dinamica_indiv_rueda.additions.m",
+      "recipe": "PROJECT/Development/Dynamics/Source Exports/CuatroruedasV6_dinamica_indiv_rueda.recipe.json",
+      "shared_P2_lines": 178,
+      "restored_sha256": "d8d956c189140bf5345f20dd2c468e062fa1cec07d95d33588b45a8ca3421d0e",
+      "original_bytes": 31969
+    },
+    {
+      "source": "PROJECT/Development/Dynamics/Source Exports/CuatroruedasV7_estructurado.m",
+      "additions": "PROJECT/Development/Dynamics/Source Exports/CuatroruedasV7_estructurado.additions.m",
+      "recipe": "PROJECT/Development/Dynamics/Source Exports/CuatroruedasV7_estructurado.recipe.json",
+      "shared_P2_lines": 135,
+      "restored_sha256": "d0865532b02a21477d5c0f4732c3f93dab617724b1a1d8cd727f00ef11fb0398",
+      "original_bytes": 16748
+    },
+    {
+      "source": "PROJECT/Development/Dynamics/Source Exports/CuatroruedasV8_bloqueo_ruedas.m",
+      "additions": "PROJECT/Development/Dynamics/Source Exports/CuatroruedasV8_bloqueo_ruedas.additions.m",
+      "recipe": "PROJECT/Development/Dynamics/Source Exports/CuatroruedasV8_bloqueo_ruedas.recipe.json",
+      "shared_P2_lines": 141,
+      "restored_sha256": "9f6ca5b14147ec10483d8db7837a2fd2e47c768394f8105ecd1b90cb712089be",
+      "original_bytes": 21513
+    },
+    {
+      "source": "PROJECT/Development/Dynamics/Source Exports/Modelo_cuatroruedasV1.m",
+      "additions": "PROJECT/Development/Dynamics/Source Exports/Modelo_cuatroruedasV1.additions.m",
+      "recipe": "PROJECT/Development/Dynamics/Source Exports/Modelo_cuatroruedasV1.recipe.json",
+      "shared_P2_lines": 64,
+      "restored_sha256": "3ad0e55178e30c41dfd9976ba6cface81d131102d0c20603a5def8ead2308b12",
+      "original_bytes": 4593
+    },
+    {
+      "source": "PROJECT/Development/Dynamics/Source Exports/Modelo_cuatroruedasV2.m",
+      "additions": "PROJECT/Development/Dynamics/Source Exports/Modelo_cuatroruedasV2.additions.m",
+      "recipe": "PROJECT/Development/Dynamics/Source Exports/Modelo_cuatroruedasV2.recipe.json",
+      "shared_P2_lines": 63,
+      "restored_sha256": "fe23bfae1d3a5a5d9677cc08511995fbdda608df0dacdffac0ffd907e9583604",
+      "original_bytes": 4958
+    },
+    {
+      "source": "PROJECT/Development/minor improvements/Trajectory/History/Source Exports/Prueba_hibrida_V10_Estres_14_curvas.m",
+      "additions": "PROJECT/Development/minor improvements/Trajectory/History/Source Exports/Prueba_hibrida_V10_Estres_14_curvas.additions.m",
+      "recipe": "PROJECT/Development/minor improvements/Trajectory/History/Source Exports/Prueba_hibrida_V10_Estres_14_curvas.recipe.json",
+      "shared_P2_lines": 113,
+      "restored_sha256": "902ae1df4fde1b675a878b019770eea1e23323ec6ac4c39bd06d03b61a3e94ad",
+      "original_bytes": 40593
+    },
+    {
+      "source": "PROJECT/Development/minor improvements/Trajectory/History/Source Exports/Prueba_hibrida_V11_35ms_3D.m",
+      "additions": "PROJECT/Development/minor improvements/Trajectory/History/Source Exports/Prueba_hibrida_V11_35ms_3D.additions.m",
+      "recipe": "PROJECT/Development/minor improvements/Trajectory/History/Source Exports/Prueba_hibrida_V11_35ms_3D.recipe.json",
+      "shared_P2_lines": 134,
+      "restored_sha256": "d06185da4b79edd03aa92507e13e8db23261c96502a616a71878d0e4e05dfb6d",
+      "original_bytes": 48713
+    },
+    {
+      "source": "PROJECT/Development/minor improvements/Trajectory/History/Source Exports/Prueba_hibrida_V11_Mapeo_limite.m",
+      "additions": "PROJECT/Development/minor improvements/Trajectory/History/Source Exports/Prueba_hibrida_V11_Mapeo_limite.additions.m",
+      "recipe": "PROJECT/Development/minor improvements/Trajectory/History/Source Exports/Prueba_hibrida_V11_Mapeo_limite.recipe.json",
+      "shared_P2_lines": 120,
+      "restored_sha256": "33889e7c890723457e7f86bb526fcb1eb81b3947d0b668c78ddaf4b116a886dd",
+      "original_bytes": 43877
+    },
+    {
+      "source": "PROJECT/Development/minor improvements/Trajectory/History/Source Exports/Prueba_hibrida_V12_35ms_3D_Aceleracion_agresiva.m",
+      "additions": "PROJECT/Development/minor improvements/Trajectory/History/Source Exports/Prueba_hibrida_V12_35ms_3D_Aceleracion_agresiva.additions.m",
+      "recipe": "PROJECT/Development/minor improvements/Trajectory/History/Source Exports/Prueba_hibrida_V12_35ms_3D_Aceleracion_agresiva.recipe.json",
+      "shared_P2_lines": 133,
+      "restored_sha256": "4f841eef0adc4f23985c4832d2ec70f1b67b6da0293fe0ab13438da3d3fe81ea",
+      "original_bytes": 49775
+    },
+    {
+      "source": "PROJECT/Development/minor improvements/Trajectory/History/Source Exports/Prueba_hibrida_V8_PurePursuit.m",
+      "additions": "PROJECT/Development/minor improvements/Trajectory/History/Source Exports/Prueba_hibrida_V8_PurePursuit.additions.m",
+      "recipe": "PROJECT/Development/minor improvements/Trajectory/History/Source Exports/Prueba_hibrida_V8_PurePursuit.recipe.json",
+      "shared_P2_lines": 75,
+      "restored_sha256": "6216c04c5fc92550fbf8b9e97588470588a444661bc80755efe4dd2d541e5e5c",
+      "original_bytes": 23896
+    },
+    {
+      "source": "PROJECT/Development/minor improvements/Trajectory/History/Source Exports/Prueba_hibrida_V8_PurePursuit_animada.m",
+      "additions": "PROJECT/Development/minor improvements/Trajectory/History/Source Exports/Prueba_hibrida_V8_PurePursuit_animada.additions.m",
+      "recipe": "PROJECT/Development/minor improvements/Trajectory/History/Source Exports/Prueba_hibrida_V8_PurePursuit_animada.recipe.json",
+      "shared_P2_lines": 97,
+      "restored_sha256": "7bf2dd4035b58519f530354e1f27a1b5d6587a26d93dd52cbfe5e77ecf225a87",
+      "original_bytes": 32057
+    },
+    {
+      "source": "PROJECT/Development/minor improvements/Trajectory/History/Source Exports/Prueba_hibrida_V9_PurePursuit.m",
+      "additions": "PROJECT/Development/minor improvements/Trajectory/History/Source Exports/Prueba_hibrida_V9_PurePursuit.additions.m",
+      "recipe": "PROJECT/Development/minor improvements/Trajectory/History/Source Exports/Prueba_hibrida_V9_PurePursuit.recipe.json",
+      "shared_P2_lines": 84,
+      "restored_sha256": "f21f6171ae17054835bf095f590664223af2290aeba97f21837a160c97d4a969",
+      "original_bytes": 28650
+    },
+    {
+      "source": "PROJECT/Development/minor improvements/Trajectory/History/Source Exports/Prueba_hibrida_V9_PurePursuit_animada.m",
+      "additions": "PROJECT/Development/minor improvements/Trajectory/History/Source Exports/Prueba_hibrida_V9_PurePursuit_animada.additions.m",
+      "recipe": "PROJECT/Development/minor improvements/Trajectory/History/Source Exports/Prueba_hibrida_V9_PurePursuit_animada.recipe.json",
+      "shared_P2_lines": 106,
+      "restored_sha256": "055893829a029772eba35a972b6d28379871d251e97258cb5ff5fcddc2ed73fa",
+      "original_bytes": 36887
+    },
+    {
+      "source": "PROJECT/Development/minor improvements/Trajectory/Recorded_Runs/V09_14_18_22_26.m",
+      "additions": "PROJECT/Development/minor improvements/Trajectory/Recorded_Runs/V09_14_18_22_26.additions.m",
+      "recipe": "PROJECT/Development/minor improvements/Trajectory/Recorded_Runs/V09_14_18_22_26.recipe.json",
+      "shared_P2_lines": 84,
+      "restored_sha256": "eb25a20d89a0d4fcaaaf4276a15c312a5d344aaa35908f7f0e636c40ca4a2b43",
+      "original_bytes": 29182
+    },
+    {
+      "source": "PROJECT/Development/minor improvements/Trajectory/Recorded_Runs/V09_6_10_14_18_22.m",
+      "additions": "PROJECT/Development/minor improvements/Trajectory/Recorded_Runs/V09_6_10_14_18_22.additions.m",
+      "recipe": "PROJECT/Development/minor improvements/Trajectory/Recorded_Runs/V09_6_10_14_18_22.recipe.json",
+      "shared_P2_lines": 84,
+      "restored_sha256": "e0066ffd09dba7b4f30f67f8977d186b4d082af32f6fc340185cc0feed438b5f",
+      "original_bytes": 29253
+    },
+    {
+      "source": "PROJECT/Development/minor improvements/Trajectory/Recorded_Runs/V10_15_20_25_30_35.m",
+      "additions": "PROJECT/Development/minor improvements/Trajectory/Recorded_Runs/V10_15_20_25_30_35.additions.m",
+      "recipe": "PROJECT/Development/minor improvements/Trajectory/Recorded_Runs/V10_15_20_25_30_35.recipe.json",
+      "shared_P2_lines": 113,
+      "restored_sha256": "4bb5a75a150dd852973f0c85a861a4f1c23884d1d47ac9147af82796d44fbe41",
+      "original_bytes": 41366
+    },
+    {
+      "source": "PROJECT/Development/minor improvements/Trajectory/Recorded_Runs/V10_6_10_14_18_22.m",
+      "additions": "PROJECT/Development/minor improvements/Trajectory/Recorded_Runs/V10_6_10_14_18_22.additions.m",
+      "recipe": "PROJECT/Development/minor improvements/Trajectory/Recorded_Runs/V10_6_10_14_18_22.recipe.json",
+      "shared_P2_lines": 112,
+      "restored_sha256": "e0ce9f84fb2556fe2e5b51bbb0dc611f057799c6fc6e81e891b12579fc77c6e0",
+      "original_bytes": 41276
+    },
+    {
+      "source": "PROJECT/Development/minor improvements/Trajectory/Recorded_Runs/V11_25_30_32_35_40.m",
+      "additions": "PROJECT/Development/minor improvements/Trajectory/Recorded_Runs/V11_25_30_32_35_40.additions.m",
+      "recipe": "PROJECT/Development/minor improvements/Trajectory/Recorded_Runs/V11_25_30_32_35_40.recipe.json",
+      "shared_P2_lines": 120,
+      "restored_sha256": "5c4e6ecdf15e3813ccc8a68a0905ccf0dce57c6ef5604187fb24df8d69b4efc2",
+      "original_bytes": 44710
+    },
+    {
+      "source": "PROJECT/Development/minor improvements/Trajectory/Recorded_Runs/V11_35_3D.m",
+      "additions": "PROJECT/Development/minor improvements/Trajectory/Recorded_Runs/V11_35_3D.additions.m",
+      "recipe": "PROJECT/Development/minor improvements/Trajectory/Recorded_Runs/V11_35_3D.recipe.json",
+      "shared_P2_lines": 134,
+      "restored_sha256": "b3b5c5ce89f94f16837a96595a64145af603e7cd9c77af2c11f5fed335d1f1fb",
+      "original_bytes": 49453
+    },
+    {
+      "source": "PROJECT/Development/minor improvements/Trajectory/Recorded_Runs/V12_35_3D.m",
+      "additions": "PROJECT/Development/minor improvements/Trajectory/Recorded_Runs/V12_35_3D.additions.m",
+      "recipe": "PROJECT/Development/minor improvements/Trajectory/Recorded_Runs/V12_35_3D.recipe.json",
+      "shared_P2_lines": 133,
+      "restored_sha256": "21f0e53226dc79899b1545f76a669e1605b58e1c8a5762288f58f6fcf5283102",
+      "original_bytes": 50720
+    }
+  ]
+}

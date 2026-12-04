@@ -5,7 +5,7 @@ import csv,hashlib,json,re,subprocess,sys
 from reconstruct_historical import restore
 
 ROOT=Path(__file__).resolve().parents[2]
-expected={'base code','Dynamic Model','Controller Development','minor improvements','Results','Current State','Documentation','Tools'}
+expected={'base code','Development','Results','Current State','Tools'}
 errors=[];checked=0
 actual={p.name for p in (ROOT/'PROJECT').iterdir() if p.is_dir()}
 if actual!=expected:errors.append('PROJECT area mismatch: '+str(actual^expected))
@@ -23,14 +23,14 @@ for relative in files:
    if ref.startswith(('http:','https:','mailto:','#')):continue
    target=(p.parent/unquote(urlsplit(ref).path)).resolve();checked+=1
    if not target.exists():errors.append('Broken link: '+relative+' -> '+ref)
-index=json.loads((ROOT/'PROJECT/Documentation/historical_source_index.json').read_text(encoding='utf-8-sig'))
+index=json.loads((ROOT/'PROJECT/Tools/Provenance/historical_source_index.json').read_text(encoding='utf-8-sig'))
 for item in index['snapshots']:
  try:restore(ROOT/item['recipe'])
  except (OSError,ValueError) as e:errors.append(str(e))
-aliases=json.loads((ROOT/'PROJECT/Documentation/Provenance/deduplication.json').read_text(encoding='utf-8-sig'))['exact_content_aliases']
-rows=list(csv.DictReader((ROOT/'PROJECT/Results/Numerical/summary_all_runs.csv').open(encoding='utf-8-sig')))
+aliases=json.loads((ROOT/'PROJECT/Tools/Provenance/deduplication.json').read_text(encoding='utf-8-sig'))['exact_content_aliases']
+rows=list(csv.DictReader((ROOT/'PROJECT/Results/Data/summary_all_runs.csv').open(encoding='utf-8-sig')))
 for row in rows:
- relative='PROJECT/Results/Numerical/'+row['dataset']+'_'+row['case']+'.csv'
+ relative='PROJECT/Results/Data/'+row['dataset']+'_'+row['case']+'.csv'
  if not (ROOT/aliases.get(relative,relative)).is_file():errors.append('Missing historical telemetry: '+relative)
 catalog=json.loads((ROOT/'gallery/catalog.json').read_text(encoding='utf-8-sig'))
 html=(ROOT/'gallery/index.html').read_text(encoding='utf-8')

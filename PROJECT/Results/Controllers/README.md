@@ -9,5 +9,5 @@ Controller-specific comparisons, moose manoeuvres, ESC traction coordination and
 - [ESC_V1_13m](ESC_V1_13m/README.md)
 - [Modulated_ABS](Modulated_ABS/README.md)
 - [Moose_Test_02](Moose_Test_02/README.md)
-- [Temporary_ESC_Steering_Direct_State_14](Temporary_ESC_Steering_Direct_State_14/README.md)
-- [Temporary_ESC_Steering_V1_14](Temporary_ESC_Steering_V1_14/README.md)
+- [Temporary_ESC_Steering_Direct_State_14](ESC_Steering_Direct_State_14/README.md)
+- [Temporary_ESC_Steering_V1_14](ESC_Steering_V1_14/README.md)

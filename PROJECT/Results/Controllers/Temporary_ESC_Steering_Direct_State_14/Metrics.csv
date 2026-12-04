@@ -1,3 +1,0 @@
-feedback,lap_time_s,max_path_error_m,CG_outside_corridor_pct,ESC_steering_time_s,ESC_braking_time_s
-Sensor and EKF loop,59.848,1.03676571491048,0,51.752,45.468
-Direct true state,47.112,0.31269768052352886,0,2.844,0.41000000000000003

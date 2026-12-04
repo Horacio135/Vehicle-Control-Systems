@@ -1,18 +1,15 @@
 # Results
 
-[Project map](../README.md) · [Selected run](Complete%20Loop/Selected_14_2026_11_30/README.md) · [Video gallery](https://horacio135.github.io/Vehicle-Control-Systems/)
+[Project map](../README.md) · [Development and decisions](../Development/README.md) · [Gallery](https://horacio135.github.io/Vehicle-Control-Systems/)
 
-Results are grouped by the area they validate. They contain recorded evidence and metadata; source development belongs to the corresponding project area and tools.
+Each experiment keeps its original configuration, metrics, histories and media. Results explain the test and its conclusions, while the subsystem's development page owns the theory and design rationale.
 
-| Group | Contents |
+| Area | Evidence |
 |---|---|
-| [Dynamics](Dynamics/README.md) | Adhesion circle, load transfer, slip, braking and Ackermann evidence |
-| [Controllers](Controllers/README.md) | ABS, TC/ESC manoeuvres, traction coordination and emergency regression |
-| [Complete Loop](Complete%20Loop/README.md) | Full-loop campaigns, modular integration and selected latest reference |
-| [Auxiliary](Auxiliary/README.md) | Sensing, estimation and Q/R studies |
-| [Historical](Historical/README.md) | Earlier tracking, speed-map and 3D campaigns |
-| [Numerical](Numerical/README.md) | Fifty historical run records and deduplicated sampled telemetry |
+| [Dynamics](Dynamics/README.md) | Adhesion, slip, load transfer, braking and Ackermann |
+| [Controllers](Controllers/README.md) | ABS/TC/ESC comparisons and emergency checks |
+| [Complete loop](Complete%20Loop/README.md) | Integrated vehicle, sensing/estimation and controller campaigns |
+| [Supporting systems](Supporting%20Systems/README.md) | Sensors, estimator, mapping, tracking, demanding scenarios and visualization; historical and later runs together by function |
+| [Shared data](Data/README.md) | Fifty experiment records with identical sampled data stored once |
 
-The selected 14-corner loop completes in **47.168 s**, with **0.360 m** maximum actual path error, **0.118 m** position-estimator RMSE and **0% CG-outside time**. The earlier 33-corner estimated loop remains **191.074 s**; it uses its original selective-braking ESC and covariance configuration.
-
-No older run has been reassigned to the selected state. Completion is not full-body cone clearance, robust performance across all seeds or experimental validation of a real vehicle. Experimental ESC V2 has block checks only and no lap/video result.
+The selected 14-corner record remains 47.168 s, maximum actual path error 0.360 m and position-estimation RMSE 0.118 m. The portable refactor preserved its history exactly. The excluded local portable scenario/video is not published by this reorganization. The older 33-corner record remains 191.074 s with its own implementation. Completion/CG containment is not full-body cone-clearance or physical validation.

@@ -1,6 +1,6 @@
 # ESC V1 — 13 m moose-style transitions
 
-[Watch the approved 3D recording](https://horacio135.github.io/Vehicle-Control-Systems/#current) · [Run the scenario](../../../Controller%20Development/Validation/Selective_Braking_Moose.md) · [Control theory and implementation](../../../Controller%20Development/ESC/Selective_Braking_Theory.md)
+[Watch the approved 3D recording](https://horacio135.github.io/Vehicle-Control-Systems/#current) · [Run the scenario](../../../Development/Controllers/Validation/Selective_Braking_Moose.md) · [Control theory and implementation](../../../Development/Controllers/ESC/Selective_Braking_Theory.md)
 
 **The first selective-braking ESC is implemented and evaluated in a dedicated perfect-state manoeuvre.** Both cars start at 20 m/s and use the same Pure Pursuit, speed-maintenance PI, traction control, modulated ABS, geometry and vehicle dynamics. The longitudinal driver's negative command is suppressed; every applied braking command comes from the ESC. Actual speed remains a dynamic outcome and falls during intervention.
 

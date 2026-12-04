@@ -1,6 +1,6 @@
 # Current State — portable FS_Horacio core
 
-[Project map](../README.md) · [Controllers](../Controller%20Development/README.md) · [Selected numerical evidence](../Results/Complete%20Loop/Selected_14_2026_11_30/README.md)
+[Project map](../README.md) · [Controllers](../Development/Controllers/README.md) · [Selected numerical evidence](../Results/Complete%20Loop/Selected_14_2026_11_30/README.md)
 
 Updated 3 December 2026 from the local **VersionFinal_V1** package. This is the current portable implementation of the validated system. It reorganizes code and integrates the existing emergency demand into the coordinator; it does not retune the plant, sensor noise, estimator or normal-control laws. It is not a frozen final release or experimental vehicle validation.
 

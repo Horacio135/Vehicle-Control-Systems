@@ -1,6 +1,6 @@
 # V4 · Load transfer
 
-[← Results](../../README.md) · [Metrics and telemetry](../../Numerical/README.md)
+[← Results](../../README.md) · [Metrics and telemetry](../../Data/README.md)
 
 Figures show wheel loads, lateral-stiffness variation, skidpad and slalom responses. Labels at 5 and 14 m/s identify those runs. They illustrate quasi-static redistribution, not a validated dynamic suspension.
 

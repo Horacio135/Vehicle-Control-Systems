@@ -1,6 +1,6 @@
 # Modular integration and tyre experiments
 
-[← Results](../../README.md) · [Current full loop](../Closed_Loop/README.md) · [Design rationale](../../../Dynamic%20Model/Theory.md)
+[← Results](../../README.md) · [Current full loop](../Closed_Loop/README.md) · [Design rationale](../../../Development/Dynamics/Theory.md)
 
 | Stage | What it records |
 |---|---|
@@ -14,4 +14,4 @@
 
 The [earlier realtime 3D video](Initial/ABS_TC_realtime_3D.mp4) and [2D video](Initial/ABS_TC_realtime_2D.mp4) are historical integration evidence. They do not use the current seven-state EKF. Later 3D work has not been rendered for the current complete loop.
 
-Identical media are stored once. The [artifact manifest](../../../Documentation/Provenance/Before_Reorganization/closed_loop_artifact_manifest.json) maps duplicate originals to their published file. All numerical findings are simulation-specific and lack experimental tyre identification.
+Identical media are stored once. The [artifact manifest](../../../Tools/Provenance/Before_Reorganization/closed_loop_artifact_manifest.json) maps duplicate originals to their published file. All numerical findings are simulation-specific and lack experimental tyre identification.

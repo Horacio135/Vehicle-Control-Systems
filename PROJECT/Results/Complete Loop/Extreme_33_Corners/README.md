@@ -1,6 +1,6 @@
 # Extreme 33-corner campaign — 28 November 2026
 
-[Run the scenarios](../../../Controller%20Development/Validation/Extreme_Circuit.md) · [Design decisions and force interpretation](../../../Controller%20Development/Validation/Recorded_33_Corner_Integration.md) · [Official gallery](https://horacio135.github.io/Vehicle-Control-Systems/#current)
+[Run the scenarios](../../../Development/Controllers/Validation/Extreme_Circuit.md) · [Design decisions and force interpretation](../../../Development/Controllers/Validation/Recorded_33_Corner_Integration.md) · [Official gallery](https://horacio135.github.io/Vehicle-Control-Systems/#current)
 
 **The complete noisy sensing/EKF loop now includes ABS, TC and ESC V1 and completes this circuit.** The official 2D recording overlays the actual blue car with its estimated orange dotted footprint. This replaces the temporary gallery-access publication; the video bytes are unchanged.
 
@@ -40,4 +40,4 @@ This academic project intentionally defines ABS/TC through requested-versus-avai
 
 ## Reproducibility records
 
-[Comparison CSV](Perfect_vs_estimated.csv) · [Artifact hashes and unchanged core](../../../Documentation/Provenance/Before_Reorganization/extreme_33_artifact_manifest.json) · [MATLAB portability checks](Verificacion_portabilidad.json). The two recorded complete-loop runs use the same physical/control parameters; only sensing, estimation and their input interface differ.
+[Comparison CSV](Perfect_vs_estimated.csv) · [Artifact hashes and unchanged core](../../../Tools/Provenance/Before_Reorganization/extreme_33_artifact_manifest.json) · [MATLAB portability checks](Verificacion_portabilidad.json). The two recorded complete-loop runs use the same physical/control parameters; only sensing, estimation and their input interface differ.

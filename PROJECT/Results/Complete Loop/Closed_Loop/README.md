@@ -1,9 +1,9 @@
 # Complete sensing and estimation loop
 
-**Historical record:** superseded for the active configuration by the [27 November ABS/Q decision](../../../Controller%20Development/ABS/Design.md). Working Q is reduced again; these older recordings retain their original ABS and configuration.
+**Historical record:** superseded for the active configuration by the [27 November ABS/Q decision](../../../Development/Controllers/ABS/Design.md). Working Q is reduced again; these older recordings retain their original ABS and configuration.
 **Historical configuration:** these lap metrics and videos use reduced Q and the previous instantaneous ABS. A later restored-Q rerun failed; the current package returns to reduced Q with modulated ABS. See the [current comparison](../../Controllers/Modulated_ABS/README.md).
 
-[← Results](../../README.md) · [Run the package](../../../Current%20State/README.md) · [Q analysis](../../../minor%20improvements/Estimation/Analysis.md)
+[← Results](../../README.md) · [Run the package](../../../Current%20State/README.md) · [Q analysis](../../../Development/Sensing%20and%20Estimation/Estimation/Analysis.md)
 
 **After the residual-Q adjustment, the estimated loop with ABS/TC completes a lap in 47.370 s with 0.350 m maximum path error.** Sensors and the EKF are active in both controlled/uncontrolled cases.
 

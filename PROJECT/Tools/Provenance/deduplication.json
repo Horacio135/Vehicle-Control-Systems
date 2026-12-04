@@ -1,0 +1,72 @@
+{
+  "source_ref": "f6297ceb581373dfe2cbe942dca34fd9cf5a44ac",
+  "retired_result_sources": {
+    "PROJECT/Results/Supporting Systems/Estimator_Q_Restored/renderizar_Q_restituida.m": {
+      "git_ref": "f6297ceb581373dfe2cbe942dca34fd9cf5a44ac",
+      "git_path": "PROJECT/Results/Estimator_Q_Restored/renderizar_Q_restituida.m"
+    },
+    "PROJECT/Results/Supporting Systems/Estimator_Q_XY_Study/Renderizar_estudio_Q_XY.m": {
+      "git_ref": "f6297ceb581373dfe2cbe942dca34fd9cf5a44ac",
+      "git_path": "PROJECT/Results/Estimator_Q_XY_Study/Renderizar_estudio_Q_XY.m"
+    },
+    "PROJECT/Results/Controllers/ESC_V1_13m/Renderizar_alce_ESC_V1_13m_3D_naranja_giro15_opuesto.m": {
+      "git_ref": "f6297ceb581373dfe2cbe942dca34fd9cf5a44ac",
+      "git_path": "PROJECT/Results/ESC_V1_13m/Renderizar_alce_ESC_V1_13m_3D_naranja_giro15_opuesto.m"
+    },
+    "PROJECT/Results/Controllers/ESC_V1_13m/verificar.m": {
+      "git_ref": "f6297ceb581373dfe2cbe942dca34fd9cf5a44ac",
+      "git_path": "PROJECT/Results/ESC_V1_13m/verificar.m"
+    },
+    "PROJECT/Results/Controllers/ESC_V1_13m/Visualizacion_3D_ESC_V1_13m.m": {
+      "git_ref": "f6297ceb581373dfe2cbe942dca34fd9cf5a44ac",
+      "git_path": "PROJECT/Results/ESC_V1_13m/Visualizacion_3D_ESC_V1_13m.m"
+    },
+    "PROJECT/Results/Controllers/Modulated_ABS/Bench/controlABSAnterior.m": {
+      "git_ref": "f6297ceb581373dfe2cbe942dca34fd9cf5a44ac",
+      "git_path": "PROJECT/Results/Modulated_ABS/Bench/controlABSAnterior.m"
+    },
+    "PROJECT/Results/Controllers/Modulated_ABS/Bench/verificar_abs_modulado.m": {
+      "git_ref": "f6297ceb581373dfe2cbe942dca34fd9cf5a44ac",
+      "git_path": "PROJECT/Results/Modulated_ABS/Bench/verificar_abs_modulado.m"
+    },
+    "PROJECT/Results/Controllers/Modulated_ABS/Circuit_14/renderizar_comparacion.m": {
+      "git_ref": "f6297ceb581373dfe2cbe942dca34fd9cf5a44ac",
+      "git_path": "PROJECT/Results/Modulated_ABS/Circuit_14/renderizar_comparacion.m"
+    },
+    "PROJECT/Results/Controllers/Modulated_ABS/Circuit_14/renderizar_nuevo_estimado.m": {
+      "git_ref": "f6297ceb581373dfe2cbe942dca34fd9cf5a44ac",
+      "git_path": "PROJECT/Results/Modulated_ABS/Circuit_14/renderizar_nuevo_estimado.m"
+    },
+    "PROJECT/Results/Controllers/Modulated_ABS/Circuit_14/verificar_resultados.m": {
+      "git_ref": "f6297ceb581373dfe2cbe942dca34fd9cf5a44ac",
+      "git_path": "PROJECT/Results/Modulated_ABS/Circuit_14/verificar_resultados.m"
+    }
+  },
+  "exact_content_aliases": {
+    "PROJECT/Development/Dynamics/Archived Models/Before_Ackermann/fuerzaTractoraPacejka.m": "PROJECT/Current State/Dinamica/fuerzaTractoraPacejka.m",
+    "PROJECT/Development/Dynamics/Archived Models/Traction_Only_Before_Ackermann/fuerzaTractoraPacejka.m": "PROJECT/Current State/Dinamica/fuerzaTractoraPacejka.m",
+    "PROJECT/Development/Dynamics/Archived Models/Before_Ackermann/inicializarEstadoSoloTraccion.m": "PROJECT/Current State/Dinamica/inicializarEstadoSoloTraccion.m",
+    "PROJECT/Development/Dynamics/Archived Models/Traction_Only_Before_Ackermann/inicializarEstadoSoloTraccion.m": "PROJECT/Current State/Dinamica/inicializarEstadoSoloTraccion.m",
+    "PROJECT/Development/Dynamics/Archived Models/Traction_Only_Before_Ackermann/pasoDinamicoSoloTraccion.m": "PROJECT/Development/Dynamics/Archived Models/Before_Ackermann/pasoDinamicoSoloTraccion.m",
+    "PROJECT/Development/Dynamics/Archived Models/Traction_Only_Before_Ackermann/pasoFrenadoAnterior.m": "PROJECT/Development/Dynamics/Archived Models/Before_Ackermann/pasoFrenadoAnterior.m",
+    "PROJECT/Development/Dynamics/Archived Models/Before_EKF_Extension/estimadorEstado.m": "PROJECT/Development/Sensing and Estimation/Estimation/History/Four_State/estimadorEstado.m",
+    "PROJECT/Development/Dynamics/Archived Models/Before_Sensor_Extension/sensores.m": "PROJECT/Development/Sensing and Estimation/Sensors/History/Initial_GPS_IMU/sensores.m",
+    "PROJECT/Results/Data/V09_four_caps_case_01.csv": "PROJECT/Results/Data/V09_five_caps_case_03.csv",
+    "PROJECT/Results/Data/V09_five_caps_case_05.csv": "PROJECT/Results/Data/V09_five_caps_case_04.csv",
+    "PROJECT/Results/Data/V09_four_caps_case_02.csv": "PROJECT/Results/Data/V09_five_caps_case_04.csv",
+    "PROJECT/Results/Data/V09_four_caps_case_03.csv": "PROJECT/Results/Data/V09_five_caps_case_04.csv",
+    "PROJECT/Results/Data/V09_four_caps_case_04.csv": "PROJECT/Results/Data/V09_five_caps_case_04.csv",
+    "PROJECT/Results/Data/V11_initial_comparison_baseline_01.csv": "PROJECT/Results/Data/V10_current_caps_case_01.csv",
+    "PROJECT/Results/Data/V11_initial_comparison_baseline_02.csv": "PROJECT/Results/Data/V10_current_caps_case_02.csv",
+    "PROJECT/Results/Data/V11_initial_comparison_baseline_03.csv": "PROJECT/Results/Data/V10_current_caps_case_03.csv",
+    "PROJECT/Results/Data/V11_initial_comparison_baseline_04.csv": "PROJECT/Results/Data/V10_current_caps_case_04.csv",
+    "PROJECT/Results/Data/V11_initial_comparison_baseline_05.csv": "PROJECT/Results/Data/V10_current_caps_case_05.csv",
+    "PROJECT/Results/Data/V11_initial_comparison_case_03.csv": "PROJECT/Results/Data/V11_current_caps_case_01.csv",
+    "PROJECT/Results/Data/V11_initial_comparison_case_04.csv": "PROJECT/Results/Data/V11_current_caps_case_02.csv",
+    "PROJECT/Results/Data/V11_current_caps_case_04.csv": "PROJECT/Results/Data/V11_single_3D_hist35.csv",
+    "PROJECT/Results/Data/V12_aggressive_3D_histBase.csv": "PROJECT/Results/Data/V11_single_3D_hist35.csv",
+    "PROJECT/Results/Data/V11_initial_comparison_case_05.csv": "PROJECT/Results/Data/V11_single_3D_hist35.csv",
+    "PROJECT/Development/Dynamics/Archived Models/Before_EKF_Extension": "PROJECT/Development/Sensing and Estimation/Estimation/History/Four_State",
+    "PROJECT/Development/Dynamics/Archived Models/Before_Sensor_Extension": "PROJECT/Development/Sensing and Estimation/Sensors/History/Initial_GPS_IMU"
+  }
+}

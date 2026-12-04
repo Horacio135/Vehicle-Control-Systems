@@ -1,6 +1,6 @@
 # V5 · Lateral-capacity loss
 
-[← Results](../../README.md) · [Metrics and telemetry](../../Numerical/README.md)
+[← Results](../../README.md) · [Metrics and telemetry](../../Data/README.md)
 
 Drift, skidpad and slalom recordings show rear lateral-capacity loss. The loss depends on excess requested force and memory, not calculated wheel angular speeds.
 

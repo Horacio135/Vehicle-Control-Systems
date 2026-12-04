@@ -1,6 +1,6 @@
 # V3 · Friction circle
 
-[← Results](../../README.md) · [Metrics and telemetry](../../Numerical/README.md)
+[← Results](../../README.md) · [Metrics and telemetry](../../Data/README.md)
 
 Skidpad runs at 5 and 30 m/s, wheel telemetry and combined Fx/Fy utilization are compared. Images remain historical evidence; they have not been digitized to invent numerical metrics. Both force directions share a single contact-capacity budget.
 

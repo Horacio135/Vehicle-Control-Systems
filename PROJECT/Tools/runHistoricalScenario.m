@@ -2,7 +2,7 @@ function carpeta=runHistoricalScenario(identificador,carpeta)
 % Restaura una instantánea de código limpio desde Git y ejecuta su entrada.
 % No copia paquetes antiguos en la estructura publicada ni mezcla sus rutas.
 raiz=fileparts(fileparts(fileparts(mfilename('fullpath'))));
-registro=jsondecode(fileread(fullfile(raiz,'PROJECT','Controller Development','Validation','recorded_scenarios.json')));
+registro=jsondecode(fileread(fullfile(raiz,'PROJECT','Development','Controllers','Validation','recorded_scenarios.json')));
 assert(isfield(registro.scenarios,identificador),'Escenario histórico desconocido.');
 assert(~isempty(regexp(registro.source_ref,'^[a-f0-9]{40}$','once')));
 if nargin<2,carpeta=tempname;end

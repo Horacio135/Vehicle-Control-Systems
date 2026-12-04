@@ -1,6 +1,6 @@
 # Modulated force-based ABS — 27 November 2026
 
-[Current runnable package](../../../Current%20State/README.md) · [Watch the comparison](https://horacio135.github.io/Vehicle-Control-Systems/#current) · [Design and sources](../../../Controller%20Development/ABS/Design.md)
+[Current runnable package](../../../Current%20State/README.md) · [Watch the comparison](https://horacio135.github.io/Vehicle-Control-Systems/#current) · [Design and sources](../../../Development/Controllers/ABS/Design.md)
 
 The instantaneous braking limiter has been replaced with independent discharge, hold and rebuild phases for each wheel. The physical plant, TC, sensor errors and EKF equations are unchanged. The selected working configuration again uses `Q = diag([.001 .001 .00001 .003 .003].^2)`.
 

@@ -1,6 +1,6 @@
 # V8 · Braking and recovery
 
-[← Results](../../README.md) · [Metrics and telemetry](../../Numerical/README.md)
+[← Results](../../README.md) · [Metrics and telemetry](../../Data/README.md)
 
 Images record capacity evolution, a 50 ms full brake release and 2°/10° steering requests beginning 4 m after braking. Complete lock mode removes lateral guidance in this model. Rapid recovery is a property of its exponential memory, not a measured mechanical wheel response.
 

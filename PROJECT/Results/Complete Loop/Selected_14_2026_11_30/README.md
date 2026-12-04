@@ -1,6 +1,6 @@
 # Selected 14-corner complete loop
 
-[Current State](../../../Current%20State/README.md) · [All results](../../README.md) · [Covariance comparison](../../Auxiliary/Covariance_2026_11_30/README.md)
+[Current State](../../../Current%20State/README.md) · [All results](../../README.md) · [Covariance comparison](../../Supporting%20Systems/Covariance_2026_11_30/README.md)
 
 Selected on 30 November 2026: steering-priority ESC V1 ±3°, modulated ABS, TC, sensors and the seven-state estimator. Q vector before squaring [0.001 0.001 0.00001 0.003 0.003]; R vector before squaring [1 1]; seed 1; simulated GPS noise 0.5 m. The actual sensor-noise setting was not reduced.
 
