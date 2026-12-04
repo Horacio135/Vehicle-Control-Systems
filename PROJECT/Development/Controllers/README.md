@@ -24,6 +24,49 @@ This directory explains the project's main control development. The selected exe
 
 The portable coordinator is now `Current State/controlador.m`: nominal control, TC, steering ESC, emergency arbitration and one shared final ABS application. Helpers are local to their owning block. See [portable architecture](../README.md#section-2).
 
+
+## Current nominal control: longitudinal demand
+
+[controlLongitudinal.m](../../Current%20State/controlLongitudinal.m) receives estimated body longitudinal speed `est.vx` and planned speed `ref.v_set`. It returns **one total longitudinal force request**, not four wheel forces. Its memory contains the previous smoothed force, a driver mode and the PI integral.
+
+With `e=vRef-vx`, the selected aggressive-driver mode enters full acceleration for `e>0.35` m/s and full braking for `e<-0.35` m/s. Hysteresis returns an accelerating mode to speed maintenance when `e<=0.05`, or a braking mode when `e>=-0.05`. Full demands are +5000 N and −5000 N. This is the chosen test-driver behaviour, not a physical pedal or engine identification.
+
+Near the reference, the maintenance PI computes
+
+$$I_{k+1}=I_k+e_k dt,\qquad F^*=K_p e_k+K_i I_{k+1},$$
+
+with selected gains Kp=800 N/(m/s) and Ki=200 N/m and saturation at the same driving/braking bounds. The integral is not accumulated during full-demand modes. The coordinator additionally restores its preceding value during positive nominal demand with active ESC; this does not undo the smoothed driver-force state.
+
+The requested target is approached exponentially:
+
+$$F_{k+1}=F_k+(1-e^{-dt/\tau})(F^*-F_k).$$
+
+`tau=0.010` s when the target rises and `tau=0.020` s when it falls. **The function returns the stored force at the start of the step, then updates memory for the next call.** This one-sample timing is part of the validated implementation. The fast continuous demand exposes saturation and instability rather than concealing them with a cautious driver; subsequent TC/ESC/ABS arbitration still limits or replaces wheel requests.
+
+## Current nominal control: lateral tracking
+
+[controlLateral.m](../../Current%20State/controlLateral.m) receives estimated `X,Y,psi,vx`, route points and parameters. Its output is the equivalent front road-wheel angle. It does not itself regulate yaw stability or avoid obstacles.
+
+The lookahead is a distance, not a number of cones:
+
+$$L_d=L_{d0}+k_{Ld}\max(v_x,0),\qquad
+\alpha=\mathrm{wrap}(\mathrm{atan2}(y_t-Y,x_t-X)-\psi),\qquad
+\delta_{PP}=\mathrm{atan2}(2L\sin\alpha,L_d).$$
+
+The selected `Ld0=1` m and `kLd=0.15` s give 1 m at rest and 6.25 m at 35 m/s. Each call finds the nearest sampled route point and searches forward around the periodic path for the first point whose Euclidean distance reaches `Ld`. It is a discrete target search, not an exact interpolated circle/path intersection. The fallback advances about N/10 samples if no sample reaches that distance. The final nominal angle is clipped to ±0.5 rad.
+
+Longer lookahead smooths steering but can cut corners; shorter lookahead increases response and can worsen oscillation or steering demand. Neither setting guarantees cone clearance. Ackermann converts the central angle to individual front-wheel geometry in the plant; an inner wheel can turn more than the central-angle limit. ESC applies a separate correction to the nominal direction.
+
+## Capacity prediction, signal ownership and arbitration
+
+The core obtains the speed reference from the periodic profile at the **estimated** route position. Position/heading errors therefore affect both tracking and where a speed reduction is requested. The nominal controllers do not access the hidden tyre state.
+
+`controlador.m` predicts loads and braking-capacity memories from estimated accelerations, nominal friction and the previous command. A load projection can scale the accelerations used for this capacity prediction when noise would otherwise imply negative loads. `est.zControl` is a 20-element compatibility vector, not a reconstruction of every true physical state: positions 9–12 are reserved ones, 13–16 are controller-owned braking factors and 17–20 are predicted lock flags. The [TC derivation](TC.md#calculation-implemented-in-the-code) and [ABS implementation](ABS/README.md#current-abs-implementation) explain their use.
+
+The coordinator calls nominal lateral/longitudinal control, applies emergency priority if triggered, limits positive rear drive with TC, evaluates steering/selective braking with ESC, and applies ABS **once** to the resulting negative wheel requests. Memories stay explicit across steps. Requested force, post-controller command and transmitted contact force are different recorded quantities; slip, saturation and model timing can prevent equality. The sum of wheel forces also cannot describe the differential yaw moment by itself.
+
+The complete 47.168 s reference is [integration evidence](../../Results/Complete%20Loop/Selected_14_2026_11_30/README.md), not an isolated proof that every nominal-control parameter is optimal. The [enabling improvements](../minor%20improvements/README.md) document speed planning, manoeuvre construction and historical calibration. The extraction interfaces below are a historical record, not another active coordinator.
+
 ---
 
 <a id="section-2"></a>

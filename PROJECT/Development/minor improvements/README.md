@@ -8,7 +8,7 @@ This section records auxiliary project work supporting the main development of t
 
 |---|---|---|
 
-| Reference-speed mapping | Replace a constant target with a curvature-limited, periodic acceleration/braking profile | [Current integration source](https://github.com/Horacio135/Vehicle-Control-Systems/blob/f6297ceb581373dfe2cbe942dca34fd9cf5a44ac/PROJECT/Current%20State/Integracion_estado_actual.m), `planificarVelocidad`; [V9 additions](Trajectory/Prueba_hibrida_V9_PurePursuit.additions.m) |
+| Reference-speed mapping | Replace a constant target with a curvature-limited, periodic acceleration/braking profile | [Historical planner source](https://github.com/Horacio135/Vehicle-Control-Systems/blob/f6297ceb581373dfe2cbe942dca34fd9cf5a44ac/PROJECT/Current%20State/Integracion_estado_actual.m), `planificarVelocidad`; [V9 additions](Trajectory/Prueba_hibrida_V9_PurePursuit.additions.m) |
 
 | Pure Pursuit calibration and connection | Tune speed-dependent lookahead and supply the estimated pose and longitudinal speed | [Lateral tracking block](../../Current%20State/controlLateral.m); [configuration](https://github.com/Horacio135/Vehicle-Control-Systems/blob/56c1c752950ceb414cd42f2c798f8dbec8c28c5f/PROJECT/Current%20State/Configuracion/configuracionSoloTraccion.m) |
 
@@ -123,3 +123,7 @@ Maximum driving-force demand rises from 2500 to 5000 N and tauAcel drops from 0.
 Speed mapping creates repeatable acceleration and braking demands, making ABS/TC comparisons meaningful. Demanding circuits and tracking calibration expose rear-grip/stability limits; high-speed sections exercise ESC recovery. Visualization makes interventions and estimator errors inspectable. Each improvement is justified by the test it enables and links to its implementation and results; it is not presented as an independent core controller.
 
 Sensor/estimator block development is documented in [Sensing and Estimation](../Sensing%20and%20Estimation/README.md#section-1), rather than classified as a minor improvement. Earlier links in the historical record remain evidence of that stage.
+
+## Current placement of the enabling logic
+
+The portable core consumes a prepared route and periodic speed profile. The local Circuito_14_curvas.mlx owns the route generator, planner and renderer and calls FS_Horacio once; that scenario is intentionally excluded from GitHub by the publication scope. Historical source links above expose earlier planner/scenario implementations, not another current planner hidden inside FS_Horacio. Current Pure Pursuit and driver behaviour are detailed in [Controllers](../Controllers/README.md#current-nominal-control-longitudinal-demand). Their tuning and test references belong here as enabling work; the core controller implementations remain in Current State.

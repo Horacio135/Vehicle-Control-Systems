@@ -10,6 +10,82 @@ These are functional vehicle-system blocks, separate from the enabling improveme
 
 Scenarios/ contains the six recorded Q/R specifications. `reproduceScenario` in Tools recovers their pinned source package and retains each case configuration.
 
+
+## Current sensor model and why these channels are present
+
+[sensores.m](../../Current%20State/sensores.m) implements `med=sensores(z,tele,p,k)`. It samples the simulated truth to produce an imperfect measurement structure; it does not perturb the true state or change the plant equations. With the selected 2 ms integration step:
+
+| Channel | Role | Selected independent noise standard deviation / availability |
+|---|---|---|
+| GPS X and Y | Absolute position corrections | 0.5 m per axis; every 25 steps (20 Hz), including the initial sample |
+| Longitudinal acceleration | Propagates body longitudinal speed | 0.2 m/s²; every step (500 Hz) |
+| Lateral acceleration | Required to propagate lateral motion during manoeuvres | 0.2 m/s²; every step |
+| Gyro yaw rate | Propagates heading and rotating-frame velocity coupling | 0.01 rad/s; every step |
+| Equivalent steering angle | Supplies an imperfect steering measurement | 0.1 degree; every step when the plant provides it |
+
+The general measurement construction is true quantity + configured constant bias + Gaussian noise. Selected biases are zero. Noise draws are independent, except `med.acc` and `med.acc_x` deliberately expose the **same sample** for interface compatibility. The caller sets the random seed. GPS is returned as NaN with `hay_gps=false` between updates or during a configured outage; it is not silently interpolated. Missing steering is also marked unavailable, not replaced by zero.
+
+Accelerometer input comes from physical chassis accelerations `tele.ax/ay`, not simply derivatives of rotating-frame velocity components. The planar model assumes an aligned IMU at the CG on a horizontal road, without mounting offset or gravity projection. Steering means the central equivalent road-wheel angle, not a separately modelled steering-wheel sensor or independent measurements of both Ackermann angles.
+
+True tyre forces, friction coefficients, loss/lock memories and wheel-speed diagnostics are not turned into fictitious sensors. The force controllers use their own nominal capacity model. The current estimator does not observe every variable present in plant telemetry.
+
+## Current seven-state estimator: what is predicted and corrected
+
+[estimador.m](../../Current%20State/estimador.m) accepts `med`, the retained previous-command interface, parameters, estimator memory and `dt`. Its internal state and covariance are
+
+$$x=[X,Y,\psi,v_x,v_y,a_y,\delta]^{\mathsf T},\qquad P\in\mathbb R^{7\times7}.$$
+
+It extends the inherited IMU-prediction/GPS-correction structure to lateral motion and measured steering. It is not an inverse of the noise generator, a copy of the complete tyre dynamics or an estimator of all sensor biases. In particular, output yaw rate `est.r` remains the gyro measurement and longitudinal acceleration remains the measured channel; neither is an additional bias-corrected state.
+
+Each call performs these operations in order:
+
+1. Add random-walk uncertainty to the a_y and steering states, then correct them using available measurements.
+2. Predict motion with the measured longitudinal acceleration and yaw rate and the corrected a_y state, using the existing Euler step.
+3. Propagate covariance with the implemented transition Jacobian, residual Q and explicit accelerometer/gyro noise terms.
+4. If GPS is available, correct position and correlated state components; otherwise keep the prediction. Preserve covariance symmetry and store the updated memory.
+
+The motion prediction, with measured yaw rate r, is
+
+$$\begin{aligned}
+X^-&=X+(v_x\cos\psi-v_y\sin\psi)dt,\\
+Y^-&=Y+(v_x\sin\psi+v_y\cos\psi)dt,\\
+\psi^-&=\psi+r\,dt,\\
+v_x^-&=v_x+(a_x+r v_y)dt,\\
+v_y^-&=v_y+(a_y-r v_x)dt.
+\end{aligned}$$
+
+The a_y and steering states follow random-walk assumptions between measurement corrections. The estimator does not impose `r=vx*tan(delta)/L`: that no-slip relationship would be unsuitable during the drifting manoeuvres being tested. The previous-command argument remains for interface compatibility; it does not replace measured steering with the exact command.
+
+## Q, R and P: current values versus historical experiments
+
+Q is residual prediction/model uncertainty, R is measurement uncertainty, and P is the evolving state-error covariance. They are covariances, not extra random signals applied to the vehicle. The selected values are
+
+```matlab
+p.Q = diag([.001 .001 .00001 .003 .003].^2); % X,Y,psi,vx,vy
+p.R = diag([1 1].^2);                      % GPS X,Y only
+```
+
+The five-state Q is scaled by `dt/p.dt` in the seven-state propagation. Separate random-walk intensities are `q_ay=25` and `q_direccion=0.002` per second. The initial five-state covariance is `1e-3*eye(5)`; augmentation adds initial variances 25 for a_y and pi² for steering before assimilation. The loop initializes the first five estimates from its known initial condition. The first call uses `dt=0` to assimilate initial measurements without advancing simulated time.
+
+**GPS R is fixed at diag([1,1]) m² in the selected run.** The helper's generic argument named R also receives scalar variances for lateral acceleration (0.2²) and steering (`deg2rad(0.1)^2`); these are different measurement corrections, not a recalculation of GPS R. Actual generated GPS noise stays at 0.5 m per axis, even though the filter assumes 1 m per axis. The historical section below uses the values recorded at that earlier time, including GPS R=0.5² I in that particular replay.
+
+For a measurement y, with its appropriate selector H and covariance R, the local helper uses
+
+$$S=HP^-H^{\mathsf T}+R,\qquad K=P^-H^{\mathsf T}S^{-1},\qquad
+x^+=x^-+K(y-Hx^-).$$
+
+Covariance uses the Joseph form
+
+$$P^+=(I-KH)P^-(I-KH)^{\mathsf T}+KRK^{\mathsf T}.$$
+
+Thus S and K vary with propagated uncertainty even when GPS R is constant. Increasing assumed R generally reduces the weight of the corresponding measurement, but cannot guarantee smaller closed-loop error under every model mismatch. Reducing Q does not reduce simulated sensor noise. P0 mainly changes initialization; it cannot by itself repair persistent observability or prediction deficiencies.
+
+## Evidence and interpretation limits
+
+[Sensor checks](../../Results/Supporting%20Systems/Sensors/README.md) and [estimator checks](../../Results/Supporting%20Systems/Estimator/README.md) document the channel/estimator extensions. The [same-measurement comparison](../../Results/Complete%20Loop/Closed_Loop/README.md#section-1) isolates two historical Q choices on one saved measurement sequence. The later [Q/R study](../../Results/Supporting%20Systems/Covariance_2026_11_30/README.md#section-1) records distinct closed-loop runs, which also change the trajectory and therefore cannot isolate filter quality in the same way.
+
+The selected complete loop records 0.1176 m position RMSE and a 47.168 s lap in seed 1. This is not a guarantee of covariance consistency, GPS-outage tolerance, recovery from arbitrary spins or experimental sensor accuracy. Raw gyro/longitudinal-acceleration bias is not estimated; the no-reverse plant constraint is not identically reproduced in the prediction model. The historical failure analysis below preserves these observations without treating them as proof that the estimator alone caused every departure.
+
 ---
 
 <a id="section-2"></a>
@@ -76,7 +152,7 @@ The replay with reduced Q reproduces the saved estimated state to within 1e-10. 
 
 ### What ABS and TC actually do
 
-Neither limiter directly commands yaw correction. Pure Pursuit requests steering; no ESC yaw-feedback law has been added. TC limits positive rear drive demands and the coordinator applies the smaller corrected rear value equally to both driven wheels. ABS limits negative demands independently and reduces entry into the historical approximate-lock mode, which removes local steering authority.
+In this historical ABS/TC-only comparison, neither limiter directly commands yaw correction. Pure Pursuit requested steering; ESC was not part of that recorded run. The selected current loop does include steering/selective-braking ESC. TC limits positive rear drive demands and the coordinator applies the smaller corrected rear value equally to both driven wheels. ABS limits negative demands independently and reduces entry into the historical approximate-lock mode, which removes local steering authority.
 
 Their effect on path following is indirect: they keep force demands in a region where lateral response is more manageable. The current force-circle implementation shares capacity between x and y. The first uncontrolled straight-line departure occurs while the driver still requests **+5000 N**, so TC is the relevant aid at that event; ABS cannot explain an improvement during positive traction.
 

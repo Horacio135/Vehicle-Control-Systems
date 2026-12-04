@@ -10,6 +10,32 @@ The controller compares requested braking magnitude with the wheel's estimated a
 
 The [initial instantaneous limiter](controlABS_instantaneo.m) is retained as unique developmental code. [Previous-package notes](README.md#section-3) and the recorded comparisons retain their original configuration. Shared dynamics, sensing and other blocks are not copied alongside each ABS version.
 
+
+## Current ABS implementation
+
+The executable [controlABS.m](../../../Current%20State/controlABS.m) receives four wheel requests, controller-prepared `zControl`, parameters and explicit per-wheel memory. Negative force means braking. Positive/zero requests pass through and reset only their channel. Its capacity uses the same quasi-static load-transfer expressions as the [TC derivation](../TC.md#calculation-implemented-in-the-code), but takes the supplied braking factor directly:
+
+$$F_{max,i}=\eta_{brake,i}\mu_i F_{z,i},\qquad
+F_{out,i}=-\min(|F_{request,i}|,a_iF_{max,i})$$
+
+for braking channels. It does not subtract lateral force and does not directly observe wheel slip. Invalid vertical loads raise an error; zero capacity gives zero braking output for that channel. The capacity model is controller-owned, not a hidden read of true tyre memory.
+
+With `c=0.98`, `X=0.80`, the idle phase caps braking at cFmax. Reaching `|Frequest|>=cFmax` sets the release phase at its starting factor c; it does not jump immediately to X. Elapsed phase time drives these linear factors:
+
+| Phase | Factor a_i | Duration |
+|---|---|---:|
+| Release | c − (c−X)t/T_release | 30 ms |
+| Hold | X | 10 ms |
+| Reapply | X + (c−X)t/T_reapply | 60 ms |
+
+Continuing excess demand repeats the nominal 100 ms phase sequence. This is not a universal real ABS frequency. If a smaller negative request remains during a cycle, output is still bounded by that request; modulation memory can continue even when it is not reducing the requested magnitude. A released/nonnegative channel resets immediately. The helper consumes the whole dt across phase boundaries, rather than losing part of a step.
+
+The factor is ramped; absolute force need not be continuous when the request or estimated capacity changes. This is force-command modulation, not a hydraulic-pressure/valve model. Carrying `mem.factor`, `mem.fase` and `mem.tiempoFase` is mandatory during braking. `info.activo` means braking is present; `limitadas` means an actual magnitude reduction, while `modulando` identifies the phase state. They are not interchangeable intervention counts.
+
+The selected portable coordinator combines normal, ESC or emergency braking demands before its **single final ABS call**. Emergency does not bypass this ABS path. Its 150-step synthetic regression checked priority and latch behaviour against the former emergency coordinator; it did not measure a new stopping distance.
+
+The [recorded ABS comparison](../../../Results/Controllers/Modulated_ABS/README.md#section-1) keeps TC on in both cases: 49.250 s with ABS off and 47.294 s with modulation on. The bench comparison to an ideal instantaneous limiter goes the other way for straight stopping distance: 23.164 m with modulation versus 20.696 m with the ideal limiter. These are different comparisons. Neither result supports a universal claim that periodic release always shortens stopping distance. The original source/calibration discussion and dated design decision follow below.
+
 ---
 
 <a id="section-2"></a>
@@ -18,7 +44,7 @@ The [initial instantaneous limiter](controlABS_instantaneo.m) is retained as uni
 
 ### Decision and scope
 
-On 27 November the user approved replacing the instantaneous force limiter with stateful wheel-by-wheel braking modulation, archiving the previous package, then comparing ABS off/on with **TC on in both**. The physical plant and TC remain unchanged. Sensors and EKF equations, sensor noise, R and P0 remain unchanged. The selected working Q is again `diag([.001 .001 .00001 .003 .003].^2)`, following the explicit decision to use the configuration that completes the course while awaiting academic review.
+On 27 November the user approved replacing the instantaneous force limiter with stateful wheel-by-wheel braking modulation, archiving the previous package, then comparing ABS off/on with **TC on in both**. The physical plant and TC remain unchanged. Sensors and EKF equations, sensor noise, R and P0 remain unchanged. The selected working Q is again `diag([.001 .001 .00001 .003 .003].^2)`, following the explicit decision to use the configuration that completes the course at that historical stage. Q/R adjustment was subsequently permitted; Current State records the later selected R=1 setting.
 
 The earlier Q-restoration record is historical. A [restored-Q rerun](../../../Results/Supporting%20Systems/Estimator_Q_Restored/README.md) fails at 6.046 s. The [four-case X/Y-only sweep](../../../Results/Supporting%20Systems/Estimator_Q_XY_Study/README.md#section-1) also fails in every case. This does not establish a unique cause or a minimal successful Q. Q is process uncertainty, distinct from sensor-noise covariance R; no sensor errors were reduced for this update.
 
@@ -40,9 +66,9 @@ For each wheel, retain the existing capacity calculation `Fmax = eta_brake * mu 
 
 | Rebuild duration | 60 ms | Linear 0.80→0.98, normalized slope +3/s |
 
-Persistent excess demand repeats the nominal 100 ms cycle (10 Hz). Each wheel has independent factor, phase and elapsed-time memory. Positive/zero commands pass through and reset that channel; traction or emergency resets the coordinator memory. Emergency retains priority and bypasses ABS/TC. Rear motor force remains equally split, with individual braking commands.
+Persistent excess demand repeats the nominal 100 ms cycle (10 Hz). Each wheel has independent factor, phase and elapsed-time memory. Positive/zero commands pass through and reset that channel. At the original 27 November integration stage emergency bypassed the aids; this was superseded by the shared ABS-in-emergency path described above. Rear motor force remains equally split, with individual braking commands.
 
-`controlABS` now returns `[FxCorregidas, info, mem]` from `(FxSolicitadas,z,p,mem,dt)`. Braking requires explicit carried memory; an old stateless braking call raises an explanatory error. Nonbraking legacy calls remain valid. `controlTotal` carries the memory and reads `p.abs.habilitado`; switching ABS off does not switch TC off. Changes in capacity or driver request can still change absolute output immediately: the ramp is on the normalized factor, not a hydraulic pressure actuator.
+`controlABS` now returns `[FxCorregidas, info, mem]` from `(FxSolicitadas,z,p,mem,dt)`. Braking requires explicit carried memory; an old stateless braking call raises an explanatory error. Nonbraking legacy calls remain valid. The earlier `controlTotal` carried this memory and read `p.abs.habilitado`; the portable coordinator now carries it in its own aid memory and uses its ABS switch. Disabling ABS does not disable TC. Changes in capacity or driver request can still change absolute output immediately: the ramp is on the normalized factor, not a hydraulic pressure actuator.
 
 ### Evidence and calibration limits
 

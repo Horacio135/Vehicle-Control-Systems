@@ -140,7 +140,7 @@ The two cases share all scenario parameters and differ only in ESC use. The unco
 
 Future runs write to `Current State/Resultados/Alce_02_ESC_V1_transiciones_13m_2026-11-28`. Published evidence is stored separately in `PROJECT/Results/ESC_V1_13m`. To reproduce the selected 3D view, open that results directory's `Visualizacion_3D_ESC_V1_13m.m`; it replays the stored data without rerunning the plant.
 
-This adds a dedicated test of `Control/controlESC.m` and `Configuracion/configuracionESC.m`. The default fourteen-corner `controlTotal` loop does not yet call this ESC. Dynamics, longitudinal/lateral controller equations, ABS, TC, sensors, estimator and Q are unchanged.
+At this historical stage, the dedicated test used `Control/controlESC.m` and `Configuracion/configuracionESC.m`; the default fourteen-corner `controlTotal` loop did not yet call that ESC. The test did not alter dynamics, nominal controller equations, ABS/TC, sensors, estimator or Q. This is not the selected portable architecture, which now integrates steering ESC through controlador.m.
 
 ---
 

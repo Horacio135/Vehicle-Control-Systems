@@ -28,6 +28,17 @@ The V9–V12 tracking, planning and visualization work now belongs to [minor imp
 
 No equations were retuned during this reorganization. The selected mixed-demand plant is the already-tested local source used in the 30 November covariance runs. These are model-development and simulation results, not identified real-tyre parameters.
 
+
+## Current implementation and how to read the historical development
+
+The executable physical block is [modeloDinamico.m](../../Current%20State/modeloDinamico.m), with four inputs `z,u,p,dt` and two outputs `z_next,tele`. Its helper laws are local functions in the same file. The primary loop sends four independent wheel-force requests and an equivalent steering angle. The historical two-element total-force interface remains accepted, but is not the selected complete-loop command format.
+
+The 24-element state contains chassis motion/accelerations, retained adhesion/lock slots and four wheel-speed entries. Their physical interpretation depends on the selected branch. Pure rear traction integrates driven-wheel rotation and the longitudinal Magic Formula. Pure braking retains the historical force/lock model; wheel speeds in that branch are reconstructed diagnostics, not a physical-slip ABS feedback model. Mixed driving/braking uses the traction integration with historical braking at the requested wheels. Ackermann and wheel/body transformations remain inside the plant.
+
+Thus Pacejka is not used as a single identified combined-slip model for every axis and braking condition. Lateral capacity remains coupled to longitudinal contact force through the selected saturation law. Demand is converted through the branch's dynamics and limits; it is not assigned directly as transmitted force. Invalid loads and numerical states bound the model's operating domain rather than introducing an unmodelled rollover response.
+
+The sections below retain the derivations, alternatives, reasons for rejection, and evidence from each stage. Statements such as an early two-command interface or an absent controller refer to that named historical stage. The current selected system uses the flat portable core, force-based TC/modulated ABS, steering ESC, sensors and the seven-state estimator. Its no-obstacle 14-corner history was preserved exactly by the portable refactor; this software equivalence does not identify real tyre or suspension parameters.
+
 ---
 
 <a id="section-2"></a>
@@ -368,9 +379,9 @@ The new ay and delta measurements receive Kalman corrections with process uncert
 
 TC acts only on positive rear requests, limiting each to $0.98F_{\max,i}$; the coordinator then applies the smaller corrected value equally to both rear wheels. The earlier instantaneous ABS acted only on negative demands and used $-\min(|F^{\mathrm{req}}_{x,i}|,F_{\max,i})$. The current ABS instead modulates its factor from 0.98 toward 0.80 with release/hold/rebuild memory. Both generations are model-based force controls, not slip regulators, and do not independently request steering correction.
 
-The existing TTC emergency branch has priority and bypasses the ordinary ABS/TC branches as originally specified. Its angle is the nominal steering angle, not an evasive-trajectory law. That priority is preserved, not endorsed as the final safety architecture. The normal saved circuit has no obstacle configured; emergency priority was checked separately at the interface level.
+At the original closure stage, TTC emergency priority bypassed the ordinary ABS/TC branches. The later portable coordinator preserves emergency priority but routes its braking request through the final ABS; TC/ESC are bypassed during emergency. Its angle remains the nominal steering angle, not an evasive-trajectory law. The normal saved circuit has no obstacle configured, so separate interface/regression checks exercise emergency activation.
 
-To preserve all thirteen existing block functions, [external capacity prediction](https://github.com/Horacio135/Vehicle-Control-Systems/blob/56c1c752950ceb414cd42f2c798f8dbec8c28c5f/PROJECT/Current%20State/estimarCapacidadControl.m) computes loads and braking-capacity memory from estimated signals, nominal parameters and previous applied commands. The [adapter](https://github.com/Horacio135/Vehicle-Control-Systems/blob/56c1c752950ceb414cd42f2c798f8dbec8c28c5f/PROJECT/Current%20State/adaptarEntradaControl.m) supplies the legacy twenty-slot input without reading physical tyre memories. Those controller-owned memories are deterministic calculations, not sensors, and receive no direct random noise. The spare lateral-memory slots are reserved constants; they are not estimates of true eta_slip.
+The first closure preserved thirteen existing block functions by adding [external capacity prediction](https://github.com/Horacio135/Vehicle-Control-Systems/blob/56c1c752950ceb414cd42f2c798f8dbec8c28c5f/PROJECT/Current%20State/estimarCapacidadControl.m) and an [adapter](https://github.com/Horacio135/Vehicle-Control-Systems/blob/56c1c752950ceb414cd42f2c798f8dbec8c28c5f/PROJECT/Current%20State/adaptarEntradaControl.m). They calculate loads and braking-capacity memory from estimated signals, nominal parameters and previous commands, then supply the legacy twenty-slot control interface without reading physical tyre memories. These helpers are now local functions inside portable controlador.m; they are not missing standalone runtime files. Controller-owned memories receive no direct random noise. The spare lateral-memory slots remain reserved constants, not estimates of true eta_slip.
 
 Both tracking and speed-profile lookup use estimated position. True state is retained only for sensing, the declared known initial condition and evaluation. An explicitly separate perfect-state reference checks integration without becoming an invisible fallback.
 

@@ -28,7 +28,7 @@ Both complete the route. The controlled run is 1.956 s faster in this seed-1 sim
 
 ![ABS off/on comparison](Circuit_14__Comparacion_ABS_off_on_TC_on_2D_x4_previa.png)
 
-`sinControl` in the MAT file is a retained legacy variable name: it means **ABS off / TC on** here. `conControl` means both on. `pSinABS` and `pConABS` record the switches explicitly. `verificar_resultados.m` checks TC intervention in both and ABS intervention only in the enabled case, and decodes the start, middle and end of both MP4s. Renderers resolve data relative to their own directory.
+`sinControl` in the MAT file is a retained legacy variable name: it means **ABS off / TC on** here. `conControl` means both on. `pSinABS` and `pConABS` record the switches explicitly. `verificar_resultados.m` checks TC intervention in both and ABS intervention only in the enabled case, and decodes the start, middle and end of both MP4s. The original renderers resolved data relative to their then-current directory; recorded source provenance retains those paths.
 
 ## Bench evidence
 
@@ -36,4 +36,4 @@ Both complete the route. The controlled run is 1.956 s faster in this seed-1 sim
 
 ![ABS phase profile](Bench__Perfil_ABS_modulado.png)
 
-Run `Bench/verificar_abs_modulado.m` to exercise the selected package against the preserved `controlABSAnterior.m`. Tests write their outputs beside the script. Recorded labels and MATLAB comments remain Spanish.
+The original benchmark runner was `Bench/verificar_abs_modulado.m`, comparing that stage against `controlABSAnterior.m`. These names identify historical source, not files currently stored beside the flattened artifacts. [Source provenance](../../../Tools/Provenance/README.md) records the clean Git snapshot/retired source locations. The links above provide the recorded numerical evidence; no new bench run is claimed by this documentation update. Recorded labels and MATLAB comments remain Spanish.

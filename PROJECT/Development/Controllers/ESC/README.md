@@ -16,6 +16,31 @@ The selected configuration is steering V1 at ±3°, reduced Q and R=[1 1] before
 
 No abandoned circuit or controller candidate is silently substituted into the selected state. Each retained result identifies its own configuration.
 
+
+## Current selected stability supervisor
+
+The selected [controlESC.m](../../../Current%20State/controlESC.m) consumes the estimated motion, nominal steering, post-TC wheel requests and known route. It returns corrected steering, nonnegative selective-brake magnitudes, memory and diagnostics. The coordinator converts those magnitudes into net wheel requests and applies ABS afterwards; achieved yaw moment is not assumed equal to requested yaw moment.
+
+The reference yaw rate comes from a small-angle bicycle relation, bounded by nominal adhesion:
+
+$$r_{ref,raw}=\frac{\bar v_x\delta_{nom}}{L+K_u\bar v_x^2},\qquad
+K_u=\frac{m}{L}\left(\frac{l_t}{C_{ad}}-\frac{l_d}{C_{at}}\right),\qquad
+|r_{ref,raw}|\leq\frac{0.85\min(\mu_i)g}{\max(\bar v_x,2)}.$$
+
+The implementation filters longitudinal/lateral velocity components and the reference with 80 ms time constants, and measured yaw rate with 30 ms. It compares sideslip to a bounded steady-state bicycle sideslip reference rather than insisting that beta be zero in a curve. Its filtered speed gate is 2 m/s. Hysteresis activates for yaw error above 0.15 rad/s or sideslip-reference error above 5°; it releases when both fall below 0.06 rad/s and 2°.
+
+When needed, seven steering-correction candidates spanning ±3°, plus the current correction when distinct, are evaluated every 10 ms over a 0.30 s approximate prediction. Viable candidates take precedence over lower-cost nonviable candidates. The correction has 50 ms smoothing and a 1.5 rad/s rate limit; the total equivalent angle is still clipped to ±0.5 rad. Predictor equations, feasibility thresholds and research precedents are retained in the implementation/research sections below. The predictor assumes locally fixed forward speed and nominal capacities; it is not a complete plant rollout or a formal guarantee of recovery.
+
+If the selected candidate is not viable and the residual requested moment exceeds 30 Nm, selective braking supports steering. The residual subtracts the predictor's approximate steering-generated moment from the requested yaw correction. For braking magnitude B at wheel i, its wheel-angle-dependent lever arm is
+
+$$\ell_i=y_i\cos\delta_i-x_i\sin\delta_i,\qquad M_{brake,i}=\ell_i B_i.$$
+
+The implementation selects a wheel with the appropriate moment sign, using front candidates for the oversteer/large-sideslip branch and rear candidates otherwise; it prefers the larger effective lever arm and caps the requested braking magnitude at 1800 N. This is the project's selection policy, not a proprietary production ESC law. ABS, saturation and simultaneous tractive demands can reduce or alter the resulting moment.
+
+Steering-only action does not cut traction. Net rear-wheel braking replaces that wheel's positive request; the opposite driven wheel retains 50% of its post-TC demand. Front selective braking does not by itself remove rear drive. Emergency priority is handled outside this ESC. Experimental tractor-support V2 remains a separate block-verified candidate, not the selected supervisor.
+
+Current full-loop evidence uses reduced Q/R=1 and completes in 47.168 s. The original-Q steering trials recorded below are different experiments. Their reported success or failure must not be interpreted as a run of today's selected covariance setting. A completed lap and low CG path error still do not establish full-body clearance or robust recovery in every manoeuvre.
+
 ---
 
 <a id="section-2"></a>
@@ -256,9 +281,9 @@ Completing a lap does not establish absence of cone contact. Corridor departures
 
 ### Reproduction and sources
 
-Run `Ejecutar_pruebas_ESC_direccion_V1` from this experiment folder, or run `Ejecutar_14_curvas_Q_original_ESC.m` inside an individual case. The combined runner copies freshly generated results to the common results folder.
+The historical local runners were named `Ejecutar_pruebas_ESC_direccion_V1` and `Ejecutar_14_curvas_Q_original_ESC.m`. They are not standalone files in this merged documentation folder. The [original-Q recording and metrics](../../../Results/Controllers/ESC_Steering_V1_14/README.md) retain the actual trial settings; public reproduction tools identify the specific source/configuration they restore.
 
-Design precedents and their limits are recorded separately in `Documentacion/Toma_de_decisiones/ESC_Steering_Intervention_Research.md`:
+The design precedents and their limits are retained in the [research section of this same page](#section-3), including:
 
 - Stanford shared-control envelopes: https://ddl.stanford.edu/publications/thesis/shared-vehicle-control-using-safe-driving-envelopes-obstacle-avoidance-and
 
@@ -268,4 +293,4 @@ Design precedents and their limits are recorded separately in `Documentacion/Tom
 
 - Autoware steering controller design: https://autowarefoundation.github.io/autoware_universe/latest/control/autoware_mpc_lateral_controller/
 
-This experiment is not claimed to reproduce any proprietary production algorithm. Publication to GitHub and video rendering are pending a separate request.
+This experiment is not claimed to reproduce any proprietary production algorithm. These were the implementation-record assumptions at the time. The trial recordings are now published as official gallery evidence with their original configurations; publication is no longer pending.
