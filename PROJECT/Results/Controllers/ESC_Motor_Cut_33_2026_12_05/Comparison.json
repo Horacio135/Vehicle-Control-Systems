@@ -1,0 +1,24 @@
+[
+  {
+    "caso": "Anterior: tracción permitida durante frenada delantera ESC",
+    "finalizacion": "Salida: error lateral superior al umbral de 10 m",
+    "tiempo_s": 12.05,
+    "avance_pct": 4.986934225081047,
+    "error_lateral_max_m": 10.01929727147078,
+    "porcentaje_CG_fuera_corredor": 5.061400597411218,
+    "rmse_posicion_estimador_m": 0.32845812860213186,
+    "ESC_freno_s": 5.01,
+    "ESC_direccion_s": 7.852
+  },
+  {
+    "caso": "Experimental: sin tracción durante cualquier frenada ESC",
+    "finalizacion": "Salida: error lateral superior al umbral de 10 m",
+    "tiempo_s": 209.12800000000001,
+    "avance_pct": 97.47611500489002,
+    "error_lateral_max_m": 10.002412072945432,
+    "porcentaje_CG_fuera_corredor": 0.22952230669918233,
+    "rmse_posicion_estimador_m": 0.353810688008476,
+    "ESC_freno_s": 71.43,
+    "ESC_direccion_s": 136.61
+  }
+]

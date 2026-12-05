@@ -1,5 +1,17 @@
 [
   {
+    "id": "esc-motor-cut-33",
+    "path": "PROJECT/Results/Controllers/ESC_Motor_Cut_33_2026_12_05/ESC_motor_cut_33_corners_2D_x1.mp4",
+    "poster": "PROJECT/Results/Controllers/ESC_Motor_Cut_33_2026_12_05/Preview.png",
+    "include": true,
+    "group": "development",
+    "title": "ESC development — motor cut during selective braking, 33 corners",
+    "rationale": "Same Q/R, sensor-noise settings and seed 1. Removing positive motor demand during selective ESC braking extends progress from 4.99% to 97.48%. The run still ends off track at 209.128 s; this is development evidence, not a completed lap or a replacement for the selected current package.",
+    "detail": "Normal speed · actual blue car and orange dotted estimated outline · 20 fps",
+    "size_mib": 34.89,
+    "note_es": "Importante para la explicación del desarrollo del ESC."
+  },
+  {
     "id": "r-sweep-14-temporary",
     "path": "PROJECT/Results/Supporting Systems/R_Sweep_14_2026_12_04/Comparison_2D_x1.mp4",
     "poster": "PROJECT/Results/Supporting Systems/R_Sweep_14_2026_12_04/Preview.png",

@@ -4,7 +4,7 @@
 
 The first official recording is the **33-corner complete loop with noisy sensors, EKF, ABS, TC and ESC**: 191.074 s lap, 0.505 m maximum actual path error and 0.154 m position estimation RMSE. Blue is the actual vehicle and the orange dotted outline is its estimated pose. This is the same video previously offered for temporary access, now promoted to official evidence. [Scope, data and reproduction](../PROJECT/Results/Complete%20Loop/Extreme_33_Corners/README.md#section-1).
 
-There are 19 players: nine official recordings, one temporary trial, one diagnostic and eight historical milestones. Additional recordings remain available through archive links. The perfect-state ESC moose test and fourteen-corner ABS comparisons retain their own configurations. The four additional extreme-circuit videos are linked in the archive rather than expanding the compact featured grid; their captions identify perfect-state inputs explicitly.
+There are 20 players: nine official recordings, one ESC development trial, one temporary trial, one diagnostic and eight historical milestones. Additional recordings remain available through archive links. The perfect-state ESC moose test and fourteen-corner ABS comparisons retain their own configurations. The four additional extreme-circuit videos are linked in the archive rather than expanding the compact featured grid; their captions identify perfect-state inputs explicitly.
 
 The selected reference is now the fourteen-corner complete loop with steering-priority ESC V1, reduced Q and R = diag([1 1].^2), with sensors, estimation, ABS and TC enabled. It completes the lap in 47.168 s. [Configuration, evidence and reproduction](../PROJECT/Results/Complete%20Loop/Selected_14_2026_11_30/README.md). This is a validated reference, not a frozen final release; experimental tractor-support ESC V2 is excluded.
 
@@ -19,3 +19,7 @@ The original-Q steering-priority ESC video and its direct-state counterpart are 
 ## Temporary 4 December R comparison
 
 [Watch the five-car comparison](https://horacio135.github.io/Vehicle-Control-Systems/#r-sweep-14-temporary). Original Q, sigma R from 0.75 to 0.95 in steps of 0.05, seed 1, with the full sensing/estimation and ABS/TC/ESC loop. [Configuration and recorded metrics](../PROJECT/Results/Supporting%20Systems/R_Sweep_14_2026_12_04/README.md).
+
+## ESC motor-cut trial — 5 December
+
+[Watch the 33-corner recording](https://horacio135.github.io/Vehicle-Control-Systems/#esc-motor-cut-33). The experimental coordination change extends progress to 97.48% without completing the lap. [Configuration and comparison](../PROJECT/Results/Controllers/ESC_Motor_Cut_33_2026_12_05/README.md). The gallery includes a Spanish personal annotation requested by the project author; other new documentation is English.

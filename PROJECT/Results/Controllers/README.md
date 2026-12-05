@@ -17,3 +17,5 @@ Controller-specific comparisons, moose manoeuvres, ESC traction coordination and
 - [Temporary_ESC_Steering_Direct_State_14](ESC_Steering_Direct_State_14/README.md)
 
 - [Temporary_ESC_Steering_V1_14](ESC_Steering_V1_14/README.md)
+
+- [ESC motor-cut development trial, 33 corners](ESC_Motor_Cut_33_2026_12_05/README.md)

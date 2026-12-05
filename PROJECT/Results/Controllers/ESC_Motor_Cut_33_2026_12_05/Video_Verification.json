@@ -1,0 +1,62 @@
+{
+  "video": "ESC_motor_cut_33_corners_2D_x1.mp4",
+  "Q": [
+    [
+      0.0064,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0.0064,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      2.5e-09,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0.0001,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0.0001
+    ]
+  ],
+  "R": [
+    [
+      0.7224999999999999,
+      0
+    ],
+    [
+      0,
+      0.7224999999999999
+    ]
+  ],
+  "semilla": 1,
+  "duracion_s": 209.2,
+  "fps": 20,
+  "ancho": 1600,
+  "alto": 950,
+  "repeticion_simulacion": false,
+  "finalizacion": "Salida: error lateral superior al umbral de 10 m",
+  "avance_pct": 97.47611500489002,
+  "publication_encoding": "H.264, CRF 22, yuv420p, faststart; resolution and frame count preserved",
+  "source_sha256": "5ad440e4c75c3c2aa78aff7330f7e41a2572886335b16d477e674826c608af3c",
+  "publication_sha256": "793d7054078b1a274bdd687f7f71b8cb8faf4fd67ce3443c47720e866b263b9c",
+  "decoded_frames": 4184
+}
