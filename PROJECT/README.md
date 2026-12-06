@@ -21,3 +21,5 @@ The repository is the project documentation: no parallel Documentation directory
 Current State deliberately excludes the local 14-corner scenario, LEEME, JSON records and generated outputs. Its core requires an external scenario; see its README before execution. Runtime output is ignored. Historical results retain their original code/settings, and restoration tools pin their source commits. Teaching documents/prose remain excluded; the sole approved native Live Script is project-authored FS_Horacio.
 
 Folder depth is limited to level 3 below PROJECT: for example Development (1) / Controllers (2) / ABS (3). Each topic uses one primary page; historical notes are sections, not README-only subfolders. Nested result cases share a campaign directory and use explicit `case__filename` prefixes, retaining each case's metadata and numerical data.
+
+**Latest experiment:** [ESC V3 activation and motor coordination](Development/Controllers/ESC/README.md#esc-v3-speed-dependent-activation-6-december), with a matched side-by-side 33-corner comparison and consolidated covariance studies. Experimental sources remain in Development; the selected Current State is unchanged.

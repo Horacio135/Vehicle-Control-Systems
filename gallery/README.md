@@ -4,7 +4,7 @@
 
 The first official recording is the **33-corner complete loop with noisy sensors, EKF, ABS, TC and ESC**: 191.074 s lap, 0.505 m maximum actual path error and 0.154 m position estimation RMSE. Blue is the actual vehicle and the orange dotted outline is its estimated pose. This is the same video previously offered for temporary access, now promoted to official evidence. [Scope, data and reproduction](../PROJECT/Results/Complete%20Loop/Extreme_33_Corners/README.md#section-1).
 
-There are 20 players: nine official recordings, one ESC development trial, one temporary trial, one diagnostic and eight historical milestones. Additional recordings remain available through archive links. The perfect-state ESC moose test and fourteen-corner ABS comparisons retain their own configurations. The four additional extreme-circuit videos are linked in the archive rather than expanding the compact featured grid; their captions identify perfect-state inputs explicitly.
+There are 22 players: nine official recordings, two matched ESC-comparison players, one ESC development trial, one temporary trial, one diagnostic and eight historical milestones. Additional recordings remain available through archive links. The perfect-state ESC moose test and fourteen-corner ABS comparisons retain their own configurations. The four additional extreme-circuit videos are linked in the archive rather than expanding the compact featured grid; their captions identify perfect-state inputs explicitly.
 
 The selected reference is now the fourteen-corner complete loop with steering-priority ESC V1, reduced Q and R = diag([1 1].^2), with sensors, estimation, ABS and TC enabled. It completes the lap in 47.168 s. [Configuration, evidence and reproduction](../PROJECT/Results/Complete%20Loop/Selected_14_2026_11_30/README.md). This is a validated reference, not a frozen final release; experimental tractor-support ESC V2 is excluded.
 
@@ -23,3 +23,7 @@ The original-Q steering-priority ESC video and its direct-state counterpart are 
 ## ESC motor-cut trial — 5 December
 
 [Watch the 33-corner recording](https://horacio135.github.io/Vehicle-Control-Systems/#esc-motor-cut-33). The experimental coordination change extends progress to 97.48% without completing the lap. [Configuration and comparison](../PROJECT/Results/Controllers/ESC_Motor_Cut_33_2026_12_05/README.md). The gallery includes a Spanish personal annotation requested by the project author; other new documentation is English.
+
+## Matched fixed-threshold / V3 comparison — 6 December
+
+[Play both videos on one simulation-time clock](https://horacio135.github.io/Vehicle-Control-Systems/#esc-v3-comparison). The fixed source is encoded x2 and slowed to media rate 0.5; V3 is encoded x1 and played at 1.0. Both advance at normal simulation speed. The paired test demonstrates the importance of speed-aware ESC activation in this scenario, while retaining the unchanged brake gate and ±3° steering limit. [Metrics, histories, source and limitations](../PROJECT/Results/Controllers/ESC_V3_Speed_Thresholds_33_2026_12_06/README.md).

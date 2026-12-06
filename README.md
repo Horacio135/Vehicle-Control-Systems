@@ -61,3 +61,7 @@ These are demonstrated academic software capabilities, not experimental calibrat
 The model is an academic simulation, not experimental identification of a physical car. ABS/TC intentionally compare forces. Historical braking and tyre approximations retain their documented limits. Three-dimensional scenes visualize planar physics; corridor containment refers to the CG unless full-body clearance is explicitly tested.
 
 Teaching documents and instructional prose are not distributed. Only permitted code and genuine code comments are retained. Historical scenarios keep their recorded settings and results; changing the selected configuration never relabels an older experiment.
+
+## Latest development evidence — ESC V3
+
+[Compare fixed and speed-dependent activation side by side](https://horacio135.github.io/Vehicle-Control-Systems/#esc-v3-comparison). With identical Q/R, noise settings, seed and motor-cut policy, the variable-threshold trial completes the 33-corner route in 198.912 s with 1.494 m maximum CG error and no CG departures, versus 207.552 s / 6.186 m with fixed thresholds. This demonstrates the importance of the change in this matched scenario; multi-seed robustness and full-body cone clearance remain unverified. [Implementation and decisions](PROJECT/Development/Controllers/ESC/README.md#esc-v3-speed-dependent-activation-6-december) · [Data and reproduction](PROJECT/Results/Controllers/ESC_V3_Speed_Thresholds_33_2026_12_06/README.md). The selected Current State is not replaced.

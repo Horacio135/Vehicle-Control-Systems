@@ -8,16 +8,17 @@ header a{white-space:nowrap;flex-shrink:0}.video-frame{position:relative}
 .play-button{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid #d5e5f2;border-radius:30px;padding:12px 22px;background:#10283ce8;color:white;font:600 14px Segoe UI,Arial,sans-serif;box-shadow:0 3px 15px #0002}
 .play-button:hover{background:#1269ba}.play-button:focus-visible{outline:3px solid #f1aa33;outline-offset:4px}
 @media(max-width:760px){.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat span{font-size:11px}}
-.personal-note{margin-top:16px!important;padding-top:12px;border-top:1px solid #dfd8bf;color:#725411!important;font-size:13px!important;min-height:0!important}.tag.development{color:#694391}</style></head><body>
+.personal-note{margin-top:16px!important;padding-top:12px;border-top:1px solid #dfd8bf;color:#725411!important;font-size:13px!important;min-height:0!important}.tag.development{color:#694391}.pair-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0}.pair-controls button{padding:10px 15px;border:1px solid #b9c9d8;border-radius:6px;background:white;color:#163b5b;font-weight:600}.pair-controls input{vertical-align:middle}.pair-controls output{font-variant-numeric:tabular-nums}.tag.comparison{color:#694391}</style></head><body>
 <header><div class="bar"><div class="brand">VCS / Vehicle Control Systems</div><a href="https://github.com/Horacio135/Vehicle-Control-Systems" target="_blank" rel="noreferrer">Repository ↗</a></div></header>
 <div class="proposal">Simulation evidence · Current results, diagnostics and development history</div>
-<main><div class="eyebrow">Simulation evidence · Updated 5 December 2026</div>
+<main><div class="eyebrow">Simulation evidence · Updated 6 December 2026</div>
 <h1>Simulation video gallery</h1>
 <p class="intro">The official 33-corner complete-loop recording includes noisy sensors, state estimation, ABS, TC and ESC. Compare the actual blue car with its orange dotted estimated footprint. Separate perfect-state moose and fourteen-corner ABS benchmarks retain their own configurations.</p>
 <div class="stats"><div class="stat"><strong>191.074 s</strong><span>33-corner estimated-loop lap</span></div><div class="stat"><strong>0.154 m</strong><span>Position estimation RMSE</span></div><div class="stat"><strong>+0.56%</strong><span>Lap time versus perfect state</span></div></div>
 <p class="mobile-note">Recorded simulation results, not experimental validation. Videos load on demand; no autoplay.</p>
-<nav><a href="#esc-development">ESC development</a><a href="#temporary">Temporary trials</a><a href="#esc-direct-state">Direct-state ESC</a><a href="#esc-steering">Original-Q steering ESC</a><a href="#current">Current results</a><a href="#diagnostic">Diagnostic evidence</a><a href="#history">Development milestones</a><a href="#archive">Full video archive</a></nav>
+<nav><a href="#esc-v3-comparison">ESC threshold comparison</a><a href="#esc-development">ESC development</a><a href="#temporary">Temporary trials</a><a href="#esc-direct-state">Direct-state ESC</a><a href="#esc-steering">Original-Q steering ESC</a><a href="#current">Current results</a><a href="#diagnostic">Diagnostic evidence</a><a href="#history">Development milestones</a><a href="#archive">Full video archive</a></nav>
 
+<section id="esc-v3-comparison"><div class="section-top"><div><h2>Why speed-dependent ESC thresholds matter</h2><p>Same 33-corner circuit, Q/R, sensor-noise settings, seed and motor-cut policy. Left: fixed thresholds. Right: ESC V3. The change reduces maximum lateral CG error from 6.186 m to 1.494 m and eliminates CG departures in this run.</p></div></div><p>This paired experiment demonstrates the importance of speed-aware activation in this scenario. It does not establish robustness across seeds or full-body cone clearance. The brake-feasibility gate and ±3° steering limit remain unchanged.</p><div class="pair-controls"><button id="pair-play">▶ Play both · simulation x1</button><button id="pair-pause">Pause</button><button id="pair-restart">Restart</button><label>Simulation time <input id="pair-time" type="range" min="0" max="207.552" step="0.05" value="0"></label><output id="pair-clock">0.00 s</output></div><p class="mobile-note">The left source recording is x2 and is played at half its encoded speed; the right source is x1. Both therefore advance at the same simulation speed. A finished case freezes at its final pose while the other continues. On small screens the players stack vertically.</p><div class="grid" id="comparison-grid"></div><p><a href="https://github.com/Horacio135/Vehicle-Control-Systems/blob/main/PROJECT/Results/Controllers/ESC_V3_Speed_Thresholds_33_2026_12_06/README.md">Configuration, decision rationale, histories and limits ↗</a></p></section>
 <section id="esc-development"><div class="section-top"><div><h2>ESC development trials</h2><p>Recorded coordination changes and their remaining limitations; separate from the selected reference configuration.</p></div><span class="count">1 development video</span></div><div class="grid" id="development-grid"></div></section>
 <section id="temporary"><div class="section-top"><div><h2>Temporary trials</h2><p>Pending review; these recordings do not replace the selected current configuration.</p></div><span class="count">1 temporary video</span></div><div class="grid" id="temporary-grid"></div></section>
 <section id="esc-direct-state"><div class="section-top"><div><h2>Steering ESC without sensors or estimator</h2><p>Recorded ±3° steering-priority controller with true-state feedback. Normal-speed recording; no estimated outline.</p></div><span class="count">Official recording</span></div><div class="grid" id="direct-state-grid"></div><p><a href="https://github.com/Horacio135/Vehicle-Control-Systems/blob/main/PROJECT/Results/Controllers/ESC_Steering_Direct_State_14/README.md">Read the direct-state comparison and limitations ↗</a></p></section>
@@ -32,6 +33,34 @@ header a{white-space:nowrap;flex-shrink:0}.video-frame{position:relative}
 <script>
 const mediaBase = './';
 const catalogue = [
+  {
+    "id": "esc-v3-fixed",
+    "path": "PROJECT/Results/Controllers/ESC_V3_Speed_Thresholds_33_2026_12_06/Fixed__Simulation_2D.mp4",
+    "poster": "PROJECT/Results/Controllers/ESC_V3_Speed_Thresholds_33_2026_12_06/Fixed__Preview.png",
+    "include": true,
+    "group": "comparison",
+    "title": "Fixed thresholds — same Q/R and motor cut",
+    "rationale": "207.552 s lap; maximum lateral CG error 6.186 m; 1.24% of samples outside the corridor. Entry thresholds remain 0.15 rad/s and 5 degrees.",
+    "detail": "Recorded x2; paired playback slows this video to normal simulation speed",
+    "size_mib": 15.83,
+    "native_factor": 2,
+    "simulation_duration": 207.552,
+    "comparison": "esc-v3"
+  },
+  {
+    "id": "esc-v3-variable",
+    "path": "PROJECT/Results/Controllers/ESC_V3_Speed_Thresholds_33_2026_12_06/V3__Simulation_2D.mp4",
+    "poster": "PROJECT/Results/Controllers/ESC_V3_Speed_Thresholds_33_2026_12_06/V3__Preview.png",
+    "include": true,
+    "group": "comparison",
+    "title": "ESC V3 — speed-dependent thresholds",
+    "rationale": "198.912 s lap; maximum lateral CG error 1.494 m; no CG departures. Parabolic entry thresholds decrease to 0.015 rad/s and 0.5 degrees at 120 km/h.",
+    "detail": "Recorded x1; paired playback uses normal simulation speed",
+    "size_mib": 27.85,
+    "native_factor": 1,
+    "simulation_duration": 198.912,
+    "comparison": "esc-v3"
+  },
   {
     "id": "esc-motor-cut-33",
     "path": "PROJECT/Results/Controllers/ESC_Motor_Cut_33_2026_12_05/ESC_motor_cut_33_corners_2D_x1.mp4",
@@ -468,14 +497,14 @@ function card(item){
  const article=document.createElement('article');article.className='card';article.id=item.id;
  const frame=document.createElement('div');frame.className='video-frame';
  const video=document.createElement('video');video.controls=false;video.preload='none';video.playsInline=true;
- video.poster=mediaBase+encodeURI(item.poster);
+ video.poster=mediaBase+encodeURI(item.poster);if(item.comparison){video.dataset.comparison=item.comparison;video.dataset.factor=item.native_factor;video.dataset.simDuration=item.simulation_duration;}
  const play=document.createElement('button');play.className='play-button';play.textContent='▶  Play video';play.setAttribute('aria-label','Play '+item.title);
- play.addEventListener('click',async()=>{video.src=mediaBase+encodeURI(item.path);video.controls=true;play.remove();try{await video.play();}catch(error){video.setAttribute('aria-label',item.title+' — use the source link if playback is unavailable');}});
+ play.addEventListener('click',async()=>{if(item.comparison){await playComparison();return;}video.src=mediaBase+encodeURI(item.path);video.controls=true;play.remove();try{await video.play();}catch(error){video.setAttribute('aria-label',item.title+' — use the source link if playback is unavailable');}});
  video.setAttribute('aria-label',item.title);video.append('Your browser cannot play this video. Open the source recording.');
- video.addEventListener('play',()=>document.querySelectorAll('video').forEach(other=>{if(other!==video)other.pause();}));
+ video.addEventListener('play',()=>{if(!video.dataset.comparison&&pairState.running)pauseComparison();document.querySelectorAll('video').forEach(other=>{if(other!==video&&!(video.dataset.comparison&&other.dataset.comparison===video.dataset.comparison))other.pause();});});
  frame.append(video,play);article.append(frame);
  const content=document.createElement('div');content.className='card-content';
- const badge=document.createElement('div');badge.className='tag '+item.group;badge.textContent=item.group==='development'?'ESC development trial':item.group==='temporary'?'Temporary · pending review':item.group==='current'?'Official recording':item.group==='diagnostic'?'Diagnostic · previous configuration':'Historical model';
+ const badge=document.createElement('div');badge.className='tag '+item.group;badge.textContent=item.group==='comparison'?'Matched configuration comparison':item.group==='development'?'ESC development trial':item.group==='temporary'?'Temporary · pending review':item.group==='current'?'Official recording':item.group==='diagnostic'?'Diagnostic · previous configuration':'Historical model';
  const title=document.createElement('h3');title.textContent=item.title;
  const desc=document.createElement('p');desc.textContent=item.rationale;
  const detail=document.createElement('div');detail.className='detail';detail.textContent=item.detail+' · '+item.size_mib.toFixed(2)+' MiB';
@@ -483,8 +512,68 @@ function card(item){
  content.append(badge,title,desc,detail,link);if(item.note_es){const note=document.createElement('p');note.className='personal-note';note.lang='es';note.textContent=item.note_es;content.append(note);}article.append(content);return article;
 }
 for(const item of catalogue){
- if(item.include){const parent=item.group==='development'?'development-grid':item.group==='temporary'?'temporary-grid':item.id==='video-33'?'direct-state-grid':item.id==='video-32'?'steering-grid':item.group==='current'?'current-grid':item.group==='diagnostic'?'diagnostic-card':'history-grid';document.getElementById(parent).append(card(item));}
+ if(item.include){const parent=item.group==='comparison'?'comparison-grid':item.group==='development'?'development-grid':item.group==='temporary'?'temporary-grid':item.id==='video-33'?'direct-state-grid':item.id==='video-32'?'steering-grid':item.group==='current'?'current-grid':item.group==='diagnostic'?'diagnostic-card':'history-grid';document.getElementById(parent).append(card(item));}
  else{const entry=document.createElement('article'),link=document.createElement('a'),reason=document.createElement('p');link.href=sourceUrl(item.path);link.textContent=item.title+' ↗';link.target='_blank';link.rel='noreferrer';reason.textContent=item.rationale;entry.append(link,reason);document.getElementById('archive-list').append(entry);}
 }
+// Both sources advance on one simulation-time clock, despite different encodings.
+const pairState={running:false,time:0,startedAt:0,startTime:0,raf:0};
+const pairVideos=()=>Array.from(document.querySelectorAll('video[data-comparison="esc-v3"]'));
+const pairMaximum=207.552;
+function comparisonMediaTime(simTime,factor,simDuration,mediaDuration){
+ return simTime>=simDuration?Math.max(0,mediaDuration-0.01):Math.min(simTime/factor,Math.max(0,mediaDuration-0.01));
+}
+function updateComparison(){
+ document.getElementById('pair-time').value=pairState.time;
+ document.getElementById('pair-clock').textContent=pairState.time.toFixed(2)+' s';
+ for(const video of pairVideos()){
+  if(!Number.isFinite(video.duration))continue;
+  const factor=Number(video.dataset.factor),finished=pairState.time>=Number(video.dataset.simDuration);
+  const target=comparisonMediaTime(pairState.time,factor,Number(video.dataset.simDuration),video.duration);
+  if(Math.abs(video.currentTime-target)>0.25/factor||finished)video.currentTime=target;
+  if(finished)video.pause();
+ }
+}
+function pauseComparison(){
+ if(pairState.running)pairState.time=Math.min(pairMaximum,pairState.startTime+(performance.now()-pairState.startedAt)/1000);
+ pairState.running=false;cancelAnimationFrame(pairState.raf);pairVideos().forEach(v=>v.pause());updateComparison();
+}
+async function loadComparison(){
+ await Promise.all(pairVideos().map(video=>new Promise((resolve,reject)=>{
+  if(video.readyState>=1){resolve();return;}
+  const item=catalogue.find(x=>x.comparison==='esc-v3'&&x.native_factor===Number(video.dataset.factor));
+  video.muted=true;video.preload='metadata';
+  video.addEventListener('loadedmetadata',resolve,{once:true});
+  video.addEventListener('error',()=>reject(new Error('Video could not be loaded')),{once:true});
+  video.src=mediaBase+encodeURI(item.path);video.load();
+ })));
+ document.querySelectorAll('#comparison-grid .play-button').forEach(button=>button.remove());
+}
+async function playComparison(){
+ try{
+  pauseComparison();await loadComparison();
+  if(pairState.time>=pairMaximum)pairState.time=0;
+  updateComparison();
+  document.querySelectorAll('video:not([data-comparison="esc-v3"])').forEach(v=>v.pause());
+  await Promise.all(pairVideos().map(async video=>{
+   video.playbackRate=1/Number(video.dataset.factor);
+   if(pairState.time<Number(video.dataset.simDuration))await video.play();
+  }));
+  pairState.startTime=pairState.time;pairState.startedAt=performance.now();pairState.running=true;
+  function tick(){
+   if(!pairState.running)return;
+   pairState.time=Math.min(pairMaximum,pairState.startTime+(performance.now()-pairState.startedAt)/1000);
+   updateComparison();
+   if(pairState.time>=pairMaximum){pauseComparison();return;}
+   pairState.raf=requestAnimationFrame(tick);
+  }
+  pairState.raf=requestAnimationFrame(tick);
+ }catch(error){pauseComparison();document.getElementById('pair-clock').textContent='Playback unavailable — use the source links.';}
+}
+document.getElementById('pair-play').addEventListener('click',playComparison);
+document.getElementById('pair-pause').addEventListener('click',pauseComparison);
+document.getElementById('pair-restart').addEventListener('click',()=>{pauseComparison();pairState.time=0;updateComparison();});
+document.getElementById('pair-time').addEventListener('input',event=>{pauseComparison();pairState.time=Number(event.target.value);updateComparison();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseComparison();});
+
 if(location.hash){const target=document.getElementById(location.hash.slice(1));if(target)requestAnimationFrame(()=>target.scrollIntoView());}
 </script></body></html>

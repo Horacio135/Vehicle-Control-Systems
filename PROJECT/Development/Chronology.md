@@ -291,3 +291,7 @@ The flat core and external scenario preserve all 30 history fields exactly and t
 The next phase keeps the plant frozen and assembles the block architecture. Yaw reference, estimation signals, wheel-force allocation, actuator limits and coordination must be defined. Slip-based ABS/TCS still require wheel angular speed, radius/inertia and a force–slip law. Slip-angle convention, lock-mode assumptions and adhesion parameters need review/calibration before conclusions are extended to a real vehicle.
 
 This is the historical hand-off, not the current completion checklist. The subsequent block integration, controllers and portable interface are described in the linked development areas.
+
+## Covariance, motor coordination and ESC V3, 4–6 December
+
+Nonmonotonic 33-corner Q/R sweeps prompted checks of estimator/controller interaction. Source/replay audits excluded an unintended portable-control change. Removing positive motor demand during selective braking strongly improved progress. Position Q input `.08` was corrected to `.02`, after which yaw-sigma `.00001` completed CG-contained with motor cut. A matched yaw-sigma `.0001` comparison then introduced speed-dependent entry/release thresholds: V3 completed in 198.912 s with 1.494 m maximum CG error, versus 207.552 s and 6.186 m with fixed thresholds. [Decision, implementation and limitations](Controllers/ESC/README.md#esc-v3-speed-dependent-activation-6-december).

@@ -1,0 +1,3 @@
+﻿caso,finalizacion,tiempo_s,avance_pct,error_lateral_max_m,CG_fuera_pct,rmse_posicion_estimador_m,ESC_freno_s,ESC_direccion_s
+Umbrales fijos y corte motor,Vuelta completada,207.552,100.00011943593435,6.1855701527803335,1.2411227921408405,0.33038639149687926,37.312,66.79
+V3 umbrales variables y corte motor,Vuelta completada,198.912,100.00020553961612,1.494208230239309,0,0.2046557993753313,43.410000000000004,135.286

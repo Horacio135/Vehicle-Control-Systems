@@ -294,3 +294,43 @@ The design precedents and their limits are retained in the [research section of 
 - Autoware steering controller design: https://autowarefoundation.github.io/autoware_universe/latest/control/autoware_mpc_lateral_controller/
 
 This experiment is not claimed to reproduce any proprietary production algorithm. These were the implementation-record assumptions at the time. The trial recordings are now published as official gallery evidence with their original configurations; publication is no longer pending.
+
+## ESC V3: speed-dependent activation, 6 December
+
+The 33-corner investigations distinguished estimator tuning, actuator coordination and activation sensitivity. The portable refactor was audited against its pre-portable source: the steering ESC, ABS/TC, sensing/estimation and coordination logic match after renaming/local helper consolidation. A replay of 6,026 saved control samples gave zero difference. The old successful November 33-corner run used an earlier brake-only/global-traction-cut policy; it is not the same controller configuration as the later steering-priority reference.
+
+Selective braking was not disabled in the failed later trial: over 12.05 s it requested braking for 5.010 s and transmitted a negative tyre force for 5.002 s while the driver still requested acceleration. A representative 1,464 N ESC request became 1,017 N after ABS and only 347 N transmitted at the tyre. Requested yaw moment is therefore not guaranteed realized moment. Cutting positive motor demand during any selective brake application/release extended progress from 4.99% to 97.48% with the then-mistaken `.08` position Q terms. That policy was implemented in a separate experimental coordinator, not silently installed as Current State.
+
+The corrected-Q study subsequently held `[.02 .02 psi .01 .01]` and R sigma `.85`. With motor cut, three psi settings completed; psi `.00001` remained CG-contained. For a matched comparison we retained psi `.0001`, where fixed-threshold control completed with excursions, and changed only activation/hysteresis in V3.
+
+### Threshold law and scope
+
+Let `v` be filtered estimated longitudinal speed in km/h. Define:
+
+```text
+c(v) = 1                                      for v <= 30
+c(v) = 0.1 + 0.9 * ((120 - v) / 90)^2          for 30 < v < 120
+c(v) = 0.1                                    for v >= 120
+```
+
+Entry uses `abs(r_ref-r) > 0.15*c(v)` rad/s **or** `abs(beta-beta_ref) > 5*c(v)` degrees, above the existing 2 m/s minimum speed. Release requires both errors below `0.06*c(v)` rad/s and `2*c(v)` degrees. Scaling release thresholds preserves the original hysteresis ratios. The law is continuous, with a slope change at 30 km/h. It is an initial project calibration, not a Bosch parameter set.
+
+The ±3° steering correction, filters, 0.30 s predictor, candidate scoring and feasibility bounds remain unchanged. Braking still requires an active ESC, no viable steering candidate and residual requested moment above 30 N·m. This is **earlier overall ESC activation**, not a direct rule that brakes at a speed-dependent steering angle. The earlier proposed ±3° to ±0.3° steering-amplitude parabola was not implemented; the user clarified that activation thresholds were the intended variable.
+
+| Speed [km/h] | Yaw-rate entry [rad/s] | Sideslip-error entry [degrees] |
+|---|---:|---:|
+| <=30 | .150 | 5.0 |
+| 60 | .075 | 2.5 |
+| 90 | .030 | 1.0 |
+| >=120 | .015 | .5 |
+
+Bosch describes ESP comparing actual and desired motion, reducing engine power and braking individual wheels when needed: [Bosch Mobility ESP operation](https://www.bosch-mobility.com/en/solutions/braking-systems/electronic-stability-program/). This supports the coordination rationale, not the numerical thresholds or the prototype's steering-first predictor. Earlier intervention can also increase sensitivity to measurement errors; hysteresis, filtered inputs and further seed/manoeuvre tests remain necessary.
+
+### Implementation and evidence
+
+- [controlESC_V3.m](controlESC_V3.m): standalone experimental ESC with dynamic entry/release thresholds and local helpers.
+- [controlador_motor_cut.m](controlador_motor_cut.m): experimental coordinator, removing positive motor-force requests during selective braking/release while retaining negative driver demands and one final ABS stage.
+- [Matched 33-corner results, histories and videos](../../../Results/Controllers/ESC_V3_Speed_Thresholds_33_2026_12_06/README.md): 207.552 to 198.912 s, maximum CG error 6.186 to 1.494 m, CG departures 1.241% to zero, seed 1.
+- [Covariance studies](../../../Results/Supporting%20Systems/Covariance_33_2026_12_06/README.md): unsuccessful and successful settings, with the `.08` to `.02` input correction recorded explicitly.
+
+V3 is verified at the transition speeds and in activation/hysteresis checks. Replaying its first 30 s from recorded measurements reproduces saved forces, steering and estimates exactly. These software/evidence checks do not prove global stability, cone clearance or experimental validity. More active control and a faster lap in one scenario do not alone establish general superiority. V2 continues to identify the separate earlier tractor-support experiment; V3 is the speed-threshold implementation documented here.

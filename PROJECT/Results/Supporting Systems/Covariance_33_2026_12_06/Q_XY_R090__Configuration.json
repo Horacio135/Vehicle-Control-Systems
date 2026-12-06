@@ -1,0 +1,36 @@
+{
+  "Q_sigma_XY": [
+    0.015,
+    0.01,
+    0.005,
+    0.003
+  ],
+  "Q_sigma_resto": [
+    0.005,
+    0.1,
+    0.1
+  ],
+  "R_sigma": [
+    0.9,
+    0.9
+  ],
+  "semilla": 1,
+  "ABS": true,
+  "TC": true,
+  "ESC": true,
+  "sensores_estimador": true,
+  "gps_sigma_real": 0.5,
+  "dt": 0.002,
+  "curvas": 33,
+  "longitud_m": 4908.205,
+  "ancho_m": 6,
+  "velocidad_max_referencia_ms": 40,
+  "horizonte_s": 600,
+  "limite_error_lateral_m": 10,
+  "graficas": false,
+  "videos": false,
+  "criterio": "Vuelta completada según FS_Horacio; porcentaje CG fuera usa |error lateral|>3 m",
+  "motivo_R": "R 0.90 antes del cuadrado logró el mayor avance del barrido previo con Q original y semilla 1.",
+  "fuentes_sin_modificar": true,
+  "published_scope": "Campaign metrics; local media/paths are not part of this configuration record."
+}

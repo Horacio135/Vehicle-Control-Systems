@@ -1,5 +1,33 @@
 [
   {
+    "id": "esc-v3-fixed",
+    "path": "PROJECT/Results/Controllers/ESC_V3_Speed_Thresholds_33_2026_12_06/Fixed__Simulation_2D.mp4",
+    "poster": "PROJECT/Results/Controllers/ESC_V3_Speed_Thresholds_33_2026_12_06/Fixed__Preview.png",
+    "include": true,
+    "group": "comparison",
+    "title": "Fixed thresholds — same Q/R and motor cut",
+    "rationale": "207.552 s lap; maximum lateral CG error 6.186 m; 1.24% of samples outside the corridor. Entry thresholds remain 0.15 rad/s and 5 degrees.",
+    "detail": "Recorded x2; paired playback slows this video to normal simulation speed",
+    "size_mib": 15.83,
+    "native_factor": 2,
+    "simulation_duration": 207.552,
+    "comparison": "esc-v3"
+  },
+  {
+    "id": "esc-v3-variable",
+    "path": "PROJECT/Results/Controllers/ESC_V3_Speed_Thresholds_33_2026_12_06/V3__Simulation_2D.mp4",
+    "poster": "PROJECT/Results/Controllers/ESC_V3_Speed_Thresholds_33_2026_12_06/V3__Preview.png",
+    "include": true,
+    "group": "comparison",
+    "title": "ESC V3 — speed-dependent thresholds",
+    "rationale": "198.912 s lap; maximum lateral CG error 1.494 m; no CG departures. Parabolic entry thresholds decrease to 0.015 rad/s and 0.5 degrees at 120 km/h.",
+    "detail": "Recorded x1; paired playback uses normal simulation speed",
+    "size_mib": 27.85,
+    "native_factor": 1,
+    "simulation_duration": 198.912,
+    "comparison": "esc-v3"
+  },
+  {
     "id": "esc-motor-cut-33",
     "path": "PROJECT/Results/Controllers/ESC_Motor_Cut_33_2026_12_05/ESC_motor_cut_33_corners_2D_x1.mp4",
     "poster": "PROJECT/Results/Controllers/ESC_Motor_Cut_33_2026_12_05/Preview.png",

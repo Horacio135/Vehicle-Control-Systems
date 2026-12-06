@@ -125,3 +125,7 @@ The portable scenario completed in **47.168 s**. All **30 history fields** were 
 Validation used MATLAB R2026a. The core and ten blocks require MATLAB only; the excluded local renderer additionally needs an available MPEG-4 VideoWriter profile. Copy this directory together and supply a compatible scenario. Do not recursively add historical versions to the MATLAB path.
 
 Historical scenario reproduction uses the pinned [pre-portable implementation](https://github.com/Horacio135/Vehicle-Control-Systems/tree/56c1c752950ceb414cd42f2c798f8dbec8c28c5f/PROJECT/Current%20State) through [Tools](../Tools/README.md). Historical results and gallery recordings retain their original code/configuration; the new local render is not silently substituted for them.
+
+## Experimental work after the selected reference
+
+The 6 December [ESC V3](../Development/Controllers/ESC/README.md#esc-v3-speed-dependent-activation-6-december) and motor-cut coordinator remain experimental sources outside this folder. They do not replace this selected portable package. The [matched 33-corner campaign](../Results/Controllers/ESC_V3_Speed_Thresholds_33_2026_12_06/README.md) uses Q `[.02 .02 .0001 .01 .01]` and R `[.85 .85]` before squaring, not this folder's selected 14-corner calibration. Use `runESC33Trial` to assemble either experimental variant without editing this core.

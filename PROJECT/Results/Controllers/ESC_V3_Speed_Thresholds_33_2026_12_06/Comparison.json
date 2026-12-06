@@ -1,0 +1,24 @@
+[
+  {
+    "caso": "Umbrales fijos y corte motor",
+    "finalizacion": "Vuelta completada",
+    "tiempo_s": 207.552,
+    "avance_pct": 100.00011943593435,
+    "error_lateral_max_m": 6.1855701527803335,
+    "CG_fuera_pct": 1.2411227921408405,
+    "rmse_posicion_estimador_m": 0.33038639149687926,
+    "ESC_freno_s": 37.312,
+    "ESC_direccion_s": 66.79
+  },
+  {
+    "caso": "V3 umbrales variables y corte motor",
+    "finalizacion": "Vuelta completada",
+    "tiempo_s": 198.912,
+    "avance_pct": 100.00020553961612,
+    "error_lateral_max_m": 1.494208230239309,
+    "CG_fuera_pct": 0,
+    "rmse_posicion_estimador_m": 0.2046557993753313,
+    "ESC_freno_s": 43.410000000000004,
+    "ESC_direccion_s": 135.286
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "case": "Fixed",
+    "path": "PROJECT/Results/Controllers/ESC_V3_Speed_Thresholds_33_2026_12_06/Fixed__Simulation_2D.mp4",
+    "poster": "PROJECT/Results/Controllers/ESC_V3_Speed_Thresholds_33_2026_12_06/Fixed__Preview.png",
+    "size_mib": 15.83,
+    "native_factor": 2,
+    "simulation_duration": 207.552,
+    "source_sha256": "ea4493a41d1c057a5a80812dd2582c32504f0907e3318fd7d4a382c8277b3745",
+    "publication_sha256": "b7cac4dd63a7a0dbbe684079965317b96a4e807ee3dc5c80047c495f11cb45cd",
+    "decoded_frames": 2077,
+    "playback_duration_s": 103.85,
+    "width": 1600,
+    "height": 950,
+    "fps": 20
+  },
+  {
+    "case": "V3",
+    "path": "PROJECT/Results/Controllers/ESC_V3_Speed_Thresholds_33_2026_12_06/V3__Simulation_2D.mp4",
+    "poster": "PROJECT/Results/Controllers/ESC_V3_Speed_Thresholds_33_2026_12_06/V3__Preview.png",
+    "size_mib": 27.85,
+    "native_factor": 1,
+    "simulation_duration": 198.912,
+    "source_sha256": "6f20aea2a7f8305c3448cf0c0039a366e2fe57ee385c1189c91e814ad0fadc03",
+    "publication_sha256": "cde27180f9cbb379d684bb86bd3fd308fc2fbde3e8cf690cad6f7501bf11e294",
+    "decoded_frames": 3980,
+    "playback_duration_s": 199.0,
+    "width": 1600,
+    "height": 950,
+    "fps": 20
+  }
+]

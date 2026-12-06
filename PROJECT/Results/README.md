@@ -19,3 +19,5 @@ Each experiment keeps its original configuration, metrics, histories and media. 
 | [Shared data](Data/README.md) | Fifty experiment records with identical sampled data stored once |
 
 The selected 14-corner record remains 47.168 s, maximum actual path error 0.360 m and position-estimation RMSE 0.118 m. The portable refactor preserved its history exactly. The excluded local portable scenario/video is not published by this reorganization. The older 33-corner record remains 191.074 s with its own implementation. Completion/CG containment is not full-body cone-clearance or physical validation.
+
+**6 December development evidence:** [matched ESC V3 comparison](Controllers/ESC_V3_Speed_Thresholds_33_2026_12_06/README.md) and [33-corner covariance studies](Supporting%20Systems/Covariance_33_2026_12_06/README.md). These are separate experimental configurations; the selected reference is unchanged.

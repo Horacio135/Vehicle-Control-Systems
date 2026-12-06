@@ -43,3 +43,9 @@ Old verification reports describe the historical clean source snapshot, under To
 `compararCircuito14SinESC` reproduces the 1 December synchronized comparison: direct-state ABS/TC without ESC versus the selected current complete loop, then renders both with native MATLAB VideoWriter.
 
 The current native Live Script exception is limited to the project-authored `Current State/FS_Horacio.mlx`, checked by exact SHA-256 and extracted-text fingerprints. No teacher Live Script is permitted. The new core scenario contract is documented in its README; old reproduction tools do not claim to execute the excluded new scenario.
+
+## Reproduce the 33-corner covariance / ESC V3 campaigns
+
+`runESC33Trial(version,qSigma,rSigma,outputDirectory,seed)` accepts `selective`, `motor_cut` or `V3`, a five-component Q vector and a two-component R vector before squaring. It supplies the retained 33-corner geometry/profile to the unchanged public FS_Horacio core and assembles controller variants in a temporary directory. Default horizon is 600 s; an optional sixth argument sets a shorter horizon for wiring checks. It restores the path and removes the temporary package on return. No teaching Live Script or native experimental package is added to the repository.
+
+The helper produces numerical results, not MP4s. [Matched settings and recorded evidence](../Results/Controllers/ESC_V3_Speed_Thresholds_33_2026_12_06/README.md) and [intermediate covariance campaign specifications](../Results/Supporting%20Systems/Covariance_33_2026_12_06/README.md) identify each version. The native output filename still says Circuito14 even for an external 33-corner route; inspect the saved geometry rather than inferring the route from the filename.
