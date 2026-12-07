@@ -27,3 +27,5 @@ The original-Q steering-priority ESC video and its direct-state counterpart are 
 ## Matched fixed-threshold / V3 comparison — 6 December
 
 [Play both videos on one simulation-time clock](https://horacio135.github.io/Vehicle-Control-Systems/#esc-v3-comparison). The fixed source is encoded x2 and slowed to media rate 0.5; V3 is encoded x1 and played at 1.0. Both advance at normal simulation speed. The paired test demonstrates the importance of speed-aware ESC activation in this scenario, while retaining the unchanged brake gate and ±3° steering limit. [Metrics, histories, source and limitations](../PROJECT/Results/Controllers/ESC_V3_Speed_Thresholds_33_2026_12_06/README.md).
+
+The ESC threshold pair also supports individual playback through each card’s button and native video controls. Both individual and paired playback use normal simulation speed; Play both restores the shared simulation-time clock.
