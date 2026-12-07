@@ -21,3 +21,5 @@ Controller-specific comparisons, moose manoeuvres, ESC traction coordination and
 - [ESC motor-cut development trial, 33 corners](ESC_Motor_Cut_33_2026_12_05/README.md)
 
 - [ESC V3 matched speed-threshold comparison](ESC_V3_Speed_Thresholds_33_2026_12_06/README.md)
+
+- [ESC split-friction ice: curve and latest straight test](ESC_Split_Mu_Ice_2026_12_07/README.md)

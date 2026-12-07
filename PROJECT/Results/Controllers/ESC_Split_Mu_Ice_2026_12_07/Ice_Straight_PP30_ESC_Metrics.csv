@@ -1,0 +1,3 @@
+escenario,ESC,tiempo_s,finalizacion,error_max_m,deriva_max_grados,v_min_kmh,v_max_kmh,ESC_direccion_s,ESC_freno_s,entrada_hielo_s,ultimo_contacto_hielo_s,referencia_kmh,mu_hielo,TC_habilitado,ABS_habilitado,TC_actuacion_s,direccion_nominal_max_grados,direccion_final_max_grados,PP_activacion_s,PP_activacion_distancia_m
+Recta_sin_TC_PP_tras_30m,0,6.998,Horizonte completado,9.69461574612936,89.9641938858385,1.33526619759719,66.6151254358391,0,0,1.618,6.998,126,0.1,0,1,0,28.6478897565412,28.6478897565412,2.33,30.0357875668551
+Recta_sin_TC_PP_tras_30m,1,6.998,Horizonte completado,0.161457972920107,1.2048597895521,17.9979630957745,124.283528573002,2.192,1.626,1.618,3.466,126,0.1,0,1,0,2.98792182474156,2.46741266421433,2.364,30.0298314081204

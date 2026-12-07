@@ -1,0 +1,3 @@
+escenario,ESC,tiempo_s,finalizacion,error_max_m,deriva_max_grados,v_min_kmh,v_max_kmh,ESC_direccion_s,ESC_freno_s,entrada_hielo_s,ultimo_contacto_hielo_s,referencia_kmh,mu_hielo
+Curva_velocidad_constante,0,7.998,Horizonte completado,6.34414535933915,89.9541602962941,3.47613837544393,60.8334803500332,0,0,2.054,4.394,50.4,0.1
+Curva_velocidad_constante,1,7.998,Horizonte completado,0.617552370051056,39.8875696223836,27.5304778487095,51.3846607589478,2.648,1.432,2.054,4.446,50.4,0.1

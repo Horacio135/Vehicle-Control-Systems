@@ -55,6 +55,28 @@
     "size_mib": 1.26
   },
   {
+    "id": "esc-ice-curve",
+    "path": "PROJECT/Results/Controllers/ESC_Split_Mu_Ice_2026_12_07/Ice_Curve_ESC_2D_x1.mp4",
+    "poster": "PROJECT/Results/Controllers/ESC_Split_Mu_Ice_2026_12_07/Ice_Curve_ESC_Preview.png",
+    "include": true,
+    "group": "esc-test",
+    "title": "ESC — one-sided ice in a curve",
+    "rationale": "Orange: ESC off; blue: ESC V3 on. ABS and TC are active in both, without sensors or estimation. A 35 m left curve has ice (mu=0.10) on its outer half. The speed reference stays at 50.4 km/h; actual speed varies. ESC recovers with 0.618 m maximum CG error, but speed falls to 27.5 km/h during correction.",
+    "detail": "Normal speed · 8 s simulation + final hold · spatial wheel-by-wheel contact",
+    "size_mib": 3.1
+  },
+  {
+    "id": "esc-ice-straight-pp30",
+    "path": "PROJECT/Results/Controllers/ESC_Split_Mu_Ice_2026_12_07/Ice_Straight_PP30_ESC_2D_x1.mp4",
+    "poster": "PROJECT/Results/Controllers/ESC_Split_Mu_Ice_2026_12_07/Ice_Straight_PP30_ESC_Preview.png",
+    "include": true,
+    "group": "esc-test",
+    "title": "ESC — split-friction acceleration with tracking restored at 30 m",
+    "rationale": "TC is OFF and ABS ON in both cars. Same 7500 N request with a 3 ms rise: ice on the right (mu=0.10), a deliberately high-grip strip on the left (mu=2.0). Nominal steering is held at zero for 30 m, then Pure Pursuit resumes; ESC may intervene throughout. Maximum CG error: 9.695 m without ESC versus 0.161 m with ESC. No sensors or estimator.",
+    "detail": "Normal speed · 7 s simulation + final hold · orange ESC off, blue ESC V3 on",
+    "size_mib": 1.99
+  },
+  {
     "id": "esc-v3-fixed",
     "path": "PROJECT/Results/Controllers/ESC_V3_Speed_Thresholds_33_2026_12_06/Fixed__Simulation_2D.mp4",
     "poster": "PROJECT/Results/Controllers/ESC_V3_Speed_Thresholds_33_2026_12_06/Fixed__Preview.png",
