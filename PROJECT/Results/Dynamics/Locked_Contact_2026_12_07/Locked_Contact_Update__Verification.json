@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-07",
+  "dissipation_and_budget": "passed",
+  "locked_force_steering_independence": "passed",
+  "mixed_ESC_branch": "passed",
+  "unlocked_100_steps_traction_and_braking": "exact match",
+  "full_histories_slaloms_launch_ABS_on": "exact match",
+  "old_curve_no_ABS": {
+    "caso": "Frenada sin ABS",
+    "tiempo_s": 10,
+    "recorrido_m": 52.97089336399727,
+    "velocidad_final_kmh": 15.35009965520734,
+    "beta_max_grados": 89.86562665213128,
+    "guinada_max_rad_s": 0.31756226214074196,
+    "tiempo_bloqueo_s": 9.988,
+    "detenido": false,
+    "desaceleracion_max_ms2": 14.761472930636899
+  },
+  "new_curve_no_ABS": {
+    "caso": "Frenada sin ABS",
+    "tiempo_s": 1.592,
+    "recorrido_m": 16.102652530296478,
+    "velocidad_final_kmh": 0.35230038942651304,
+    "beta_max_grados": 16.639770277998988,
+    "guinada_max_rad_s": 0.2864119639043244,
+    "tiempo_bloqueo_s": 1.58,
+    "detenido": true,
+    "desaceleracion_max_ms2": 14.758970046834463
+  },
+  "new_straight_no_ABS": {
+    "caso": "100 a 0 | ABS 0",
+    "tiempo_s": 2.214,
+    "recorrido_m": 30.92724910298479,
+    "velocidad_final_kmh": 0.35134522857221906,
+    "beta_max_grados": 0,
+    "guinada_max_rad_s": 0,
+    "tiempo_bloqueo_s": 2.198,
+    "detenido": true,
+    "desaceleracion_max_ms2": 16.12623764413712
+  },
+  "new_straight_ABS": {
+    "caso": "100 a 0 | ABS 1",
+    "tiempo_s": 2.066,
+    "recorrido_m": 28.145893125996672,
+    "velocidad_final_kmh": 0.32112803333912787,
+    "beta_max_grados": 0,
+    "guinada_max_rad_s": 0,
+    "tiempo_bloqueo_s": 0,
+    "detenido": true,
+    "desaceleracion_max_ms2": 15.962697576219043
+  },
+  "note": "Historical law and previous recordings retained. No full-circuit revalidation in this change."
+}

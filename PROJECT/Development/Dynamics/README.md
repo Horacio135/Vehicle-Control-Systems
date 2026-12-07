@@ -217,6 +217,36 @@ At tau=0.01 s, about 95% of the deficit is recovered after 30 ms and 99.3% after
 
 The requested simplified lock mode sets lateral demand to zero, retaining a unit longitudinal factor on the already reduced capacity. It also uses zero force-transform steering angle in that mode, preventing residual `Fx*sin(delta)` steering. Real sliding friction can have a lateral dissipative component: setting all body lateral force to zero is a deliberate approximation, not an isotropic sliding-contact model.
 
+### Immediate subsequent update: locked-contact force direction — 7 December 2026
+
+The preceding law and design explanation are retained as the historical implementation. The following correction is now implemented in [the current physical block](../../Current%20State/modeloDinamico.m), including the braking contacts used by the mixed traction/selective-braking branch. It does not change ABS, TC, ESC, sensing or estimation algorithms.
+
+**Problem observed.** A left-turn braking test without ABS curved artificially to the right and retained lateral speed after longitudinal speed reached zero. Setting the *total* body lateral force to zero had removed dissipative sliding friction as well as steering authority. Meanwhile, applying the entire brake force along negative body X made its direction follow the rotating chassis instead of opposing the actual contact motion. Using only longitudinal wheel speed in the capacity loss also restored adhesion prematurely during sideways sliding. These are limitations of the previous approximation, not effects to present as validated locked-wheel behaviour.
+
+**Updated law.** With a blocked, non-rotating wheel, the contact sliding velocity in body coordinates is
+
+$$\mathbf v_{s,i}=\begin{bmatrix}v_x-r y_i\\v_y+r x_i\end{bmatrix},\qquad s_i=\|\mathbf v_{s,i}\|.$$
+
+The bounded exponential loss now uses this sliding **speed**, rather than the longitudinal component alone:
+
+$$\eta_{\mathrm{lock},i}=0.68+0.32e^{-s_i/15}.$$
+
+The same capacity-memory update, 1.02/0.90 demand hysteresis and loss/recovery/release time constants remain. For each locked contact, let $D_i=\max(0,-F^{\mathrm{req}}_{x,i})$ and $A_i=\min(D_i,\eta_{\mathrm{brake},i}\mu_iF_{z,i})$. Its force is
+
+$$\mathbf F_i^c=-A_i\frac{\mathbf v_{s,i}}{\max(s_i,v_\epsilon)},\qquad v_\epsilon=0.5\ \mathrm{m/s}.$$
+
+The existing velocity-regularization parameter is reused. Above it the force has magnitude $A_i$ and opposes actual contact motion. Below it the force tapers continuously to zero, avoiding division by zero and abrupt sign reversal near rest. This is a dissipative low-speed regularization, not a static-friction or complete standstill model. Its power satisfies $\mathbf F_i^c\cdot\mathbf v_{s,i}\le0$, and the force magnitude cannot exceed the single reduced contact budget. The body lateral component can therefore be nonzero: it resists sideways sliding and is not steering authority restored by the wheel angle. Wheel-frame telemetry is obtained by rotating this actual body force back into the wheel frame; the mixed branch then uses those consistent components.
+
+**Verification and repeated ABS tests.** [The block check](verificarBloqueoDeslizamiento.m) verifies dissipative power, the force budget, independence of locked body force from steering angle and the mixed ESC braking branch. A private replay against the preceding source also gave exact state equality for 100-step unlocked traction/braking checks; complete saved histories of both slaloms, the launch and the ABS-on cases were unchanged. [Recorded checks](../../Results/Dynamics/Locked_Contact_2026_12_07/Locked_Contact_Update__Verification.json), [metrics](../../Results/Dynamics/Locked_Contact_2026_12_07/Locked_Contact_Update__Metrics.csv) and [full histories with parameters](../../Results/Dynamics/Locked_Contact_2026_12_07/Locked_Contact_Update__Results.mat) are retained here. In MATLAB, add this Dynamics directory to the path and run `verificarBloqueoDeslizamiento`; it loads the saved parameter fixture and adds the canonical physical-block directory.
+
+At the common 72 km/h curved-braking start, the unregulated car now stops at 16.103 m in 1.592 s, rather than retaining 15.35 km/h of sideways speed after the previous 10 s run. ABS stops at 15.149 m in 1.524 s. In the 100 km/h straight, stopping distance is 30.927 m without ABS and 28.146 m with ABS (about 9.0% shorter). Stopping means total speed at or below 0.1 m/s; distances include the 20 ms request rise and exclude driver reaction time. Both straight cases retain zero lateral drift. The same seed-free direct-state scenarios, 2 ms integration step, tyre parameters and ABS modulation are used. These are model-consistency checks, not experimental tyre identification or proof of full-loop robustness. Previously published circuit recordings predate this update; the 14-/33-corner full loops have not been revalidated with it.
+
+![Corrected curved braking: common initial state and steering, no sensing or estimation](../../Results/Dynamics/Locked_Contact_2026_12_07/Locked_Contact_Update__Curve.png)
+
+![Repeated 100 km/h straight braking](../../Results/Dynamics/Locked_Contact_2026_12_07/Locked_Contact_Update__Straight.png)
+
+**Requested 2D model-development recordings.** The same direct-state bank also renders [gentle slalom](../../Results/Dynamics/Locked_Contact_2026_12_07/01_Eslalon_suave_2D_x1.mp4), [demanding slalom](../../Results/Dynamics/Locked_Contact_2026_12_07/02_Eslalon_exigente_2D_x1.mp4), [full-demand launch](../../Results/Dynamics/Locked_Contact_2026_12_07/03_Arranque_aceleracion_2D_x1.mp4) and [combined steering/braking](../../Results/Dynamics/Locked_Contact_2026_12_07/04_Giro_frenada_dinamica_2D_x1.mp4). MATLAB VideoWriter produces all four at normal simulation speed and 20 fps. Blue is the original bicycle dynamics and orange the updated four-wheel plant; all driver aids, sensors and estimator are absent. They compare the overall model evolution, including the final power/drive/contact limits, rather than isolating a single tyre parameter.
+
 ### State and plant interface
 
 Moving acceleration and adhesion memories into z made the plant reproducible through four formal inputs and two outputs:

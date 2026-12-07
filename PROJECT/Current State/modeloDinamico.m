@@ -4,7 +4,7 @@ function [z_next,tele]=modeloDinamico(z,u,p,dt)
 % u=[FxTotal;delta] o [FxDI;FxDD;FxTI;FxTD;delta].
 % Lateral de la rama de tracción: rigidez y círculo de la V1, sin Pacejka
 % lateral ni ponderadores combinados de la V2.
-% Frenado histórico de 20 estados, con Ackermann y deriva geométrica corregida.
+% Frenado de 20 estados: bloqueo con rozamiento opuesto al deslizamiento local.
 % Las omega durante frenada son valores cinemáticos de diagnóstico, no una
 % regulación física de deslizamiento de ABS. Es una formulación híbrida.
 validateattributes(z,{'numeric'},{'real','finite','vector','numel',24});
@@ -242,9 +242,11 @@ function [z_next, tele] = pasoFrenadoAnterior(z, u, p, dt)
     freno_suelto_w = (demanda_freno_w == 0);
     bloqueo_w(freno_suelto_w) = false;
 
-    % Assumed locked wheel: sliding speed equals local forward speed.
+    % Bloqueo aproximado: el contacto desliza sin rodadura.
     % Capacity approaches mu_base at low v and mu_min at high v.
-    eta_bloq_vel = p.brake_slide_ratio + (1-p.brake_slide_ratio).*exp(-abs(vxw_local)/p.v_brake_slide);
+    % Rueda bloqueada: el contacto desliza en dos dimensiones, también con vx=0.
+    rapidez_deslizamiento_w = hypot(vxw,vyw);
+    eta_bloq_vel = p.brake_slide_ratio + (1-p.brake_slide_ratio).*exp(-rapidez_deslizamiento_w/p.v_brake_slide);
     eta_brake_obj = ones(1,4);
     eta_brake_obj(bloqueo_w) = eta_bloq_vel(bloqueo_w);
 
@@ -269,7 +271,7 @@ Fmax_w = eta_brake .* Fmax_peak_w;
 
 % Extension of the existing lock mode (simplified model):
 % unit longitudinal factor: preserves the calculated mu_eff*Fz limit.
-% zero lateral factor: removes Fy demand BEFORE circle saturation.
+% El factor lateral anula solo la demanda elástica; después se calcula el rozamiento.
 factor_x_bloqueo = ones(1,4);
 factor_y_bloqueo = double(~bloqueo_w);
 Fyw = factor_y_bloqueo .* Fyw;
@@ -321,14 +323,22 @@ Fyw = lambda_w .* Fyw;
     % Rear lateral-force reduction
     Fyw(3:4) = eta_slip(3:4) .* Fyw(3:4);
 
-    % In lock mode, braking acts exclusively along CHASSIS X.
-    % Removing only local Fy would still allow steering through Fx*sin(delta).
-    % Outside lock mode, retain the original transformation.
-    % This is a simplified restriction, not isotropic locked-wheel friction.
+    % Fuera del bloqueo se conserva la transformación de fuerzas original.
     delta_fuerza_w = delta_w;
-    delta_fuerza_w(bloqueo_w) = 0;
     Fxw_chasis = Fxw .* cos(delta_fuerza_w) - Fyw .* sin(delta_fuerza_w);
     Fyw_chasis = Fxw .* sin(delta_fuerza_w) + Fyw .* cos(delta_fuerza_w);
+    % Bloqueo: sin fuerza elástica de guiado; sí rozamiento contra la velocidad
+    % real de cada contacto. Se conserva un único presupuesto mu_eff*Fz.
+    % La regularización existente evita singularidad y oscilación al detenerse.
+    if any(bloqueo_w)
+        magnitud_bloqueo = min(demanda_freno_w,Fmax_w);
+        denominador = max(rapidez_deslizamiento_w,p.pacejka.velocidadRegularizacion);
+        Fxw_chasis(bloqueo_w) = -magnitud_bloqueo(bloqueo_w).*vxw(bloqueo_w)./denominador(bloqueo_w);
+        Fyw_chasis(bloqueo_w) = -magnitud_bloqueo(bloqueo_w).*vyw(bloqueo_w)./denominador(bloqueo_w);
+        % La telemetría y la rama mixta reciben componentes en ejes de rueda.
+        Fxw(bloqueo_w) = Fxw_chasis(bloqueo_w).*cos(delta_w(bloqueo_w)) + Fyw_chasis(bloqueo_w).*sin(delta_w(bloqueo_w));
+        Fyw(bloqueo_w) = -Fxw_chasis(bloqueo_w).*sin(delta_w(bloqueo_w)) + Fyw_chasis(bloqueo_w).*cos(delta_w(bloqueo_w));
+    end
 
     % Resultant forces and moment
     SumFx = sum(Fxw_chasis); % Total longitudinal force
