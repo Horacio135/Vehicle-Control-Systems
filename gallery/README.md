@@ -1,14 +1,14 @@
 # Simulation video gallery
 
-[Watch the gallery](https://horacio135.github.io/Vehicle-Control-Systems/#current).
+[Watch the gallery](https://horacio135.github.io/Vehicle-Control-Systems/).
 
-The first official recording is the **33-corner complete loop with noisy sensors, EKF, ABS, TC and ESC**: 191.074 s lap, 0.505 m maximum actual path error and 0.154 m position estimation RMSE. Blue is the actual vehicle and the orange dotted outline is its estimated pose. This is the same video previously offered for temporary access, now promoted to official evidence. [Scope, data and reproduction](../PROJECT/Results/Complete%20Loop/Extreme_33_Corners/README.md#section-1).
+The **33-corner complete loop with noisy sensors, EKF, ABS, TC and ESC** records: 191.074 s lap, 0.505 m maximum actual path error and 0.154 m position estimation RMSE. Blue is the actual vehicle and the orange dotted outline is its estimated pose. This is the same video previously offered for temporary access, now promoted to official evidence. [Scope, data and reproduction](../PROJECT/Results/Complete%20Loop/Extreme_33_Corners/README.md#section-1).
 
-There are 29 players: seven component-test recordings, nine official recordings, two matched ESC-comparison players, one ESC development trial, one temporary trial, one diagnostic and eight historical milestones. Additional recordings remain available through archive links. The perfect-state ESC moose test and fourteen-corner ABS comparisons retain their own configurations. The four additional extreme-circuit videos are linked in the archive rather than expanding the compact featured grid; their captions identify perfect-state inputs explicitly.
+The page runs from earliest development at the top to latest validation at the bottom. Its 29 players and 19 additional source recordings are placed in chronological stages. Historical, diagnostic, official and temporary badges describe status, not page order; source-only recordings appear in expandable lists at their own stage. The synchronized ESC V3 pair remains together. No video has been removed or relabelled as a newer model. The perfect-state ESC moose test and fourteen-corner ABS comparisons retain their own configurations. The four additional extreme-circuit videos are linked in the archive rather than expanding the compact featured grid; their captions identify perfect-state inputs explicitly.
 
 The selected reference is now the fourteen-corner complete loop with steering-priority ESC V1, reduced Q and R = diag([1 1].^2), with sensors, estimation, ABS and TC enabled. It completes the lap in 47.168 s. [Configuration, evidence and reproduction](../PROJECT/Results/Complete%20Loop/Selected_14_2026_11_30/README.md). This is a validated reference, not a frozen final release; experimental tractor-support ESC V2 is excluded.
 
-Edit `catalog.json` and synchronize the embedded catalogue in `index.html`; run `python gallery/build_gallery.py`. The existing workflow validates and deploys media to GitHub Pages. Videos load only after Play is clicked. Publishing or rendering does not alter any dynamics/controller equations.
+Edit `catalog.json` and synchronize the embedded catalogue in `index.html`; maintain `development_order`, `stage` and `container`, then run `python gallery/build_gallery.py`. The build checks sequential development order and valid stage containers. The existing workflow validates and deploys media to GitHub Pages. Videos load only after Play is clicked. Publishing or rendering does not alter any dynamics/controller equations.
 
 ## Official 1 December comparison
 
@@ -37,3 +37,21 @@ The new sections group [two dynamics tests](https://horacio135.github.io/Vehicle
 ## ESC ice tests — 7 December
 
 [Watch the new ESC tests section](https://horacio135.github.io/Vehicle-Control-Systems/#esc-tests). The curve recording retains ABS and TC on in both cars, with a constant speed reference. The latest straight recording has TC off, nominal steering held at zero for 30 m, then Pure Pursuit restored. Both compare ESC V3 off/on and exclude sensing/estimation. [Configurations, metrics and limitations](../PROJECT/Results/Controllers/ESC_Split_Mu_Ice_2026_12_07/README.md). These are official gallery recordings, not temporary entries; they do not change the selected Current State.
+
+## Chronological presentation
+
+1. Early V5 dynamics and V8–V12 tracking/planning.
+2. Modular ABS/TC integration and longitudinal Pacejka.
+3. First failed sensing/estimation loop, then reduced-Q improvement.
+4. ABS/TC functional-boundary test and modulated ABS.
+5. First selective-braking ESC and 33-corner integration.
+6. Steering-priority ESC, covariance studies and selected November reference.
+7. The 1 December direct-state/complete-loop comparison.
+8. The 4–5 December covariance and motor-coordination trials.
+9. The 6 December matched fixed-threshold/V3 pair.
+10. The 7 December final-plant dynamics comparisons.
+11. The final-model combined-steering/braking test.
+12. The latest TC standing-start and tight-turn tests.
+13. The latest one-sided-ice ESC curve and straight tests.
+
+Early recordings without a documented calendar date follow development stage rather than an invented date. Later comparisons against the original bicycle stay with their final-model validation campaign. Existing section and recording anchors remain available; old general archive links lead to the earliest stage, with source recordings distributed throughout the chronology. The selected Current State is not promoted or replaced by this presentation change.
