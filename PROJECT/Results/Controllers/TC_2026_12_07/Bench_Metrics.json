@@ -1,0 +1,26 @@
+[
+  {
+    "caso": "Arranque TC 0",
+    "duracion_s": 5,
+    "velocidad_inicial_ms": 0,
+    "velocidad_final_ms": 25.963245460532512,
+    "recorrido_m": 53.33555998349584,
+    "tiempo_hasta_10_ms_s": 2.6399999999999997,
+    "distancia_hasta_10_ms_m": 11.265220211981491,
+    "deriva_max_grados": 0,
+    "kappa_trasera_max": 35.15021236748105,
+    "TC_limitando_s": 0
+  },
+  {
+    "caso": "Arranque TC 1",
+    "duracion_s": 5,
+    "velocidad_inicial_ms": 0,
+    "velocidad_final_ms": 32.42802449831886,
+    "recorrido_m": 89.37212788111621,
+    "tiempo_hasta_10_ms_s": 1.288,
+    "distancia_hasta_10_ms_m": 6.471314871056514,
+    "deriva_max_grados": 0,
+    "kappa_trasera_max": 0.08277363698361284,
+    "TC_limitando_s": 4.994
+  }
+]

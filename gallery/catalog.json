@@ -1,5 +1,60 @@
 [
   {
+    "id": "dynamics-demanding-slalom",
+    "path": "PROJECT/Results/Dynamics/Locked_Contact_2026_12_07/02_Eslalon_exigente_2D_x1.mp4",
+    "poster": "PROJECT/Results/Dynamics/Locked_Contact_2026_12_07/02_Eslalon_exigente_2D_x1_Preview.png",
+    "include": true,
+    "group": "dynamics-test",
+    "title": "Dynamics — demanding slalom",
+    "rationale": "Original bicycle model versus the updated four-wheel plant, with identical open steering and zero driving demand. The 90 km/h entry exposes load-transfer and contact-force effects; no ABS, TC, ESC, sensors or estimator.",
+    "detail": "Normal speed · 7 s manoeuvre · blue bicycle, orange four-wheel dynamics",
+    "size_mib": 0.66
+  },
+  {
+    "id": "dynamics-launch",
+    "path": "PROJECT/Results/Dynamics/Locked_Contact_2026_12_07/03_Arranque_aceleracion_2D_x1.mp4",
+    "poster": "PROJECT/Results/Dynamics/Locked_Contact_2026_12_07/03_Arranque_aceleracion_2D_x1_Preview.png",
+    "include": true,
+    "group": "dynamics-test",
+    "title": "Dynamics — full-demand acceleration",
+    "rationale": "Original bicycle model versus updated four-wheel dynamics from rest under the same 5000 N request. The comparison includes rear-wheel drive, wheel rotation, longitudinal Pacejka and the final power limit; it does not isolate a single change. All driver aids and sensing/estimation are absent.",
+    "detail": "Normal speed · 5 s launch · blue bicycle, orange four-wheel dynamics",
+    "size_mib": 0.4
+  },
+  {
+    "id": "dynamics-turn-braking",
+    "path": "PROJECT/Results/Dynamics/Locked_Contact_2026_12_07/04_Giro_frenada_dinamica_2D_x1.mp4",
+    "poster": "PROJECT/Results/Dynamics/Locked_Contact_2026_12_07/04_Giro_frenada_dinamica_2D_x1_Preview.png",
+    "include": true,
+    "group": "abs-test",
+    "title": "ABS development — combined steering and braking",
+    "rationale": "Original bicycle model versus updated four-wheel dynamics under the same steering and sudden braking request. This demonstrates the plant behaviour supporting ABS development: ABS is OFF in both models, so this is not an ABS on/off controller comparison.",
+    "detail": "Normal speed · 3.5 s manoeuvre · blue bicycle, orange four-wheel dynamics",
+    "size_mib": 0.34
+  },
+  {
+    "id": "tc-tight-turn",
+    "path": "PROJECT/Results/Controllers/TC_2026_12_07/TC_radio6_2D_x1.mp4",
+    "poster": "PROJECT/Results/Controllers/TC_2026_12_07/TC_radio6_2D_x1_Preview.png",
+    "include": true,
+    "group": "tc-test",
+    "title": "TC — full acceleration with a 6 m steering radius",
+    "rationale": "Orange: TC off; blue: TC on. Both start at 2 m/s, share the first 4 m, then receive the same 5000 N request for 3 s with steering fixed at 14.31 degrees. The geometric radius is 6 m; actual trajectories evolve freely. No ABS, ESC, sensors, estimator or Pure Pursuit.",
+    "detail": "Normal speed · 20 fps · actual body and wheel orientation, slip and force telemetry",
+    "size_mib": 1.84
+  },
+  {
+    "id": "tc-standing-start",
+    "path": "PROJECT/Results/Controllers/TC_2026_12_07/TC_arranque_2D_x1.mp4",
+    "poster": "PROJECT/Results/Controllers/TC_2026_12_07/TC_arranque_2D_x1_Preview.png",
+    "include": true,
+    "group": "tc-test",
+    "title": "TC — standing-start comparison",
+    "rationale": "Orange: TC off; blue: TC on. Same 5000 N request, straight steering and equal rear-wheel drive for 5 s. Time to 10 m/s: 2.640 s without TC and 1.288 s with TC. No ABS, ESC, sensors or estimator.",
+    "detail": "Normal speed · 20 fps · overview and two close views with synchronized telemetry",
+    "size_mib": 1.26
+  },
+  {
     "id": "esc-v3-fixed",
     "path": "PROJECT/Results/Controllers/ESC_V3_Speed_Thresholds_33_2026_12_06/Fixed__Simulation_2D.mp4",
     "poster": "PROJECT/Results/Controllers/ESC_V3_Speed_Thresholds_33_2026_12_06/Fixed__Preview.png",

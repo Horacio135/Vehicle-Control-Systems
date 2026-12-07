@@ -1,0 +1,26 @@
+[
+  {
+    "archivo": "TC_radio6_2D_x1.mp4",
+    "fotogramas": 102,
+    "duracion_s": 5.1,
+    "fps": 20.0,
+    "resolucion": [
+      2000,
+      1252
+    ],
+    "bytes": 1931090,
+    "sha256": "358fd34d17872c4b660df54d930c77ad9f526b9543e252a363e792aac3d7975e"
+  },
+  {
+    "archivo": "TC_arranque_2D_x1.mp4",
+    "fotogramas": 101,
+    "duracion_s": 5.05,
+    "fps": 20.0,
+    "resolucion": [
+      2000,
+      1252
+    ],
+    "bytes": 1316227,
+    "sha256": "fae81c76b85d7b8cf085674ea0dfd8d59cfa4e7a7efe3ab04e7bd83e217308b7"
+  }
+]

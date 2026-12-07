@@ -11,13 +11,16 @@ header a{white-space:nowrap;flex-shrink:0}.video-frame{position:relative}
 .personal-note{margin-top:16px!important;padding-top:12px;border-top:1px solid #dfd8bf;color:#725411!important;font-size:13px!important;min-height:0!important}.tag.development{color:#694391}.pair-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0}.pair-controls button{padding:10px 15px;border:1px solid #b9c9d8;border-radius:6px;background:white;color:#163b5b;font-weight:600}.pair-controls input{vertical-align:middle}.pair-controls output{font-variant-numeric:tabular-nums}.tag.comparison{color:#694391}</style></head><body>
 <header><div class="bar"><div class="brand">VCS / Vehicle Control Systems</div><a href="https://github.com/Horacio135/Vehicle-Control-Systems" target="_blank" rel="noreferrer">Repository ↗</a></div></header>
 <div class="proposal">Simulation evidence · Current results, diagnostics and development history</div>
-<main><div class="eyebrow">Simulation evidence · Updated 6 December 2026</div>
+<main><div class="eyebrow">Simulation evidence · Updated 7 December 2026</div>
 <h1>Simulation video gallery</h1>
 <p class="intro">The official 33-corner complete-loop recording includes noisy sensors, state estimation, ABS, TC and ESC. Compare the actual blue car with its orange dotted estimated footprint. Separate perfect-state moose and fourteen-corner ABS benchmarks retain their own configurations.</p>
 <div class="stats"><div class="stat"><strong>191.074 s</strong><span>33-corner estimated-loop lap</span></div><div class="stat"><strong>0.154 m</strong><span>Position estimation RMSE</span></div><div class="stat"><strong>+0.56%</strong><span>Lap time versus perfect state</span></div></div>
 <p class="mobile-note">Recorded simulation results, not experimental validation. Videos load on demand; no autoplay.</p>
-<nav><a href="#esc-v3-comparison">ESC threshold comparison</a><a href="#esc-development">ESC development</a><a href="#temporary">Temporary trials</a><a href="#esc-direct-state">Direct-state ESC</a><a href="#esc-steering">Original-Q steering ESC</a><a href="#current">Current results</a><a href="#diagnostic">Diagnostic evidence</a><a href="#history">Development milestones</a><a href="#archive">Full video archive</a></nav>
+<nav><a href="#dynamics-tests">Dynamics tests</a><a href="#abs-tests">ABS tests</a><a href="#tc-tests">TC tests</a><a href="#esc-v3-comparison">ESC threshold comparison</a><a href="#esc-development">ESC development</a><a href="#temporary">Temporary trials</a><a href="#esc-direct-state">Direct-state ESC</a><a href="#esc-steering">Original-Q steering ESC</a><a href="#current">Current results</a><a href="#diagnostic">Diagnostic evidence</a><a href="#history">Development milestones</a><a href="#archive">Full video archive</a></nav>
 
+<section id="dynamics-tests"><div class="section-top"><div><h2>Dynamics tests</h2><p>Original bicycle dynamics versus the updated four-wheel plant. Identical driver demands expose changes in physical modelling; all driver aids, sensors and estimation are disabled.</p></div><span class="count">2 videos</span></div><div class="grid" id="dynamics-test-grid"></div></section>
+<section id="abs-tests"><div class="section-top"><div><h2>ABS tests — braking behaviour</h2><p>Combined steering and braking as a physical-model test supporting ABS development. This recording compares two plants with ABS disabled; it does not compare the ABS controller on and off.</p></div><span class="count">1 video</span></div><div class="grid" id="abs-test-grid"></div></section>
+<section id="tc-tests"><div class="section-top"><div><h2>TC tests</h2><p>Direct-state comparisons with TC off and on. Both use the same nominal driving and steering requests, equal rear-wheel drive and no ABS or ESC. Sensors and estimation are excluded.</p></div><span class="count">2 videos</span></div><div class="grid" id="tc-test-grid"></div><p class="mobile-note">Extreme-spin slip values are affected by the plant's low-speed regularization and nonnegative longitudinal-speed clamp; these trials are numerical development evidence.</p><p><a href="https://github.com/Horacio135/Vehicle-Control-Systems/blob/main/PROJECT/Results/Controllers/TC_2026_12_07/README.md">TC configurations, metrics and scope ↗</a></p></section>
 <section id="esc-v3-comparison"><div class="section-top"><div><h2>Why speed-dependent ESC thresholds matter</h2><p>Same 33-corner circuit, Q/R, sensor-noise settings, seed and motor-cut policy. Left: fixed thresholds. Right: ESC V3. The change reduces maximum lateral CG error from 6.186 m to 1.494 m and eliminates CG departures in this run.</p></div></div><p>This paired experiment demonstrates the importance of speed-aware activation in this scenario. It does not establish robustness across seeds or full-body cone clearance. The brake-feasibility gate and ±3° steering limit remain unchanged.</p><div class="pair-controls"><button id="pair-play">▶ Play both · simulation x1</button><button id="pair-pause">Pause</button><button id="pair-restart">Restart</button><label>Simulation time <input id="pair-time" type="range" min="0" max="207.552" step="0.05" value="0"></label><output id="pair-clock">0.00 s</output></div><p class="mobile-note">The left source recording is x2 and is played at half its encoded speed; the right source is x1. Both therefore advance at the same simulation speed. A finished case freezes at its final pose while the other continues. Use each card’s Play individually button for independent playback with native pause, seek and fullscreen controls. Play both returns to the shared clock. On small screens the players stack vertically.</p><div class="grid" id="comparison-grid"></div><p><a href="https://github.com/Horacio135/Vehicle-Control-Systems/blob/main/PROJECT/Results/Controllers/ESC_V3_Speed_Thresholds_33_2026_12_06/README.md">Configuration, decision rationale, histories and limits ↗</a></p></section>
 <section id="esc-development"><div class="section-top"><div><h2>ESC development trials</h2><p>Recorded coordination changes and their remaining limitations; separate from the selected reference configuration.</p></div><span class="count">1 development video</span></div><div class="grid" id="development-grid"></div></section>
 <section id="temporary"><div class="section-top"><div><h2>Temporary trials</h2><p>Pending review; these recordings do not replace the selected current configuration.</p></div><span class="count">1 temporary video</span></div><div class="grid" id="temporary-grid"></div></section>
@@ -33,6 +36,61 @@ header a{white-space:nowrap;flex-shrink:0}.video-frame{position:relative}
 <script>
 const mediaBase = './';
 const catalogue = [
+  {
+    "id": "dynamics-demanding-slalom",
+    "path": "PROJECT/Results/Dynamics/Locked_Contact_2026_12_07/02_Eslalon_exigente_2D_x1.mp4",
+    "poster": "PROJECT/Results/Dynamics/Locked_Contact_2026_12_07/02_Eslalon_exigente_2D_x1_Preview.png",
+    "include": true,
+    "group": "dynamics-test",
+    "title": "Dynamics — demanding slalom",
+    "rationale": "Original bicycle model versus the updated four-wheel plant, with identical open steering and zero driving demand. The 90 km/h entry exposes load-transfer and contact-force effects; no ABS, TC, ESC, sensors or estimator.",
+    "detail": "Normal speed · 7 s manoeuvre · blue bicycle, orange four-wheel dynamics",
+    "size_mib": 0.66
+  },
+  {
+    "id": "dynamics-launch",
+    "path": "PROJECT/Results/Dynamics/Locked_Contact_2026_12_07/03_Arranque_aceleracion_2D_x1.mp4",
+    "poster": "PROJECT/Results/Dynamics/Locked_Contact_2026_12_07/03_Arranque_aceleracion_2D_x1_Preview.png",
+    "include": true,
+    "group": "dynamics-test",
+    "title": "Dynamics — full-demand acceleration",
+    "rationale": "Original bicycle model versus updated four-wheel dynamics from rest under the same 5000 N request. The comparison includes rear-wheel drive, wheel rotation, longitudinal Pacejka and the final power limit; it does not isolate a single change. All driver aids and sensing/estimation are absent.",
+    "detail": "Normal speed · 5 s launch · blue bicycle, orange four-wheel dynamics",
+    "size_mib": 0.4
+  },
+  {
+    "id": "dynamics-turn-braking",
+    "path": "PROJECT/Results/Dynamics/Locked_Contact_2026_12_07/04_Giro_frenada_dinamica_2D_x1.mp4",
+    "poster": "PROJECT/Results/Dynamics/Locked_Contact_2026_12_07/04_Giro_frenada_dinamica_2D_x1_Preview.png",
+    "include": true,
+    "group": "abs-test",
+    "title": "ABS development — combined steering and braking",
+    "rationale": "Original bicycle model versus updated four-wheel dynamics under the same steering and sudden braking request. This demonstrates the plant behaviour supporting ABS development: ABS is OFF in both models, so this is not an ABS on/off controller comparison.",
+    "detail": "Normal speed · 3.5 s manoeuvre · blue bicycle, orange four-wheel dynamics",
+    "size_mib": 0.34
+  },
+  {
+    "id": "tc-tight-turn",
+    "path": "PROJECT/Results/Controllers/TC_2026_12_07/TC_radio6_2D_x1.mp4",
+    "poster": "PROJECT/Results/Controllers/TC_2026_12_07/TC_radio6_2D_x1_Preview.png",
+    "include": true,
+    "group": "tc-test",
+    "title": "TC — full acceleration with a 6 m steering radius",
+    "rationale": "Orange: TC off; blue: TC on. Both start at 2 m/s, share the first 4 m, then receive the same 5000 N request for 3 s with steering fixed at 14.31 degrees. The geometric radius is 6 m; actual trajectories evolve freely. No ABS, ESC, sensors, estimator or Pure Pursuit.",
+    "detail": "Normal speed · 20 fps · actual body and wheel orientation, slip and force telemetry",
+    "size_mib": 1.84
+  },
+  {
+    "id": "tc-standing-start",
+    "path": "PROJECT/Results/Controllers/TC_2026_12_07/TC_arranque_2D_x1.mp4",
+    "poster": "PROJECT/Results/Controllers/TC_2026_12_07/TC_arranque_2D_x1_Preview.png",
+    "include": true,
+    "group": "tc-test",
+    "title": "TC — standing-start comparison",
+    "rationale": "Orange: TC off; blue: TC on. Same 5000 N request, straight steering and equal rear-wheel drive for 5 s. Time to 10 m/s: 2.640 s without TC and 1.288 s with TC. No ABS, ESC, sensors or estimator.",
+    "detail": "Normal speed · 20 fps · overview and two close views with synchronized telemetry",
+    "size_mib": 1.26
+  },
   {
     "id": "esc-v3-fixed",
     "path": "PROJECT/Results/Controllers/ESC_V3_Speed_Thresholds_33_2026_12_06/Fixed__Simulation_2D.mp4",
@@ -504,7 +562,7 @@ function card(item){
  video.addEventListener('play',()=>{if((!video.dataset.comparison||pairState.mode!=='paired')&&pairState.running)pauseComparison();document.querySelectorAll('video').forEach(other=>{if(other!==video&&!(pairState.mode==='paired'&&video.dataset.comparison&&other.dataset.comparison===video.dataset.comparison))other.pause();});});
  frame.append(video,play);article.append(frame);
  const content=document.createElement('div');content.className='card-content';
- const badge=document.createElement('div');badge.className='tag '+item.group;badge.textContent=item.group==='comparison'?'Matched configuration comparison':item.group==='development'?'ESC development trial':item.group==='temporary'?'Temporary · pending review':item.group==='current'?'Official recording':item.group==='diagnostic'?'Diagnostic · previous configuration':'Historical model';
+ const badge=document.createElement('div');badge.className='tag '+item.group;badge.textContent=item.group==='dynamics-test'?'Dynamics test':item.group==='abs-test'?'ABS development · plant braking test':item.group==='tc-test'?'TC test':item.group==='comparison'?'Matched configuration comparison':item.group==='development'?'ESC development trial':item.group==='temporary'?'Temporary · pending review':item.group==='current'?'Official recording':item.group==='diagnostic'?'Diagnostic · previous configuration':'Historical model';
  const title=document.createElement('h3');title.textContent=item.title;
  const desc=document.createElement('p');desc.textContent=item.rationale;
  const detail=document.createElement('div');detail.className='detail';detail.textContent=item.detail+' · '+item.size_mib.toFixed(2)+' MiB';
@@ -512,7 +570,7 @@ function card(item){
  content.append(badge,title,desc,detail,link);if(item.comparison){const individual=document.createElement('button');individual.textContent='▶ Play individually · simulation x1';individual.setAttribute('aria-label','Play individually: '+item.title);individual.addEventListener('click',()=>playIndividual(video,item));content.append(individual);}if(item.note_es){const note=document.createElement('p');note.className='personal-note';note.lang='es';note.textContent=item.note_es;content.append(note);}article.append(content);return article;
 }
 for(const item of catalogue){
- if(item.include){const parent=item.group==='comparison'?'comparison-grid':item.group==='development'?'development-grid':item.group==='temporary'?'temporary-grid':item.id==='video-33'?'direct-state-grid':item.id==='video-32'?'steering-grid':item.group==='current'?'current-grid':item.group==='diagnostic'?'diagnostic-card':'history-grid';document.getElementById(parent).append(card(item));}
+ if(item.include){const parent=item.group==='dynamics-test'?'dynamics-test-grid':item.group==='abs-test'?'abs-test-grid':item.group==='tc-test'?'tc-test-grid':item.group==='comparison'?'comparison-grid':item.group==='development'?'development-grid':item.group==='temporary'?'temporary-grid':item.id==='video-33'?'direct-state-grid':item.id==='video-32'?'steering-grid':item.group==='current'?'current-grid':item.group==='diagnostic'?'diagnostic-card':'history-grid';document.getElementById(parent).append(card(item));}
  else{const entry=document.createElement('article'),link=document.createElement('a'),reason=document.createElement('p');link.href=sourceUrl(item.path);link.textContent=item.title+' ↗';link.target='_blank';link.rel='noreferrer';reason.textContent=item.rationale;entry.append(link,reason);document.getElementById('archive-list').append(entry);}
 }
 // Both sources advance on one simulation-time clock, despite different encodings.

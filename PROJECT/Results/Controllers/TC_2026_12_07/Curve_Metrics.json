@@ -1,0 +1,30 @@
+[
+  {
+    "TC": false,
+    "radio_geometrico_m": 6,
+    "direccion_equivalente_grados": 14.305551846621954,
+    "activacion_s": 2.0060000000000002,
+    "activacion_recorrido_m": 4.0037345700134832,
+    "velocidad_activacion_ms": 1.9990205937774075,
+    "tiempo_a_fondo_s": 3,
+    "rapidez_final_ms": 1.4099035852814146,
+    "beta_max_post_grados": 89.895543179637116,
+    "kappa_trasera_max_post": 231.740192955318,
+    "TC_limitando_s": 0,
+    "recorrido_total_m": 19.230572259027383
+  },
+  {
+    "TC": true,
+    "radio_geometrico_m": 6,
+    "direccion_equivalente_grados": 14.305551846621954,
+    "activacion_s": 2.0060000000000002,
+    "activacion_recorrido_m": 4.0037345700134832,
+    "velocidad_activacion_ms": 1.9990205937774075,
+    "tiempo_a_fondo_s": 3,
+    "rapidez_final_ms": 12.035605245215505,
+    "beta_max_post_grados": 7.15842879296258,
+    "kappa_trasera_max_post": 0.098941042789069289,
+    "TC_limitando_s": 2.994,
+    "recorrido_total_m": 30.045574119979488
+  }
+]
