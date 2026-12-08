@@ -4,7 +4,7 @@
 
 ![MATLAB R2026a](https://img.shields.io/badge/MATLAB-R2026a-0076A8)
 
-![Selected simulation reference](https://img.shields.io/badge/Status-selected_reference-148F77)
+![Selected simulation reference](https://img.shields.io/badge/Status-completed_academic_project-148F77)
 
 **Four-wheel vehicle dynamics, sensing, estimation and coordinated ABS/TC/ESC for an academic Formula Student Driverless simulation.**
 
@@ -54,7 +54,7 @@ The original aim is an academic Formula Student Driverless simulation that expos
 
 | Integrate a portable system with emergency arbitration | [Current State](PROJECT/Current%20State/README.md); exact regression of the reference history and a separate emergency-coordination check |
 
-These are demonstrated academic software capabilities, not experimental calibration or certification. The selected reference remains provisional; experimental tractor-support ESC V2 is not selected. Detailed decisions follow problem → alternatives → choice → implementation → evidence → limitations within Development.
+These are demonstrated academic software capabilities, not experimental calibration or certification. The final academic reference is frozen on 8 December 2026; experimental tractor-support ESC V2 is not selected. Detailed decisions follow problem → alternatives → choice → implementation → evidence → limitations within Development.
 
 ## Validation limits
 
@@ -65,3 +65,9 @@ Teaching documents and instructional prose are not distributed. Only permitted c
 ## Latest development evidence — ESC V3
 
 [Compare fixed and speed-dependent activation side by side](https://horacio135.github.io/Vehicle-Control-Systems/#esc-v3-comparison). With identical Q/R, noise settings, seed and motor-cut policy, the variable-threshold trial completes the 33-corner route in 198.912 s with 1.494 m maximum CG error and no CG departures, versus 207.552 s / 6.186 m with fixed thresholds. This demonstrates the importance of the change in this matched scenario; multi-seed robustness and full-body cone clearance remain unverified. [Implementation and decisions](PROJECT/Development/Controllers/ESC/README.md#esc-v3-speed-dependent-activation-6-december) · [Data and reproduction](PROJECT/Results/Controllers/ESC_V3_Speed_Thresholds_33_2026_12_06/README.md). On 8 December the user selected this V3 activation/motor-cut policy and Q/R as the new Current State reference. The recorded comparison keeps its original numerical results; a separate selection check uses the latest physical plant.
+
+## Final submission — completed 8 December 2026
+
+The academic project is complete. [Report, editable LaTeX sources and presentation](PROJECT/Results/Final_Delivery/README.md) form the delivery package. [Final 14-corner full-loop validation](PROJECT/Results/Complete%20Loop/Final_14_2026_12_08/README.md) completes in **47.530 s**, with **0.489 m** maximum lateral CG error, **0%** CG samples outside the corridor and **0.197 m** position-estimation RMSE. [Watch the final validation at the end of the gallery](https://horacio135.github.io/Vehicle-Control-Systems/#final-validation).
+
+Current State is the final selected implementation: speed-dependent ESC V3, motor-demand removal during selective braking, force-based ABS/TC, Q sigma [.02 .02 .0001 .01 .01] and R sigma [.85 .85]. No required implementation or delivery task remains open. Experimental alternatives and failed trials remain historical evidence; multiseed robustness, experimental identification and universal containment are future research outside this completed academic scope. The 33-corner excursions remain explicitly documented.

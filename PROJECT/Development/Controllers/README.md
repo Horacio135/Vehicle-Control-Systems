@@ -14,7 +14,7 @@ This directory explains the project's main control development. The selected exe
 
 | [TC](TC.md) | Positive rear-traction limitation with equal motor allocation; selected prior force-based law |
 
-| [ESC](ESC/README.md#section-1) | Selective braking, traction coordination and steering-priority recovery; steering V1 selected, tractor-support V2 experimental |
+| [ESC](ESC/README.md#section-1) | Selective braking, traction coordination and steering-priority recovery; speed-dependent V3 selected, tractor-support V2 a closed, unselected experiment |
 
 | [Emergency](Emergency/README.md) | Existing emergency demand routed through ABS; compact software regression |
 

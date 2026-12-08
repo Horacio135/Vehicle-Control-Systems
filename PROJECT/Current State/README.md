@@ -135,3 +135,7 @@ V3 retains steering-first intervention and the ±3-degree correction limit. Its 
 [The 6 December matched comparison](../Results/Controllers/ESC_V3_Speed_Thresholds_33_2026_12_06/README.md) supplied the chosen Q/R and V3 activation policy. Its 198.912 s / 1.494 m result retains its recorded plant version. [The 8 December selection check](../Results/Complete%20Loop/Selection_V3_2026_12_08/README.md) separately checks the newly assembled defaults with the latest physical model; no old video is relabelled as a new run.
 
 The preceding portable package remains accessible at [the pre-selection Git revision](https://github.com/Horacio135/Vehicle-Control-Systems/tree/4be71dceff196cda5599d51289e47b6e5c0743a3/PROJECT/Current%20State). Local copies are archived before synchronization. `runESC33Trial` pins the historical fixed-threshold ESC and selective-traction coordinator for its `selective` and `motor_cut` cases, so promoting Current State does not silently change those alternatives. Complete Git history is required for those historical cases. The earlier tractor-support V2 is not selected.
+
+## Final academic acceptance
+
+[Final 14-corner full-loop validation](../Results/Complete%20Loop/Final_14_2026_12_08/README.md): 47.530 s, maximum CG error 0.489 m, no CG samples outside the corridor, estimation position RMSE 0.197 m. Sensors, estimator, ABS, TC and ESC V3 are active with the selected defaults and seed 1. This closes the academic project, with the documented scope limitations.

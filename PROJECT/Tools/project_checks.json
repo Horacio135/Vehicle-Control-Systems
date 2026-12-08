@@ -7,12 +7,14 @@
     "Tools",
     "base code"
   ],
-  "local_links_checked": 719,
+  "local_links_checked": 744,
   "historical_sources_verified": 25,
   "historical_records": 50,
-  "gallery_players": 29,
+  "gallery_players": 30,
   "selected_lap_s": 201.742,
-  "selected_reference": "V3_QR_2026_12_08",
+  "selected_reference": "Final_V3_QR_2026_12_08",
+  "final_14_lap_s": 47.53,
+  "academic_status": "completed",
   "historical_14_lap_s": 47.168,
   "errors": [],
   "scope": "Packaging, source publication and recorded evidence; runtime verification is a separate recorded MATLAB check."

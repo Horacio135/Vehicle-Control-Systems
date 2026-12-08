@@ -51,3 +51,7 @@ The current native Live Script exception is limited to the project-authored `Cur
 The helper produces numerical results, not MP4s. [Matched settings and recorded evidence](../Results/Controllers/ESC_V3_Speed_Thresholds_33_2026_12_06/README.md) and [intermediate covariance campaign specifications](../Results/Supporting%20Systems/Covariance_33_2026_12_06/README.md) identify each version. The native output filename still says Circuito14 even for an external 33-corner route; inspect the saved geometry rather than inferring the route from the filename.
 
 `runESC33Trial` uses the physical plant of the checkout in which it runs. The historical controller pin preserves fixed versus V3 control variants; it does not undo a physical-model update. Exact reproduction of the 6 December recorded plant uses revision `fe589cc5628d70ab50ef3d19c40eb52110ad2dc7`, identified on that result page. Current-checkout runs are separately identified as new verifications.
+
+## Final submission check
+
+Run python PROJECT/Tools/verify_final_delivery.py for report/source/presentation hashes, 38 slides with ten embedded MP4s and at most one per slide, the latest ABS crop, the last gallery validation, recorded metrics and eleven byte-identical runtime source files. This is also part of verify_project.py. No simulation is repeated by packaging checks.

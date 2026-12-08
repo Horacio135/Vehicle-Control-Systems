@@ -110,7 +110,7 @@ In traction, the force request is converted to motor torque `T=R*F_req`; wheel a
 
 > The model qualitatively reproduces the main adhesion-loss phenomena and the coordinated action of the driving aids. Its results are physically plausible within the adopted assumptions, while quantitative agreement with a particular real vehicle would require parameter identification and experimental validation.
 
-Experimental tyre identification and replacing force-based ABS/TC with production wheel-slip regulation are outside the stated academic scope. They are limitations, not required unfinished implementation. Remaining work is targeted ABS/TC/ESC validation, multiple noise seeds and estimation consistency, emergency scenarios, reproducible final packaging and the project report/presentation. A successful simulated lap alone does not validate real-world vehicle dynamics.
+Experimental tyre identification and replacing force-based ABS/TC with production wheel-slip regulation are outside the stated academic scope. They are limitations, not required unfinished implementation. Component tests, emergency verification, the final integrated run and report/presentation packaging close the required academic work. Multiple noise seeds, further estimator-consistency studies and broader emergency campaigns are optional future research, not unfinished delivery tasks. A successful simulated lap alone does not validate real-world vehicle dynamics.
 
 ---
 

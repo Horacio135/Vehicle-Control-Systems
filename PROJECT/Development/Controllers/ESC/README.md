@@ -8,7 +8,7 @@
 
 The progression is selective-braking ESC, improved traction coordination, then steering-priority recovery with selective-braking support. [Selective-braking theory](README.md#section-2), [professional steering-intervention research](README.md#section-3) and the [29 November implementation record](README.md#section-4) preserve the reasoning and sources.
 
-The selected configuration is steering V1 at ±3°, reduced Q and R=[1 1] before squaring. A 0.30 s approximate predictor updates every 10 ms and evaluates steering candidates with strict viability priority. Steering-only intervention keeps the post-TC motor demand. Net rear braking replaces that wheel's positive demand and retains 50% traction on the opposite rear wheel. [Current State](../../../Current%20State/README.md) defines the exact active settings.
+The final selected configuration is speed-dependent ESC V3 at ±3° steering correction, Q sigma [.02 .02 .0001 .01 .01] and R sigma [.85 .85], squared on the diagonal. A 0.30 s approximate predictor updates every 10 ms and prioritizes viable steering candidates. Steering-only intervention retains post-TC motor demand; any selective brake application/release removes all positive motor demand. [Current State](../../../Current%20State/README.md) defines the exact active settings.
 
 ## Experimental tractor support V2
 
@@ -27,7 +27,7 @@ $$r_{ref,raw}=\frac{\bar v_x\delta_{nom}}{L+K_u\bar v_x^2},\qquad
 K_u=\frac{m}{L}\left(\frac{l_t}{C_{ad}}-\frac{l_d}{C_{at}}\right),\qquad
 |r_{ref,raw}|\leq\frac{0.85\min(\mu_i)g}{\max(\bar v_x,2)}.$$
 
-The implementation filters longitudinal/lateral velocity components and the reference with 80 ms time constants, and measured yaw rate with 30 ms. It compares sideslip to a bounded steady-state bicycle sideslip reference rather than insisting that beta be zero in a curve. Its filtered speed gate is 2 m/s. Hysteresis activates for yaw error above 0.15 rad/s or sideslip-reference error above 5°; it releases when both fall below 0.06 rad/s and 2°.
+The implementation filters longitudinal/lateral velocity components and the reference with 80 ms time constants, and measured yaw rate with 30 ms. It compares sideslip to a bounded steady-state bicycle sideslip reference rather than insisting that beta be zero in a curve. Its filtered speed gate is 2 m/s. Below 30 km/h hysteresis activates for yaw error above 0.15 rad/s or sideslip-reference error above 5°, and releases when both fall below 0.06 rad/s and 2°. V3 multiplies all four thresholds by a continuous speed factor: 1 up to 30 km/h, 0.1 + 0.9*((120-v_kmh)/90)^2 from 30 to 120 km/h, and 0.1 above 120 km/h. The ±3° steering correction bound is unchanged.
 
 When needed, seven steering-correction candidates spanning ±3°, plus the current correction when distinct, are evaluated every 10 ms over a 0.30 s approximate prediction. Viable candidates take precedence over lower-cost nonviable candidates. The correction has 50 ms smoothing and a 1.5 rad/s rate limit; the total equivalent angle is still clipped to ±0.5 rad. Predictor equations, feasibility thresholds and research precedents are retained in the implementation/research sections below. The predictor assumes locally fixed forward speed and nominal capacities; it is not a complete plant rollout or a formal guarantee of recovery.
 
@@ -37,9 +37,9 @@ $$\ell_i=y_i\cos\delta_i-x_i\sin\delta_i,\qquad M_{brake,i}=\ell_i B_i.$$
 
 The implementation selects a wheel with the appropriate moment sign, using front candidates for the oversteer/large-sideslip branch and rear candidates otherwise; it prefers the larger effective lever arm and caps the requested braking magnitude at 1800 N. This is the project's selection policy, not a proprietary production ESC law. ABS, saturation and simultaneous tractive demands can reduce or alter the resulting moment.
 
-Steering-only action does not cut traction. Net rear-wheel braking replaces that wheel's positive request; the opposite driven wheel retains 50% of its post-TC demand. Front selective braking does not by itself remove rear drive. Emergency priority is handled outside this ESC. Experimental tractor-support V2 remains a separate block-verified candidate, not the selected supervisor.
+Steering-only action does not cut traction. While any ESC brake remains applied, including release, the final coordinator removes positive motor demand from both rear wheels regardless of which wheel is braked. The earlier wheel-local/50% policy remains a historical implementation. Emergency priority is handled outside this ESC. Experimental tractor-support V2 remains a separate block-verified candidate, not the selected supervisor.
 
-Current full-loop evidence uses reduced Q/R=1 and completes in 47.168 s. The original-Q steering trials recorded below are different experiments. Their reported success or failure must not be interpreted as a run of today's selected covariance setting. A completed lap and low CG path error still do not establish full-body clearance or robust recovery in every manoeuvre.
+Final full-loop evidence uses the selected V3 Q/R and completes 14 corners in 47.530 s with 0.489 m maximum CG error and no CG departures. The 47.168 s reduced-Q/R=1 result is historical. The original-Q steering trials recorded below are different experiments. Their reported success or failure must not be interpreted as a run of today's selected covariance setting. A completed lap and low CG path error still do not establish full-body clearance or robust recovery in every manoeuvre.
 
 ---
 

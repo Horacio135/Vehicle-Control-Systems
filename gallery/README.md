@@ -4,9 +4,9 @@
 
 The **33-corner complete loop with noisy sensors, EKF, ABS, TC and ESC** records: 191.074 s lap, 0.505 m maximum actual path error and 0.154 m position estimation RMSE. Blue is the actual vehicle and the orange dotted outline is its estimated pose. This is the same video previously offered for temporary access, now promoted to official evidence. [Scope, data and reproduction](../PROJECT/Results/Complete%20Loop/Extreme_33_Corners/README.md#section-1).
 
-The page runs from earliest development at the top to latest validation at the bottom. Its 29 players and 19 additional source recordings are placed in chronological stages. Historical, diagnostic, official and temporary badges describe status, not page order; source-only recordings appear in expandable lists at their own stage. The synchronized ESC V3 pair remains together. No video has been removed or relabelled as a newer model. The perfect-state ESC moose test and fourteen-corner ABS comparisons retain their own configurations. The four additional extreme-circuit videos are linked in the archive rather than expanding the compact featured grid; their captions identify perfect-state inputs explicitly.
+The page runs from earliest development at the top to latest validation at the bottom. Its 30 players and 19 additional source recordings are placed in chronological stages. Historical, diagnostic, official and temporary badges describe status, not page order; source-only recordings appear in expandable lists at their own stage. The synchronized ESC V3 pair remains together. No video has been removed or relabelled as a newer model. The perfect-state ESC moose test and fourteen-corner ABS comparisons retain their own configurations. The four additional extreme-circuit videos are linked in the archive rather than expanding the compact featured grid; their captions identify perfect-state inputs explicitly.
 
-The November fourteen-corner reference used steering-priority ESC V1, reduced Q and R = diag([1 1].^2), with sensors, estimation, ABS and TC enabled, completing in 47.168 s. It is now historical: on 8 December the user selected ESC V3 and Q sigma [.02 .02 .0001 .01 .01], R sigma [.85 .85]. [Configuration, evidence and reproduction](../PROJECT/Results/Complete%20Loop/Selected_14_2026_11_30/README.md). This is a validated reference, not a frozen final release; experimental tractor-support ESC V2 is excluded.
+The November fourteen-corner reference used steering-priority ESC V1, reduced Q and R = diag([1 1].^2), with sensors, estimation, ABS and TC enabled, completing in 47.168 s. It is now historical: on 8 December the user selected ESC V3 and Q sigma [.02 .02 .0001 .01 .01], R sigma [.85 .85]. [Configuration, evidence and reproduction](../PROJECT/Results/Complete%20Loop/Selected_14_2026_11_30/README.md). That November recording remains historical; the final V3 reference is now frozen; experimental tractor-support ESC V2 is excluded.
 
 Edit `catalog.json` and synchronize the embedded catalogue in `index.html`; maintain `development_order`, `stage` and `container`, then run `python gallery/build_gallery.py`. The build checks sequential development order and valid stage containers. The existing workflow validates and deploys media to GitHub Pages. Videos load only after Play is clicked. Publishing or rendering does not alter any dynamics/controller equations.
 
@@ -14,9 +14,9 @@ Edit `catalog.json` and synchronize the embedded catalogue in `index.html`; main
 
 The new synchronized 14-corner recording compares direct-state ABS/TC without ESC against the selected current complete loop. Both finish: 47.066 and 47.168 s. [Results and reproduction](../PROJECT/Results/Complete%20Loop/Comparison_14_Direct_No_ESC_vs_Current_2026_12_01/README.md).
 
-The original-Q steering-priority ESC video and its direct-state counterpart are now official gallery recordings, retaining their original configurations. The former 100/50/25% rear-traction video has been removed from the gallery catalogue, including archive links; repository evidence remains available for traceability. The new five-case R comparison is explicitly temporary, pending review.
+The original-Q steering-priority ESC video and its direct-state counterpart are now official gallery recordings, retaining their original configurations. The former 100/50/25% rear-traction video has been removed from the gallery catalogue, including archive links; repository evidence remains available for traceability. The five-case R comparison is retained as a closed historical diagnostic, not a pending decision.
 
-## Temporary 4 December R comparison
+## Historical 4 December R comparison
 
 [Watch the five-car comparison](https://horacio135.github.io/Vehicle-Control-Systems/#r-sweep-14-temporary). Original Q, sigma R from 0.75 to 0.95 in steps of 0.05, seed 1, with the full sensing/estimation and ABS/TC/ESC loop. [Configuration and recorded metrics](../PROJECT/Results/Supporting%20Systems/R_Sweep_14_2026_12_04/README.md).
 
@@ -56,4 +56,8 @@ The new sections group [two dynamics tests](https://horacio135.github.io/Vehicle
 
 Early recordings without a documented calendar date follow development stage rather than an invented date. Later comparisons against the original bicycle stay with their final-model validation campaign. Existing section and recording anchors remain available; old general archive links lead to the earliest stage, with source recordings distributed throughout the chronology. The selected Current State is not promoted or replaced by this presentation change.
 
-**8 December selected reference:** the chronology ends with the V3/Q-R selection decision and its separate numerical check, not a new recording. [Latest-plant outcome and limitations](../PROJECT/Results/Complete%20Loop/Selection_V3_2026_12_08/README.md). Existing videos retain their original code, Q/R and outcomes.
+**8 December selection check:** the V3/Q-R decision and its 33-corner numerical check precede the final integrated 14-corner recording. [Latest-plant outcome and limitations](../PROJECT/Results/Complete%20Loop/Selection_V3_2026_12_08/README.md). Existing videos retain their original code, Q/R and outcomes.
+
+## Final validation and delivery — 8 December
+
+The last gallery section is the [official final 14-corner full-loop recording](https://horacio135.github.io/Vehicle-Control-Systems/#final-validation): 47.530 s, 0.489 m maximum CG error, no CG samples outside the corridor, 0.197 m estimation RMSE. [Metrics and limits](../PROJECT/Results/Complete%20Loop/Final_14_2026_12_08/README.md) · [Report and presentation](../PROJECT/Results/Final_Delivery/README.md). The project is complete within its academic simulation scope; no temporary/pending-review gallery item remains.

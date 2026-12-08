@@ -299,3 +299,7 @@ Nonmonotonic 33-corner Q/R sweeps prompted checks of estimator/controller intera
 ## Selected V3 and Q/R — 8 December
 
 The user promotes the latest speed-dependent ESC V3 and motor-cut coordinator to the selected portable reference, with Q sigma `[.02 .02 .0001 .01 .01]` and R sigma `[.85 .85]`. Sensor noise, estimator internals and the current physical equations remain unchanged. The earlier November calibration remains historical evidence. [Current configuration](../Current%20State/README.md) · [Selection check](../Results/Complete%20Loop/Selection_V3_2026_12_08/README.md).
+
+## 8 December 2026 — academic completion
+
+The frozen V3/Q-R reference completes the final 14-corner full loop in 47.530 s, maximum CG error 0.489 m and no CG departures. The final report, editable LaTeX sources and 38-slide presentation are packaged for submission. [Final evidence](../Results/Complete%20Loop/Final_14_2026_12_08/README.md) · [Delivery](../Results/Final_Delivery/README.md). Research limitations and historical failures remain documented; they are not outstanding academic implementation tasks.

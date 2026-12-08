@@ -62,7 +62,7 @@ Software publication checks and historical inventories belong in [Tools/Provenan
 
 ## Review points retained from the integration decisions
 
-The original uncontrolled departure preceded large estimator divergence; later velocity clamping exposed a plant/estimator mismatch. A completed lap alone does not validate the estimator. Keep these questions separate from controller performance, and test additional seeds, outages and same-measurement replay before stronger claims. No-reverse assumptions, steering-actuator limits and concurrent drive/selective-brake actuation remain modelling/review considerations. In the selected steering ESC, drive removal is local to the braked rear wheel and the opposite rear retains the tested 50% demand; the earlier all-drive cutoff is historical.
+The original uncontrolled departure preceded large estimator divergence; later velocity clamping exposed a plant/estimator mismatch. A completed lap alone does not validate the estimator. Keep these questions separate from controller performance, and test additional seeds, outages and same-measurement replay before stronger claims. No-reverse assumptions, steering-actuator limits and concurrent drive/selective-brake actuation remain modelling/review considerations. In the final V3 coordinator, positive motor requests are removed while any ESC brake remains applied, including its release. Steering-only correction retains traction. The local-wheel/50% policy is historical.
 
 ---
 

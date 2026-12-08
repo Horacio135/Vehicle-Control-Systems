@@ -525,10 +525,10 @@
     "path": "PROJECT/Results/Supporting Systems/R_Sweep_14_2026_12_04/Comparison_2D_x1.mp4",
     "poster": "PROJECT/Results/Supporting Systems/R_Sweep_14_2026_12_04/Preview.png",
     "include": true,
-    "group": "temporary",
-    "title": "Temporary — 14 corners, original Q and five R settings",
+    "group": "diagnostic",
+    "title": "Historical — 14 corners, original Q and five R settings",
     "rationale": "Synchronized sigma R = 0.75, 0.80, 0.85, 0.90 and 0.95 before square. Original Q; seed 1; unchanged sensor noise; ABS, TC, steering ESC, sensors and EKF enabled. All complete, with differing off-track excursions. A single-seed comparison does not establish robustness.",
-    "detail": "Temporary, pending review · normal speed · overview and five close views · 20 fps",
+    "detail": "Historical, closed development trial · normal speed · overview and five close views · 20 fps",
     "size_mib": 44.61,
     "development_order": 38,
     "stage": "covariance-and-coordination",
@@ -682,5 +682,19 @@
     "development_order": 48,
     "stage": "esc-tests",
     "container": "esc-tests-grid"
+  },
+  {
+    "id": "final-validation-14",
+    "path": "PROJECT/Results/Complete Loop/Final_14_2026_12_08/Final_14_Complete_Loop_2D_x1.mp4",
+    "poster": "PROJECT/Results/Complete Loop/Final_14_2026_12_08/Preview.png",
+    "include": true,
+    "group": "current",
+    "title": "Final validation — complete 14-corner loop",
+    "rationale": "Final selected FS_Horacio: noisy sensors, estimator, ABS, TC and speed-dependent ESC V3. Lap 47.530 s; maximum lateral CG error 0.489 m; no CG samples outside the corridor; position-estimation RMSE 0.197 m. Blue: actual vehicle; orange dotted: estimated pose. Seed 1, Q sigma [.02 .02 .0001 .01 .01], R sigma [.85 .85]; GPS noise remains 0.5 m. Academic verification, not experimental or multiseed validation.",
+    "detail": "Official final validation · normal simulation speed · full sensing/estimation loop",
+    "size_mib": 25.74,
+    "development_order": 49,
+    "stage": "final-validation",
+    "container": "final-validation-grid"
   }
 ]

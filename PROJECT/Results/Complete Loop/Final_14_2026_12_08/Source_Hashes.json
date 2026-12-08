@@ -1,0 +1,13 @@
+{
+  "controlABS.m": "f5a51b33feab01c77e17ff1018b271872c88fa2c4bc7717485adea31c8d5e1b5",
+  "controlador.m": "3422e6cebbfe0a141457815b5ac86b23f046e400ef267a117ccac2a5e3d2c8eb",
+  "controlESC.m": "3c034b2ebdb890beb2518053318b0c120bc826354a83aff00c11cebc0eb14d37",
+  "controlLateral.m": "e38d7f657375877fde2815a78b9b8abbaf64ae3e4bd309a3d1476895b9775a7a",
+  "controlLongitudinal.m": "42588faf1d3ea24766b00ea59e6d227bee89485771444d0e78ae3d7e636f4c9e",
+  "controlTC.m": "74edbb575ac431da3f3a511eaee2bee3bb36a5b7c1af0e90992f0d86a8956d7c",
+  "emergencia.m": "f3f03c0e80fd5937c00241be5ee18265cf2c97f8e2280b3fbe880111e7d159ea",
+  "estimador.m": "ed5a8bc1e5b5d2416fb60e310c506f092a94c6b29ef89d9b6538916403cd93d0",
+  "FS_Horacio.mlx": "dfaebfd8624aff70875d250434bce75b3af945ce5789facae634baf2eba0fb91",
+  "modeloDinamico.m": "b889ae405517e84cd3afdb812205754f39481e483537078627680704910b06f8",
+  "sensores.m": "169e129e54d945b571df502c57b6ca61429ae8c4030f9f0321478a13bafcb622"
+}

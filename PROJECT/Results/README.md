@@ -23,3 +23,9 @@ The former selected 14-corner record retains 47.168 s, maximum actual path error
 **6 December development evidence:** [matched ESC V3 comparison](Controllers/ESC_V3_Speed_Thresholds_33_2026_12_06/README.md) and [33-corner covariance studies](Supporting%20Systems/Covariance_33_2026_12_06/README.md). These are separate experimental configurations; the selected reference is unchanged.
 
 **8 December selection check:** [ESC V3 and Q/R defaults with the latest plant](Complete%20Loop/Selection_V3_2026_12_08/README.md): 201.742 s, 3.810 m maximum CG error, 0.536% of samples outside the corridor. The user-selected configuration is retained; this is not a fully contained-lap validation.
+
+## Final academic acceptance
+
+[Final 14-corner full-loop validation](Complete%20Loop/Final_14_2026_12_08/README.md): 47.530 s, maximum CG error 0.489 m, no CG samples outside the corridor, estimation position RMSE 0.197 m. Sensors, estimator, ABS, TC and ESC V3 are active with the selected defaults and seed 1. This closes the academic project, with the documented scope limitations.
+
+[Final delivery: report, editable LaTeX and defence presentation](Final_Delivery/README.md).

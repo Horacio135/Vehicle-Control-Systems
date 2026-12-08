@@ -108,8 +108,8 @@ The plant continues to couple longitudinal and lateral contact forces. Consequen
 
 1. Longitudinal control requests a total force; positive nominal motor demand is divided equally between the rear wheels.
 2. Enabled TC limits positive rear requests, and the coordinator applies the equal-rear minimum.
-3. ESC may correct steering and request selective braking. Steering-only intervention does not itself cut traction. If ESC brakes a rear wheel, that wheel's positive request is replaced by braking and the opposite rear retains the tested 50% traction demand.
-4. The single final ABS call regulates negative wheel requests, including ESC braking. A mixed command can contain traction at one wheel and braking at another; the respective aids address different signs/components.
+3. ESC may correct steering and request selective braking. Steering-only intervention does not itself cut traction. While any selective ESC brake remains applied, including release, the final V3 coordinator removes positive motor demand at both rear wheels. The earlier opposite-rear 50% policy is historical.
+4. The single final ABS call regulates negative wheel requests, including ESC braking. The physical interface supports mixed force signs, but the selected V3 motor-cut policy prevents positive motor demand during selective ESC braking.
 5. Active emergency demand takes priority, bypasses TC/ESC in the portable coordinator, and retains the final ABS path according to its enable switch.
 
 The dynamic block receives the resulting four wheel-force requests and final steering angle. Actual transmitted forces can differ because of the plant's slip dynamics, adhesion limits and resistance terms.

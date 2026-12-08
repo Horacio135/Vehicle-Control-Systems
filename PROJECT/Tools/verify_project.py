@@ -49,11 +49,13 @@ assert selectedV3['finalizacion']=='Vuelta completada' and selectedV3['R'][0][0]
 expected_current={'controlLateral.m', 'estimador.m', 'modeloDinamico.m', 'controlador.m', 'controlLongitudinal.m', 'README.md', 'emergencia.m', 'sensores.m', 'FS_Horacio.mlx', 'controlABS.m', 'controlTC.m', 'controlESC.m'}
 assert {p.name for p in (ROOT/'PROJECT/Current State').iterdir() if p.name!='Resultados'}==expected_current
 assert all((ROOT/'PROJECT/Current State'/name).is_file() for name in expected_current)
+final_delivery=subprocess.run([sys.executable,str(ROOT/'PROJECT/Tools/verify_final_delivery.py')],capture_output=True,text=True)
+if final_delivery.returncode:errors.append('Final delivery check failed: '+final_delivery.stdout+final_delivery.stderr)
 privacy=subprocess.run([sys.executable,str(ROOT/'PROJECT/Tools/verify_source_publication.py')],capture_output=True,text=True)
 if privacy.returncode:errors.append('Source-only check failed: '+privacy.stdout)
 report={'success':not errors,'areas':sorted(expected),'local_links_checked':checked,
  'historical_sources_verified':len(index['snapshots']),'historical_records':len(rows),
- 'gallery_players':sum(x['include'] for x in catalog),'selected_lap_s':selectedV3['tiempo_s'],'selected_reference':'V3_QR_2026_12_08','historical_14_lap_s':selected['tiempo_s'],
+ 'gallery_players':sum(x['include'] for x in catalog),'selected_lap_s':selectedV3['tiempo_s'],'selected_reference':'Final_V3_QR_2026_12_08','final_14_lap_s':47.530,'academic_status':'completed','historical_14_lap_s':selected['tiempo_s'],
  'errors':errors,'scope':'Packaging, source publication and recorded evidence; runtime verification is a separate recorded MATLAB check.'}
 print(json.dumps(report,indent=2))
 (ROOT/'PROJECT/Tools/project_checks.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
