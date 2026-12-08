@@ -334,3 +334,9 @@ Bosch describes ESP comparing actual and desired motion, reducing engine power a
 - [Covariance studies](../../../Results/Supporting%20Systems/Covariance_33_2026_12_06/README.md): unsuccessful and successful settings, with the `.08` to `.02` input correction recorded explicitly.
 
 V3 is verified at the transition speeds and in activation/hysteresis checks. Replaying its first 30 s from recorded measurements reproduces saved forces, steering and estimates exactly. These software/evidence checks do not prove global stability, cone clearance or experimental validity. More active control and a faster lap in one scenario do not alone establish general superiority. V2 continues to identify the separate earlier tractor-support experiment; V3 is the speed-threshold implementation documented here.
+
+## Selected V3 reference — 8 December 2026
+
+The user selected V3 speed-dependent activation together with the last successful V3 full-loop calibration: Q sigma `[.02 .02 .0001 .01 .01]`, R sigma `[.85 .85]`, both squared on the diagonal. The positive motor-demand cut during any selective brake application/release is part of this selection. The ±3-degree steering amplitude, steering-first predictor and residual-moment braking gate remain unchanged. V2 tractor support is not selected.
+
+The defaults are promoted into [Current State](../../../Current%20State/README.md), while the former portable package is retained in Git and local history. Neither the dynamics nor the sensing/estimator internals are retuned by this promotion. The later ice tests bypassed sensors/estimation and therefore did not choose a different Q/R. [Selection verification with the latest plant](../../../Results/Complete%20Loop/Selection_V3_2026_12_08/README.md).

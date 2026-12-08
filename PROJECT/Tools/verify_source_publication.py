@@ -7,7 +7,7 @@ from reconstruct_historical import restore
 ROOT=Path(__file__).resolve().parents[2]
 files=[p for p in subprocess.check_output(['git','ls-files','-z'],cwd=ROOT).decode().split('\0') if p]
 errors=[]
-APPROVED_LIVE={'PROJECT/Current State/FS_Horacio.mlx':'777fc124af13d12844d5e1520b08398feaacd6add7afb8629a837d8a14c576f5'}
+APPROVED_LIVE={'PROJECT/Current State/FS_Horacio.mlx':'dfaebfd8624aff70875d250434bce75b3af945ce5789facae634baf2eba0fb91'}
 policy=json.loads((ROOT/'PROJECT/Tools/teaching_prose_fingerprints.json').read_text())
 fingerprints=set(policy['fingerprints']);n=policy['words_per_fingerprint'];scanned=0
 def inspect_prose(text,name):

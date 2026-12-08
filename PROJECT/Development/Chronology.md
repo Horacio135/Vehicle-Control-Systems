@@ -295,3 +295,7 @@ This is the historical hand-off, not the current completion checklist. The subse
 ## Covariance, motor coordination and ESC V3, 4–6 December
 
 Nonmonotonic 33-corner Q/R sweeps prompted checks of estimator/controller interaction. Source/replay audits excluded an unintended portable-control change. Removing positive motor demand during selective braking strongly improved progress. Position Q input `.08` was corrected to `.02`, after which yaw-sigma `.00001` completed CG-contained with motor cut. A matched yaw-sigma `.0001` comparison then introduced speed-dependent entry/release thresholds: V3 completed in 198.912 s with 1.494 m maximum CG error, versus 207.552 s and 6.186 m with fixed thresholds. [Decision, implementation and limitations](Controllers/ESC/README.md#esc-v3-speed-dependent-activation-6-december).
+
+## Selected V3 and Q/R — 8 December
+
+The user promotes the latest speed-dependent ESC V3 and motor-cut coordinator to the selected portable reference, with Q sigma `[.02 .02 .0001 .01 .01]` and R sigma `[.85 .85]`. Sensor noise, estimator internals and the current physical equations remain unchanged. The earlier November calibration remains historical evidence. [Current configuration](../Current%20State/README.md) · [Selection check](../Results/Complete%20Loop/Selection_V3_2026_12_08/README.md).

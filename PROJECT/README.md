@@ -23,3 +23,5 @@ Current State deliberately excludes the local 14-corner scenario, LEEME, JSON re
 Folder depth is limited to level 3 below PROJECT: for example Development (1) / Controllers (2) / ABS (3). Each topic uses one primary page; historical notes are sections, not README-only subfolders. Nested result cases share a campaign directory and use explicit `case__filename` prefixes, retaining each case's metadata and numerical data.
 
 **Latest experiment:** [ESC V3 activation and motor coordination](Development/Controllers/ESC/README.md#esc-v3-speed-dependent-activation-6-december), with a matched side-by-side 33-corner comparison and consolidated covariance studies. Experimental sources remain in Development; the selected Current State is unchanged.
+
+**Selected reference, 8 December:** ESC V3, speed-dependent activation, motor cut during selective braking, Q sigma `[.02 .02 .0001 .01 .01]` and R sigma `[.85 .85]`. GPS noise and estimator internals are unchanged. [Current configuration](Current%20State/README.md). Previous reference videos retain their original code and settings.

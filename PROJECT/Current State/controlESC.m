@@ -1,5 +1,7 @@
 function [delta,freno,mem,info]=controlESC(est,deltaNominal,fuerzas,p,mem,dt,pista)
-% Prototipo experimental: prioridad a dirección; freno sobre momento restante.
+% ESC V3: umbrales de activación/desactivación variables con velocidad.
+% Corrección de dirección conserva +/-3 grados y el predictor anterior.
+% Frenada selectiva conserva el corte total de tracción del coordinador.
 % Predictor bicicleta saturado de 0.30 s, actualizado cada 10 ms.
 % Solo recibe estimaciones, órdenes, parámetros nominales y circuito conocido.
 % No recibe estados ni telemetría verdadera de planta. No modifica Q.
@@ -20,9 +22,12 @@ beta=atan2(mem.vy,max(mem.vx,.1));
 betaRef=atan(p.lt*mem.rRef/v-p.m*p.ld*v*mem.rRef/(p.L*p.Cat));
 betaRef=max(-deg2rad(5),min(deg2rad(5),betaRef));
 errorBeta=beta-betaRef;errorR=mem.rRef-mem.r;
+% Velocidad longitudinal estimada y filtrada, en km/h. No usa la verdad física.
+velocidadKmh=3.6*max(mem.vx,0);
+[umbralR,umbralBeta,soltarR,soltarBeta,factorUmbral]=umbralesVelocidadV3(velocidadKmh);
 if mem.vx<2,mem.activo=false;
-elseif ~mem.activo,mem.activo=abs(errorR)>.15||abs(errorBeta)>deg2rad(5);
-elseif abs(errorR)<.06&&abs(errorBeta)<deg2rad(2),mem.activo=false;
+elseif ~mem.activo,mem.activo=abs(errorR)>umbralR||abs(errorBeta)>umbralBeta;
+elseif abs(errorR)<soltarR&&abs(errorBeta)<soltarBeta,mem.activo=false;
 end
 % Capacidad nominal con transferencia estimada, común a todas las candidatas.
 z=est.zControl;dx=p.m*z(7)*p.hcg/p.L;dd=p.kRoll*p.m*z(8)*p.hcg/p.td;dr=(1-p.kRoll)*p.m*z(8)*p.hcg/p.tt;
@@ -79,6 +84,8 @@ mem.freno=mem.freno+(1-exp(-dt./tau)).*(objetivoFreno-mem.freno);mem.freno(mem.f
 freno=mem.freno;
 info=struct('activo',mem.activo||any(freno>0)||abs(mem.correccion)>1e-4, ...
  'direccionActiva',abs(mem.correccion)>1e-4,'rRef',mem.rRef,'beta',beta,'betaRef',betaRef, ...
+ 'version','V3','velocidadUmbralKmh',velocidadKmh,'factorUmbral',factorUmbral, ...
+ 'umbralGuinada',umbralR,'umbralDeriva',umbralBeta,'soltarGuinada',soltarR,'soltarDeriva',soltarBeta, ...
  'momentoSolicitado',momentoNecesario,'momentoResidual',residual,'rueda',rueda,'viable',mem.viable);
 end
 function [coste,viable]=predecir(vy,r,v,nominal,objetivo,correccion,rRef,betaRef,ey,epsi,cap,p)
@@ -130,4 +137,14 @@ if any(denominador<=0)
     error('Ackermann:RadioInvalido','El giro solicitado sitúa el centro de giro dentro de la vía delantera.');
 end
 delta_w=[atan2(L*sin(delta),denominador) 0 0];
+end
+
+function [activarR,activarBeta,soltarR,soltarBeta,factor]=umbralesVelocidadV3(vKmh)
+% Factor fijo 1 hasta 30 km/h; parábola hasta 0.1 a 120 km/h, constante después.
+% A 30/120 km/h: entrada 0.15/0.015 rad/s y 5/0.5 grados.
+% Mantiene la histéresis original: salida 0.06/0.006 rad/s y 2/0.2 grados.
+normalizado=max(0,min(1,(120-vKmh)/90));
+factor=.1+.9*normalizado^2;
+activarR=.15*factor;activarBeta=deg2rad(5)*factor;
+soltarR=.06*factor;soltarBeta=deg2rad(2)*factor;
 end

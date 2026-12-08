@@ -1,8 +1,8 @@
 # Current State — portable FS_Horacio core
 
-[Project map](../README.md) · [Controllers](../Development/Controllers/README.md#section-1) · [Selected numerical evidence](../Results/Complete%20Loop/Selected_14_2026_11_30/README.md)
+[Project map](../README.md) · [Controllers](../Development/Controllers/README.md#section-1) · [Selected V3 verification](../Results/Complete%20Loop/Selection_V3_2026_12_08/README.md)
 
-Updated 3 December 2026 from the local **VersionFinal_V1** package. This is the current portable implementation of the validated system. It reorganizes code and integrates the existing emergency demand into the coordinator; it does not retune the plant, sensor noise, estimator or normal-control laws. It is not a frozen final release or experimental vehicle validation.
+Selected on **8 December 2026**: **ESC V3 with speed-dependent activation and motor cut during selective braking**, Q = diag([0.02 0.02 0.0001 0.01 0.01].^2), R = diag([0.85 0.85].^2). This promotes the latest successful V3 complete-loop calibration to the portable core; it does not change tyre equations, sensor noise, the estimator algorithm, nominal tracking, ABS or TC. The selected reference is not experimental identification or a robustness guarantee. The former 14-corner calibration remains a historical record, not the current default.
 
 ## Published scope
 
@@ -76,7 +76,7 @@ flowchart LR
 
 | `estimador.m` | Seven-state estimator, IMU propagation and measurement correction; local Kalman helper. |
 
-| `controlador.m` | Capacity prediction, interface adaptation, nominal-control calls, demand arbitration and one final ABS call per step. |
+| `controlador.m` | Capacity prediction, interface adaptation, nominal-control calls, motor cut during any selective ESC brake application/release, and one final ABS call per step. |
 
 | `controlLongitudinal.m` | Existing aggressive driver/velocity-control logic and its local helpers. |
 
@@ -86,7 +86,7 @@ flowchart LR
 
 | `controlABS.m` | Existing stateful release/hold/reapply modulation of braking demands. |
 
-| `controlESC.m` | Steering-priority ESC V1, local predictor and selective-braking demand. |
+| `controlESC.m` | Selected steering-priority ESC V3, speed-dependent entry/release thresholds, local predictor and selective-braking demand. |
 
 | `emergencia.m` | Existing latched TTC emergency-braking demand; no new evasive-steering law. |
 
@@ -112,20 +112,26 @@ Q and R are defined in the configuration section/local helpers of FS_Horacio:
 
 ```matlab
 
-p.Q = diag([.001 .001 .00001 .003 .003].^2);
+p.Q = diag([.02 .02 .0001 .01 .01].^2);
 
-p.R = diag([1 1].^2);
+p.R = diag([.85 .85].^2);
 
 ```
 
-Actual GPS noise remains 0.5 m per axis. The reference uses seed 1, dt=0.002 s, ABS/TC/ESC on and a ±3° ESC correction limit. The excluded local 14-corner scenario retains the 35 m/s speed cap and 11/6/12 m/s² lateral/acceleration/braking planning bounds.
+Q corresponds to [X Y psi vx vy] process uncertainty; R is the GPS measurement covariance. The listed vectors are squared. Actual GPS noise remains 0.5 m per axis; R changes the estimator assumption, not the generated noise. The selected verification uses seed 1, dt=0.002 s, ABS/TC/ESC on and a ±3° ESC correction limit. The excluded local 14-corner scenario retains the 35 m/s speed cap and 11/6/12 m/s² lateral/acceleration/braking planning bounds.
 
-The portable scenario completed in **47.168 s**. All **30 history fields** were exactly equal (`isequaln`, maximum difference zero) to the preceding portable run; that run had already matched all 29 original reference fields exactly. Emergency coordination separately matched the former coordinator for 150 synthetic steps, including ABS and latch persistence; this is a software regression, not a new stopping-distance validation.
+**Historical portable-refactor check, before this V3 selection:** the old 14-corner calibration completed in **47.168 s**. All **30 history fields** were exactly equal (`isequaln`, maximum difference zero) to the preceding portable run; that run had already matched all 29 original reference fields exactly. Emergency coordination separately matched the former coordinator for 150 synthetic steps, including ABS and latch persistence; this is a software regression, not a new stopping-distance validation.
 
 Validation used MATLAB R2026a. The core and ten blocks require MATLAB only; the excluded local renderer additionally needs an available MPEG-4 VideoWriter profile. Copy this directory together and supply a compatible scenario. Do not recursively add historical versions to the MATLAB path.
 
 Historical scenario reproduction uses the pinned [pre-portable implementation](https://github.com/Horacio135/Vehicle-Control-Systems/tree/56c1c752950ceb414cd42f2c798f8dbec8c28c5f/PROJECT/Current%20State) through [Tools](../Tools/README.md). Historical results and gallery recordings retain their original code/configuration; the new local render is not silently substituted for them.
 
-## Experimental work after the selected reference
+The new defaults complete the latest-plant 33-corner check in **201.742 s**, with **3.810 m** maximum CG path error and **0.536%** of samples outside the corridor. Completion is not full containment; the selected parameters were not retuned after this observation. [Summary and limitations](../Results/Complete%20Loop/Selection_V3_2026_12_08/README.md).
 
-The 6 December [ESC V3](../Development/Controllers/ESC/README.md#esc-v3-speed-dependent-activation-6-december) and motor-cut coordinator remain experimental sources outside this folder. They do not replace this selected portable package. The [matched 33-corner campaign](../Results/Controllers/ESC_V3_Speed_Thresholds_33_2026_12_06/README.md) uses Q `[.02 .02 .0001 .01 .01]` and R `[.85 .85]` before squaring, not this folder's selected 14-corner calibration. Use `runESC33Trial` to assemble either experimental variant without editing this core.
+## ESC selection and historical reproduction
+
+V3 retains steering-first intervention and the ±3-degree correction limit. Its entry thresholds are 0.15 rad/s yaw-rate error or 5 degrees sideslip-reference error up to 30 km/h. A continuous parabolic factor reduces them to 0.015 rad/s and 0.5 degrees at 120 km/h; release thresholds scale with the same factor. Selective braking still requires an active ESC, no viable steering candidate and residual requested yaw moment above 30 N·m. Positive motor demand is cut whenever an ESC brake remains applied, including release; steering-only intervention does not by itself cut traction.
+
+[The 6 December matched comparison](../Results/Controllers/ESC_V3_Speed_Thresholds_33_2026_12_06/README.md) supplied the chosen Q/R and V3 activation policy. Its 198.912 s / 1.494 m result retains its recorded plant version. [The 8 December selection check](../Results/Complete%20Loop/Selection_V3_2026_12_08/README.md) separately checks the newly assembled defaults with the latest physical model; no old video is relabelled as a new run.
+
+The preceding portable package remains accessible at [the pre-selection Git revision](https://github.com/Horacio135/Vehicle-Control-Systems/tree/4be71dceff196cda5599d51289e47b6e5c0743a3/PROJECT/Current%20State). Local copies are archived before synchronization. `runESC33Trial` pins the historical fixed-threshold ESC and selective-traction coordinator for its `selective` and `motor_cut` cases, so promoting Current State does not silently change those alternatives. Complete Git history is required for those historical cases. The earlier tractor-support V2 is not selected.

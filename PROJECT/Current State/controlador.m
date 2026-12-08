@@ -45,15 +45,10 @@ if ayudas.ESC
  info.direccionActiva=ie.direccionActiva;info.frenoActivo=any(freno>0);info.viable=ie.viable;info.betaRef=ie.betaRef;info.momentoResidual=ie.momentoResidual;
  info.ESC=ie.activo;info.rRef=ie.rRef;info.momento=ie.momentoSolicitado;
  info.seleccion=ie.rueda;info.frenoESC=freno;
- if ie.activo
-  % Solo se retira la tracción de la rueda que recibe frenada ESC.
-  frenadas=freno>0;
-  % Reducción solo de tracción positiva en traseras no frenadas.
-  if any(frenadas(3:4))
-   motricesLibres=[false false ~frenadas(3:4)] & (f>0);
-   f(motricesLibres)=0.50*f(motricesLibres);
-  end
-  f(frenadas)=min(f(frenadas),0)-freno(frenadas);
+ % Ensayo: sin tracción motriz mientras cualquier freno ESC siga aplicado.
+ % Incluye la descarga. Las demandas negativas del conductor se conservan.
+ if any(freno>0)
+  f=min(f,0)-freno;
  end
 end
 if ayudas.ABS && any(f<0)
@@ -62,6 +57,7 @@ if ayudas.ABS && any(f<0)
 else
  mem.ABS=[];
 end
+if info.frenoActivo,assert(all(f<=0),'ESC:CorteMotor','Motor activo durante frenada ESC.');end
 assert(all(f(1:2)<=0)); % Solo las traseras pueden impulsar.
 assert(all(f(info.frenoESC>0)<=0));
 end

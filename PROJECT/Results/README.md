@@ -18,6 +18,8 @@ Each experiment keeps its original configuration, metrics, histories and media. 
 
 | [Shared data](Data/README.md) | Fifty experiment records with identical sampled data stored once |
 
-The selected 14-corner record remains 47.168 s, maximum actual path error 0.360 m and position-estimation RMSE 0.118 m. The portable refactor preserved its history exactly. The excluded local portable scenario/video is not published by this reorganization. The older 33-corner record remains 191.074 s with its own implementation. Completion/CG containment is not full-body cone-clearance or physical validation.
+The former selected 14-corner record retains 47.168 s, maximum actual path error 0.360 m and position-estimation RMSE 0.118 m as historical evidence. The 8 December selected reference is V3 with Q sigma [.02 .02 .0001 .01 .01] and R sigma [.85 .85]. The portable refactor preserved its history exactly. The excluded local portable scenario/video is not published by this reorganization. The older 33-corner record remains 191.074 s with its own implementation. Completion/CG containment is not full-body cone-clearance or physical validation.
 
 **6 December development evidence:** [matched ESC V3 comparison](Controllers/ESC_V3_Speed_Thresholds_33_2026_12_06/README.md) and [33-corner covariance studies](Supporting%20Systems/Covariance_33_2026_12_06/README.md). These are separate experimental configurations; the selected reference is unchanged.
+
+**8 December selection check:** [ESC V3 and Q/R defaults with the latest plant](Complete%20Loop/Selection_V3_2026_12_08/README.md): 201.742 s, 3.810 m maximum CG error, 0.536% of samples outside the corridor. The user-selected configuration is retained; this is not a fully contained-lap validation.

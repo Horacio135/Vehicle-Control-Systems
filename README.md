@@ -22,7 +22,7 @@ run(fullfile('PROJECT','Current State','FS_Horacio.mlx'));
 
 ```
 
-The 14-corner loop uses noisy sensors, the existing seven-state estimator, ABS, TC and steering-priority ESC. Selected Q = diag([0.001 0.001 0.00001 0.003 0.003].^2), R = diag([1 1].^2), seed 1. Simulated GPS noise remains 0.5 m per axis. Recorded lap **47.168 s**, maximum actual path error **0.360 m**, position-estimation RMSE **0.118 m**. [Configuration and reproduction](PROJECT/Current%20State/README.md).
+The selected core uses noisy sensors, the existing seven-state estimator, ABS, TC and **ESC V3 with speed-dependent activation and motor cut during selective braking**. Selected 8 December 2026: Q = diag([0.02 0.02 0.0001 0.01 0.01].^2), R = diag([0.85 0.85].^2), seed 1. Simulated GPS noise remains 0.5 m per axis. [Selected configuration and latest verification](PROJECT/Current%20State/README.md). The previous November 14-corner reference and its 47.168 s video remain historical evidence with their original configuration.
 
 ## Navigate the project
 
@@ -64,4 +64,4 @@ Teaching documents and instructional prose are not distributed. Only permitted c
 
 ## Latest development evidence — ESC V3
 
-[Compare fixed and speed-dependent activation side by side](https://horacio135.github.io/Vehicle-Control-Systems/#esc-v3-comparison). With identical Q/R, noise settings, seed and motor-cut policy, the variable-threshold trial completes the 33-corner route in 198.912 s with 1.494 m maximum CG error and no CG departures, versus 207.552 s / 6.186 m with fixed thresholds. This demonstrates the importance of the change in this matched scenario; multi-seed robustness and full-body cone clearance remain unverified. [Implementation and decisions](PROJECT/Development/Controllers/ESC/README.md#esc-v3-speed-dependent-activation-6-december) · [Data and reproduction](PROJECT/Results/Controllers/ESC_V3_Speed_Thresholds_33_2026_12_06/README.md). The selected Current State is not replaced.
+[Compare fixed and speed-dependent activation side by side](https://horacio135.github.io/Vehicle-Control-Systems/#esc-v3-comparison). With identical Q/R, noise settings, seed and motor-cut policy, the variable-threshold trial completes the 33-corner route in 198.912 s with 1.494 m maximum CG error and no CG departures, versus 207.552 s / 6.186 m with fixed thresholds. This demonstrates the importance of the change in this matched scenario; multi-seed robustness and full-body cone clearance remain unverified. [Implementation and decisions](PROJECT/Development/Controllers/ESC/README.md#esc-v3-speed-dependent-activation-6-december) · [Data and reproduction](PROJECT/Results/Controllers/ESC_V3_Speed_Thresholds_33_2026_12_06/README.md). On 8 December the user selected this V3 activation/motor-cut policy and Q/R as the new Current State reference. The recorded comparison keeps its original numerical results; a separate selection check uses the latest physical plant.

@@ -48,7 +48,7 @@ The gallery places these two players side by side and offers a shared simulation
 
 ## Reproduce
 
-From the repository root in MATLAB R2026a:
+To reproduce the **original recorded plant and outcomes**, use [revision fe589cc](https://github.com/Horacio135/Vehicle-Control-Systems/tree/fe589cc5628d70ab50ef3d19c40eb52110ad2dc7), before the 7 December physical correction. Running the following commands on a newer checkout uses that checkout's physical model and is a new verification, not an exact replay of these old lap metrics. From the chosen repository root in MATLAB R2026a:
 
 ```matlab
 addpath(fullfile(pwd,'PROJECT','Tools'));
@@ -59,3 +59,7 @@ runESC33Trial('V3',q,r,fullfile(pwd,'local_runs','V3'),1);
 ```
 
 The helper assembles a temporary package from the unchanged public portable core and the experimental controller sources, restores the MATLAB path and removes its temporary code on exit. It generates numerical results, not videos. The native output MAT retains its historical `Circuito14_lazo_completo.mat` filename even when the supplied route has 33 corners; the geometry and assertions identify the route.
+
+## Subsequent selection — 8 December
+
+The user subsequently selected V3 and this Q/R for Current State. This page remains the original matched 6 December experiment, including its recorded plant and outcomes. Promotion does not make its old MP4 a rerun of the latest plant. [Selected defaults and separate verification](../../Complete%20Loop/Selection_V3_2026_12_08/README.md).

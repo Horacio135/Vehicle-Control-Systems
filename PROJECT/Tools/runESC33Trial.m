@@ -16,6 +16,20 @@ trialRuntime=tempname;assert(startsWith(trialRuntime,tempdir,'IgnoreCase',true))
 trialPath=path;trialCleanup=onCleanup(@()restaurar(trialPath,trialRuntime)); %#ok<NASGU>
 copyfile(fullfile(trialCore,'*.m'),trialRuntime);
 copyfile(fullfile(trialCore,'FS_Horacio.mlx'),trialRuntime);
+
+% Las variantes historicas conservan el ESC/coordinador anteriores a la seleccion V3.
+% Se requiere historial Git para reproducir 'selective' y 'motor_cut'.
+if string(version)~="V3"
+ revisionFija='4be71dceff196cda5599d51289e47b6e5c0743a3';
+ nombresHistoricos={'controlESC.m'};
+ if string(version)=="selective",nombresHistoricos{end+1}='controlador.m';end
+ for j=1:numel(nombresHistoricos)
+  orden=sprintf('git -C "%s" show %s:"PROJECT/Current State/%s"',trialRepo,revisionFija,nombresHistoricos{j});
+  [estado,texto]=system(orden);assert(estado==0,'No se pudo restaurar la variante historica; obtenga el historial Git.');
+  escribir(fullfile(trialRuntime,nombresHistoricos{j}),texto);
+ end
+end
+
 if string(version)~="selective"
  texto=fileread(fullfile(trialSources,'controlador_motor_cut.m'));
  texto=strrep(texto,'function [f,delta,mem,info]=controlador_motor_cut(', ...
